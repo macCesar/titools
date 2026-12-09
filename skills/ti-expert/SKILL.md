@@ -11,6 +11,17 @@ Practical architecture and implementation guidance for Titanium SDK apps (Alloy 
 
 > **Before anything new exists, run the `ti-reuse-first` skill.** It answers *whether* a controller, view, Widget, `app/lib/` module, event or wrapper should exist at all and what already does it; this guide answers *how* to build whatever survives that question. Copying an existing controller as a template counts as creating something new.
 
+## Alloy UI policy (opinionated, low freedom)
+
+This is César's preferred project architecture, not a limitation imposed by Titanium or a claim that the official documentation forbids runtime UI creation. Apply it to Alloy projects; Classic projects keep their own UI construction model.
+
+- Define screen and component markup in `app/views/*.xml` (or Widget XML), including headers, search controls, loading/empty/error states, and ListView `<Templates>` / `<ItemTemplate>`. Keep appearance in TSS or verified PurgeTSS classes.
+- Render collections through Alloy Data Binding: `dataCollection`, with `dataFilter` and `dataTransform` when needed. Bind ListView rows in XML; controllers update the collection and handle events and lifecycle.
+- A Backbone collection alone is not Data Binding. Do not recreate Alloy's binding layer with collection listeners, model loops, card factories, or manual add/remove/reorder synchronization. Do not leave an empty XML container and build the screen in JavaScript through `Ti.UI.create*`, `$.UI.create()`, or a generic `view(type, classes, properties)` helper.
+- Compose reusable UI with existing Alloy views via `<Require>` or Widgets, following `ti-reuse-first`. A JavaScript UI factory is not the default reuse strategy.
+- Runtime creation or direct ListSection item updates are exceptions for a concrete requirement the declarative approach cannot satisfy. Explain that requirement and why XML/Data Binding is insufficient before choosing the exception. API data, changing category/search filters, or an unmeasured performance concern do not justify bypassing binding.
+- Before implementation or review, read [Alloy structure](references/alloy-structure.md) and [`alloy-guides`](../alloy-guides/SKILL.md), specifically its XML views (`VIEWS_XML.md`) and collection binding (`MODELS.md`) references. Verify performance with native list templates and binding first; do not assume manual view construction is faster.
+
 ## Required workflow
 
 This file is an index. Read the references that govern the task before making a recommendation or changing code.
@@ -18,6 +29,7 @@ This file is an index. Read the references that govern the task before making a 
 | Task | Required reading |
 | --- | --- |
 | Anything new — a controller/view/style trio, Widget, `app/lib/` module, event, wrapper, or a file copied as a template | Run the `ti-reuse-first` skill first, then the row below that matches what survives |
+| Alloy markup, collection rendering, search/filter UI, or ListView templates | Apply the Alloy UI policy above, then read [Alloy structure](references/alloy-structure.md) and the `alloy-guides` XML/model references linked there |
 | Architecture tier, folders, or boundaries | [Architecture tiers](references/architecture-tiers.md), [Alloy structure](references/alloy-structure.md) |
 | Feedback, alerts, choices, or app-owned versus system UI | [Feedback surfaces](references/feedback-surfaces.md) |
 | Reusable Snackbar, Dialog, Bottom Sheet, Widget, or `<Require>` | [Feedback Widget contracts](references/feedback-widget-contracts.md), [Alloy structure](references/alloy-structure.md) |
@@ -57,7 +69,7 @@ Support recommendations with `[source: references/<file>.md]`. If a claim cannot
 2. Data strategy: choose Models (SQLite) or Collections (API)
 3. Contracts: define I/O specs between layers
 4. UI ownership: classify app-owned feedback, screen state, and system-owned flows
-5. Implementation: write XML views and ES6+ controllers
+5. Implementation: define Alloy markup/templates in XML, appearance in TSS/PurgeTSS, and collection rendering through Data Binding; keep ES6+ controllers focused on orchestration
 6. Quality: testing, error handling, logging, performance
 7. Cleanup: implement a `cleanup()` pattern for memory management
 

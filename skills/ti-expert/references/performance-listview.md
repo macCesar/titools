@@ -47,7 +47,9 @@
 - Use margins on children for spacing (NOT padding on parent)
 - Use `width: Ti.UI.FILL, height: Ti.UI.FILL` for full width + height
 
-## Efficient data binding
+## Direct ListSection updates (low-level alternative)
+
+For Alloy collection rendering, use `dataCollection` and `dataTransform` with the XML templates above. The manual mapping below is direct ListSection assignment, not Alloy Data Binding. Use it only for a concrete exception under the [Alloy UI policy](../SKILL.md#alloy-ui-policy-opinionated-low-freedom); a performance concern alone does not establish that exception.
 
 ```javascript
 // controllers/feed/list.js

@@ -428,6 +428,8 @@ function closeWindow(window, animated = true) {
 
 ## Searchbar with ListView
 
+**Alloy default:** apply the [Alloy UI policy](../SKILL.md#alloy-ui-policy-opinionated-low-freedom). Keep the search field and templates in XML, bind the ListSection with `dataCollection`, and express collection filtering through `dataFilter`. The direct `section.items` mapping below documents a low-level alternative for a justified exception; it is not the default collection-binding recipe. See [`alloy-guides`](../../alloy-guides/SKILL.md) → `MODELS.md` for the declarative implementation.
+
 ```xml
 <!-- views/contacts/list.xml -->
 <Alloy>
