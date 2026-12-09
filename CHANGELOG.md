@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [5.5.1] - 2026-12-08
+
+### Changed
+
+- Document native localization in Titanium and Alloy with literal `L()` keys, XML catalogs, and the `alloy extract-i18n` workflow.
+- Set XML views and Alloy Data Binding as the defaults in `ti-expert`. Keep direct `ListSection` updates as an option for requirements that need them.
+
 ## [5.5.0] - 2026-11-15
 
 ### Changed
