@@ -14,6 +14,17 @@ This skill supplies the missing question. Every other Titanium skill answers *ho
 
 The method is a search order with early exit: seven rungs, cheapest first, stop at the first one that holds. It is a search order, not a prohibition. Climbing all seven honestly and landing on "write the module" is a correct outcome — see [When adding structure is the right answer](references/the-ladder.md#when-adding-structure-is-the-right-answer). A bias against structure is the same failure as a bias toward it, pointed the other way.
 
+## Product text: reuse Titanium localization from the first string
+
+Before adding visible text or an accessibility label, use `L('literal_key')` and
+`i18n/<language>/strings.xml`. For data inside a message, use a complete localized
+template with `String.format`. Do not create `text(es, en)` helpers,
+language dictionaries in JavaScript, or `currentLanguage` branches to choose copy.
+This applies to native controls, game HUDs, dialogs and error messages as well as
+Alloy views. Keep keys literal so `alloy extract-i18n <language>` can discover them.
+For Alloy source ownership, extraction and verification, read
+[Alloy localization](../alloy-guides/SKILL.md) before implementing text.
+
 ## When to use
 
 Use it before:

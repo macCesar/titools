@@ -7,6 +7,12 @@ description: Use when writing or reviewing Titanium Alloy XML views, TSS styles,
 
 Use this skill for Alloy screen structure, styling, controller lifecycle, persistent data and reusable widgets. Load the relevant reference before writing code.
 
+All fixed product text starts with `L('literal_key')` and
+`i18n/<language>/strings.xml`, including HUDs, controls and accessibility labels.
+Use `String.format` with complete localized templates for values. Never
+introduce multilingual JavaScript helpers or per-language conditional copy.
+Read [localization](references/I18N.md) whenever adding or changing product text.
+
 | Task | Reference |
 | --- | --- |
 | MVC, project directories and generated output | [Concepts](references/CONCEPTS.md) |
@@ -18,6 +24,7 @@ Use this skill for Alloy screen structure, styling, controller lifecycle, persis
 | Runtime class changes and their required class tracking | [Dynamic styles](references/VIEWS_DYNAMIC.md) |
 | Creating, declaring, using and isolating widgets | [Widgets](references/WIDGETS.md) |
 | Creating, converting and running an Alloy app | [App workflow](references/CLI_TASKS.md) |
+| Product text, language files, placeholders and extraction | [Localization](references/I18N.md) |
 | PurgeTSS integration, with its independent source | [PurgeTSS](references/PURGETSS.md) |
 
 Keep XML, TSS and JavaScript in their corresponding `app` directories. `Resources/` and `build/` are generated; do not edit or commit them. A controller creates its views but does not automatically open a Window. Read `$.args` at the top, export deliberate operations and clean up listeners/subscriptions separately from `$.destroy()`.

@@ -28,6 +28,13 @@ This skill covers the released SDK 14.0.0.GA baseline. Verify version-specific c
 
 ## Working rules
 
+- Use Titanium localization from the first product string: `L('literal_key')`
+  with `i18n/<language>/strings.xml`, and `String.format` for complete
+  templates containing values. This includes controls, game HUDs, dialogs and
+  accessibility. Do not invent multilingual JavaScript helpers or language
+  branches. For Alloy extraction and validation read
+  [localization](../alloy-guides/SKILL.md).
+
 - Confirm Classic versus Alloy source ownership before editing. Alloy generates `Resources/`; edit `app/` instead.
 - Pin SDK/module dependencies where reproducibility matters. Separate CLI requirements, SDK declarations and native-module compatibility.
 - A native module needs unpacking, declaration and a require. A JavaScript dependency must fit Titanium's actual runtime/API subset rather than assuming full Node.js or browser support.
