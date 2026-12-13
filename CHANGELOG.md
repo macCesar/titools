@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [5.6.0] - 2026-12-13
+
+### Added
+
+- Add `module-release` for Titanium native modules. Choose Android, iOS or both, with independent or shared versions and optional semantic version overrides.
+- Verify module ZIPs against their manifests, required native files and SHA-256 checksums. Resume incomplete releases without repeating successful publication steps.
+- Add CLI support for skill aliases. Updates preserve installed selections, and `titools doctor` reports incomplete migrations.
+
+### Changed
+
+- Rename `ti-create-release` to `module-release`. The previous name remains available for one release. Both names require explicit invocation and approval of the release plan and public text before making changes.
+- Keep release-readiness checks in `ti-pro` and `/ti-audit` read-only.
+
+### Fixed
+
+- Keep local installation and cleanup operations within the selected scope. Preserve modified or unrelated files encountered during alias migration.
+
 ## [5.5.1] - 2026-12-08
 
 ### Changed
