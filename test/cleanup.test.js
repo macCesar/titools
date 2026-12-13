@@ -96,7 +96,7 @@ describe('cleanup', () => {
     assert.ok(existsSync(join(platformSkillsDir, 'keep-skill')));
   });
 
-  it('cleanupLegacyArtifacts removes legacy skills/agents in local and global paths', async () => {
+  it('cleanupLegacyArtifacts limits legacy cleanup to the selected scope', async () => {
     const originalHome = process.env.HOME;
     const originalUserProfile = process.env.USERPROFILE;
 
@@ -134,6 +134,11 @@ describe('cleanup', () => {
       assert.ok(!existsSync(join(localSkillsDir, legacySkill)));
       assert.ok(!existsSync(join(localAgentsDir, `${legacyAgent}.md`)));
       assert.ok(!existsSync(join(localPlatformSkills, legacySkill)));
+
+      assert.ok(existsSync(join(globalSkillsDir, legacySkill)));
+      assert.ok(existsSync(join(globalAgentsDir, `${legacyAgent}.md`)));
+      assert.ok(existsSync(join(globalPlatformSkills, legacySkill)));
+      cleanupLegacyArtifacts();
 
       assert.ok(!existsSync(join(globalSkillsDir, legacySkill)));
       assert.ok(!existsSync(join(globalAgentsDir, `${legacyAgent}.md`)));
