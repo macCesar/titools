@@ -37,7 +37,7 @@ The catalog contains fourteen public skills:
 | Visual and sound asset production | `ti-game-assets` |
 | Native synthesis | `ti-synthengine` |
 | Unified advertising | `ti-admob-unified` |
-| Native module releases and discovery | `ti-create-release` |
+| Native module releases and discovery | `module-release` |
 | Exact Titanium APIs | `ti-api` |
 | SDK fundamentals | `ti-guides` |
 | Native integrations | `ti-howtos` |

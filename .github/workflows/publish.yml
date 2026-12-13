@@ -1,6 +1,6 @@
 name: Publish to npm
 
-# Publishes when a vX.Y.Z tag is pushed — which is the last thing /release does.
+# Publishes when a vX.Y.Z tag is pushed — after the approved repo-release version commit.
 # Authentication is trusted publishing (OIDC): no NPM_TOKEN, no secrets, no 2FA prompt.
 # The trusted publisher registered on npmjs.com must point at this exact filename.
 
