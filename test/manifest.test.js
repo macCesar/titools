@@ -30,6 +30,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   SKILLS,
+  SKILL_ALIASES,
   LEGACY_SKILLS,
   COMMANDS,
   LEGACY_COMMANDS,
@@ -84,10 +85,10 @@ describe('skills are wired into the CLI', () => {
     }
   });
 
-  test('every skill on disk is listed in SKILLS', () => {
+  test('every skill on disk is registered as canonical or an alias', () => {
     for (const dir of skillDirs) {
       assert.ok(
-        SKILLS.includes(dir),
+        SKILLS.includes(dir) || Object.hasOwn(SKILL_ALIASES, dir),
         `skills/${dir}/ exists but is not in lib/config.js SKILLS — the CLI will never install it`,
       );
     }
@@ -267,6 +268,18 @@ describe('everything that ships is in the npm files allowlist', () => {
       maxBuffer: 10 * 1024 * 1024,
     });
     const [packed] = Object.values(JSON.parse(stdout));
+    const paths = new Set(packed.files.map(file => file.path));
+    assert.ok(paths.has('skills/module-release/scripts/verify_zip.py'));
+    for (const [alias, target] of Object.entries(SKILL_ALIASES)) {
+      for (const name of [alias, target]) {
+        assert.ok(paths.has(`skills/${name}/SKILL.md`));
+        assert.ok(paths.has(`skills/${name}/agents/openai.yaml`));
+      }
+      for (const file of readdirSync(path.join(SKILLS_DIR, target, 'references'))) {
+        if (file.endsWith('.md')) assert.ok(paths.has(`skills/${target}/references/${file}`));
+      }
+    }
+    for (const helper of ['skill-aliases', 'sync-installed']) assert.ok(paths.has(`lib/${helper}.js`));
     const bytecode = packed.files
       .map((entry) => entry.path)
       .filter((entry) => entry.includes('__pycache__') || /\.py[co]$/.test(entry));

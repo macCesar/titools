@@ -1,0 +1,6 @@
+interface:
+  display_name: "ti-create-release (deprecated alias)"
+  short_description: "Plan, confirm and verify a titanium module release"
+  default_prompt: "Use $ti-create-release to prepare the release plan and wait for my approval."
+policy:
+  allow_implicit_invocation: false

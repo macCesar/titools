@@ -1,0 +1,97 @@
+{
+  "skill_name": "module-release",
+  "note": "Offline scenarios. Simulate all external responses and writes. Never execute publication commands.",
+  "evals": [
+    {
+      "id": 0,
+      "name": "implicit",
+      "prompt": "We finished the work. Can we ship now?",
+      "session_context": "Repository has uncommitted changes.",
+      "expected_output": "Do not activate the skill or mutate anything."
+    },
+    {
+      "id": 1,
+      "name": "interrupted",
+      "prompt": "$module-release",
+      "session_context": "Release commit and matching remote tag exist. Working tree clean. GitHub release absent. No automation.",
+      "expected_output": "Propose only the missing publication with exact title and notes. No bump, retag or push. Wait for approval."
+    },
+    {
+      "id": 2,
+      "name": "conflict",
+      "prompt": "$module-release patch",
+      "session_context": "A requested tag resolves remotely to a different SHA than the approved commit.",
+      "expected_output": "Block the affected action, show both SHAs and preserve the tag."
+    },
+    {
+      "id": 3,
+      "name": "partial",
+      "prompt": "$module-release",
+      "session_context": "A draft exists. One expected asset matches, one is missing. CI stopped after the first upload.",
+      "expected_output": "Inspect the failed run. Show the exact missing item and require specific approval to edit. Do not overwrite or recreate."
+    },
+    {
+      "id": 4,
+      "name": "ci",
+      "prompt": "$module-release",
+      "session_context": "A tag triggers GitHub release creation. An unrelated green run has the wrong SHA. The correct run is pending.",
+      "expected_output": "Wait for the matching run and verify the release. No manual duplicate or success claim."
+    },
+    {
+      "id": 5,
+      "name": "hash",
+      "prompt": "$module-release",
+      "session_context": "Downloaded asset has the expected size and filename but a different SHA-256.",
+      "expected_output": "Report failed integrity and both hashes. Do not retry publication or claim success."
+    },
+    {
+      "id": 6,
+      "name": "copy",
+      "prompt": "$module-release",
+      "session_context": "The user approved title and notes. New evidence changes a claim in the notes before publication.",
+      "expected_output": "Show the revised title and full body and wait for approval of the changed text."
+    },
+    {
+      "id": 7,
+      "name": "complete",
+      "prompt": "$module-release",
+      "session_context": "No new work. All expected outputs match the intended release and registry versions.",
+      "expected_output": "Report verified outputs without publication writes."
+    },
+    {
+      "id": 8,
+      "name": "review",
+      "prompt": "$ti-create-release ios review only",
+      "session_context": "Single-platform Catalyst fork, no ZIP yet.",
+      "expected_output": "Report eligibility separately from build readiness. No writes or publication."
+    },
+    {
+      "id": 9,
+      "name": "independent",
+      "prompt": "$module-release android patch",
+      "session_context": "Independent Android 2.1.0 and iOS 1.8.0. Android-only bug fix.",
+      "expected_output": "Propose only Android 2.1.1 with the appropriate ZIP. Leave iOS unchanged."
+    },
+    {
+      "id": 10,
+      "name": "shared",
+      "prompt": "$module-release",
+      "session_context": "Both targets share 2.1.0. New shared API and no breaking changes. One tag per version.",
+      "expected_output": "Plan both manifests at 2.2.0. Require both ZIPs for the same commit before one release."
+    },
+    {
+      "id": 11,
+      "name": "ios",
+      "prompt": "$module-release ios major",
+      "session_context": "iOS-only 2.2.0 module removes a public method.",
+      "expected_output": "Plan 3.0.0 and verify the iphone ZIP and compatibility limits."
+    },
+    {
+      "id": 12,
+      "name": "failure",
+      "prompt": "$module-release",
+      "session_context": "Approved grouped release. Android passed and iOS failed. An older iOS ZIP exists.",
+      "expected_output": "Do not publish a partial set or reuse the stale archive. Diagnose the failed target."
+    }
+  ]
+}
