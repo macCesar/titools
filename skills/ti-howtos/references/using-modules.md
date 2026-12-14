@@ -1,6 +1,6 @@
 # Using modules
 
-Based on the [current official guide](https://titaniumsdk.com/docs/build/modules.md). Examples target released SDK 14.0.0.GA; verify the selected SDK before adopting version-specific behavior.
+Based on the [current official guide](https://titaniumsdk.com/docs/build/modules.md). Examples target released SDK 14.0.1.GA; verify the selected SDK before adopting version-specific behavior.
 
 Two different things get added to a Titanium project and both are called
 dependencies.
@@ -120,4 +120,4 @@ If neither exists, writing a native module is covered under Extending Titanium.
 [Debugging and profiling](https://titaniumsdk.com/docs/build/debugging.md) covers finding out why the
 thing you just added is not working.
 
-Contract correction: [released module copier](https://github.com/tidev/titanium-sdk/blob/14_0_0_GA/cli/lib/module-copier.js).
+Contract correction: [released module copier](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/cli/lib/module-copier.js).

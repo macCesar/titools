@@ -3,7 +3,7 @@
 > Where the app icon and launch screen come from on each platform, and what sizes to supply.
 
 - Source: https://titaniumsdk.com/docs/build/ui/icons-and-launch-screens
-- Released baseline: Titanium SDK 14.0.0.GA.
+- Released baseline: Titanium SDK 14.0.1.GA.
 - Requirements and platform/version caveats below follow that release unless noted.
 - Titanium is maintained by TiDev. The Appcelerator toolchain is retired: there is no `appc` CLI, no Appcelerator Studio and no hosted build service. The supported CLI is `titanium` on npm, invoked as `ti`.
 
@@ -50,11 +50,11 @@ SDK 14 also accepts the platform-specific `DefaultIcon-ios-Dark.png` and `Defaul
 
 ### Icon Composer
 
-With SDK 14.0.0.GA and Xcode 26 or newer, put the Icon Composer document directory at `DefaultIcon-ios.icon` in the project root. A plain file with that name is not a valid document. Titanium copies it as `AppIcon.icon` and lets the asset catalog compiler produce its sizes/appearances, replacing any previously generated `AppIcon.appiconset`.
+With SDK 14.0.1.GA and Xcode 26 or newer, put the Icon Composer document directory at `DefaultIcon-ios.icon` in the project root. A plain file with that name is not a valid document. Titanium copies it as `AppIcon.icon` and lets the asset catalog compiler produce its sizes/appearances, replacing any previously generated `AppIcon.appiconset`.
 
 On Xcode older than 26, Titanium warns and ignores the document; keep `DefaultIcon.png` or `DefaultIcon-ios.png` available for those builds. With the default launch storyboard enabled and no PNG source, Titanium attempts to render a 1024×1024 PNG from the document using Xcode's `ictool` for launch logos. If the tool is missing or rendering fails, the build warns that those launch logos cannot be generated. A custom launch storyboard does not need that generated logo.
 
-Source verification: [released Icon Composer selection and copying](https://github.com/tidev/titanium-sdk/blob/14_0_0_GA/iphone/cli/commands/_build.js#L6204), [rendering](https://github.com/tidev/titanium-sdk/blob/14_0_0_GA/iphone/cli/commands/_build.js#L6315).
+Source verification: [released Icon Composer selection and copying](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/iphone/cli/commands/_build.js#L6204), [rendering](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/iphone/cli/commands/_build.js#L6315).
 
 ### Launch screens
 

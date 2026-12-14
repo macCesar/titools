@@ -29,9 +29,9 @@ Before creating new UI files, use `ti-reuse-first` to check existing screens and
 
 ## Sources and release scope
 
-These references follow the current [official UI documentation](https://titaniumsdk.com/docs/build/ui), maintained in [tidev/titaniumsdk.com](https://github.com/tidev/titaniumsdk.com/tree/main/content/docs/build/ui). Use the pages' `.md` versions when reading them with an agent. The released baseline is SDK 14.0.0.GA. SDK `main` and unversioned guides can describe later changes, so verify version-specific instructions against the selected release.
+These references follow the current [official UI documentation](https://titaniumsdk.com/docs/build/ui), maintained in [tidev/titaniumsdk.com](https://github.com/tidev/titaniumsdk.com/tree/main/content/docs/build/ui). Use the pages' `.md` versions when reading them with an agent. The released baseline is SDK 14.0.1.GA. SDK `main` and unversioned guides can describe later changes, so verify version-specific instructions against the selected release.
 
-The [release-specific API](https://titaniumsdk.com/docs/sdk/14.0.0) resolves property and platform details when a guide disagrees. In particular, iOS `Window.extendSafeArea` defaults to `true`; set `false` when content should stay within the safe area. SDK 14 supports PNG icons and Icon Composer documents on Xcode 26+; read the icon reference for filename, fallback and launch-screen requirements.
+The [14.0 browser](https://titaniumsdk.com/docs/sdk/14.0) tracks the minor line. Check the [14.0.1 API index](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/14.0.1/contents.json) and matching SDK tag for exact property and platform details when a guide disagrees. In particular, iOS `Window.extendSafeArea` defaults to `true`; set `false` when content should stay within the safe area. SDK 14 supports PNG icons and Icon Composer documents on Xcode 26+; read the icon reference for filename, fallback and launch-screen requirements.
 
 ## Related skills
 

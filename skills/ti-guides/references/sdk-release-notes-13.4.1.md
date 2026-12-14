@@ -1,6 +1,6 @@
-# SDK 13.4.1 release notes (previous baseline)
+# SDK 13.4.1 release notes (historical)
 
-Historical SDK 13.4.1.GA notes, retained for projects on that release. The current baseline is [SDK 14.0.0.GA](sdk-release-notes.md); see [compatibility](compatibility-matrix.md) for current requirements.
+Historical SDK 13.4.1.GA notes, retained for projects on that release. The current baseline is [SDK 14.0.1.GA](sdk-release-notes.md); see [compatibility](compatibility-matrix.md) for current requirements.
 
 
 ## About this release

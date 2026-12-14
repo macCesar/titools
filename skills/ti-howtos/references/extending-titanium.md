@@ -1,6 +1,6 @@
 # Native modules
 
-Based on the [current official guide](https://titaniumsdk.com/docs/extend/modules.md). Examples target released SDK 14.0.0.GA; verify the selected SDK before adopting version-specific behavior.
+Based on the [current official guide](https://titaniumsdk.com/docs/extend/modules.md). Examples target released SDK 14.0.1.GA; verify the selected SDK before adopting version-specific behavior.
 
 A native module wraps platform code and exposes it to JavaScript. Write one
 when the SDK has no API for something the platform does, or when you need a
@@ -76,7 +76,7 @@ minsdk: 14.0.0
 
 `minsdk` is the oldest Titanium SDK the module supports, and the build refuses
 when a project's SDK is older. `apiversion` is the module API generation - 4 on
-Android, 2 on iOS for SDK 14.0.0. Set `minsdk` to the oldest SDK you actually support and verify; it need not equal the SDK used to build the module.
+Android, 2 on iOS for SDK 14.0.1. Set `minsdk` to the oldest SDK you actually support and verify; it need not equal the SDK used to build the module.
 
 Bump `version` on every release. It is what a project pins against.
 
@@ -142,7 +142,7 @@ thread. Do the work on a background thread and call back.
 
 ## Hyperloop
 
-Based on the [current official guide](https://titaniumsdk.com/docs/extend/hyperloop.md). Examples target released SDK 14.0.0.GA; verify the selected SDK before adopting version-specific behavior.
+Based on the [current official guide](https://titaniumsdk.com/docs/extend/hyperloop.md). Examples target released SDK 14.0.1.GA; verify the selected SDK before adopting version-specific behavior.
 
 Hyperloop lets JavaScript call native classes directly. Instead of writing a
 module to wrap `UIImpactFeedbackGenerator`, you require it and use it.
@@ -161,7 +161,7 @@ const Activity = Ti.Android.currentActivity;
 Toast.makeText(Activity, 'Saved', Toast.LENGTH_SHORT).show();
 ```
 
-Hyperloop is a separate module maintained by TiDev. The SDK 14.0.0 release notes list version 8.0.1 for Android and iOS; verify module compatibility separately.
+Hyperloop is a separate module maintained by TiDev. The SDK 14.0.1 release notes list version 8.0.1 for Android and iOS; verify module compatibility separately.
 
 ## Install
 
@@ -223,7 +223,7 @@ the build rather than the app.
 
 ## CLI plugins
 
-Based on the [current official guide](https://titaniumsdk.com/docs/extend/cli-plugins.md). Examples target released SDK 14.0.0.GA; verify the selected SDK before adopting version-specific behavior.
+Based on the [current official guide](https://titaniumsdk.com/docs/extend/cli-plugins.md). Examples target released SDK 14.0.1.GA; verify the selected SDK before adopting version-specific behavior.
 
 A CLI plugin is JavaScript the CLI loads and lets subscribe to build events. It
 changes the build, not the app: generating a file before compilation, injecting
@@ -319,7 +319,7 @@ or in a `production`-only branch.
 
 ## Next
 
-Back to [building apps](https://titaniumsdk.com/docs/build.md), or the
+Back to [building your first app](https://titaniumsdk.com/docs/build/first-app.md), or the
 [CLI reference](https://titaniumsdk.com/docs/reference/cli.md) for the commands these hook into.
 
-CLI contract verification: Titanium CLI 9.1.0 `src/cli.js` (`createHook`, `emit`, `scanHooks`) and SDK 14.0.0.GA `build.pre.compile` emission. An event hook receives the supplied builder payload augmented with hook metadata; other events may have different payloads.
+CLI contract verification: Titanium CLI 9.1.0 `src/cli.js` (`createHook`, `emit`, `scanHooks`) and SDK 14.0.1.GA `build.pre.compile` emission. An event hook receives the supplied builder payload augmented with hook metadata; other events may have different payloads.

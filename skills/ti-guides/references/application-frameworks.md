@@ -107,7 +107,7 @@ project types use it unchanged.
     <target device="iphone">true</target>
     <target device="ipad">false</target>
   </deployment-targets>
-  <sdk-version>14.0.0.GA</sdk-version>
+  <sdk-version>14.0.1.GA</sdk-version>
 </ti:app>
 ```
 

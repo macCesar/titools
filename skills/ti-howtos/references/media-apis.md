@@ -1,6 +1,6 @@
 # Media
 
-Based on the [current official guide](https://titaniumsdk.com/docs/build/media.md). Examples target released SDK 14.0.0.GA; verify the selected SDK before adopting version-specific behavior.
+Based on the [current official guide](https://titaniumsdk.com/docs/build/media.md). Examples target released SDK 14.0.1.GA; verify the selected SDK before adopting version-specific behavior.
 
 Camera, library access and recording need their matching permissions. Playing an app-owned audio or video file does not itself require camera, microphone or music-library permission.
 
@@ -49,6 +49,48 @@ iOS also needs a usage string in `tiapp.xml`, and a missing required usage descr
 ```
 
 Write the real reason. "Required by the app" is the string reviewers reject.
+
+## Record microphone audio
+
+For Android, merge this declaration into the existing Android manifest in `tiapp.xml` and rebuild before requesting audio permission. For iOS use the microphone usage string above.
+
+```xml
+<android xmlns:android="http://schemas.android.com/apk/res/android">
+  <manifest>
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+  </manifest>
+</android>
+```
+
+Start from an active screen. Pass an `isActive` callback that becomes false on disposal. Keep the returned cleanup function and call it when recording ends or the screen closes.
+
+```js
+function recordVoice(isActive, onFailure) {
+  let recorder;
+  let closed = false;
+  function start() {
+    if (closed || !isActive()) return;
+    recorder = Ti.Media.createAudioRecorder();
+    recorder.start();
+    if (!recorder.recording) onFailure();
+  }
+  if (Ti.Media.hasAudioRecorderPermissions()) {
+    start();
+  } else {
+    Ti.Media.requestAudioRecorderPermissions(e => {
+      if (closed || !isActive()) return;
+      if (e.success) start();
+      else onFailure();
+    });
+  }
+  return () => {
+    closed = true;
+    if (recorder && recorder.recording) return recorder.stop();
+  };
+}
+```
+
+Handle denial in the UI and save the returned file only after a successful recording. Custom formats depend on the device. On Android set format and compression before starting, check `recording` and retry with the default WAVE and linear PCM on failure. The [14.0.1 recorder](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/apidoc/Titanium/Media/AudioRecorder.yml) has conflicting Android `since` metadata. See the version and codec notes in `ti-api` under `Ti.Media.AudioRecorder`.
 
 ## The camera
 
@@ -145,4 +187,4 @@ killing the app.
 [Location and maps](https://titaniumsdk.com/docs/build/location.md) covers the other capability that
 needs asking first.
 
-Contract corrections: [released Media API](https://github.com/tidev/titanium-sdk/blob/14_0_0_GA/apidoc/Titanium/Media/Media.yml), [VideoPlayer](https://github.com/tidev/titanium-sdk/blob/14_0_0_GA/apidoc/Titanium/Media/VideoPlayer.yml).
+Contract corrections: [released Media API](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/apidoc/Titanium/Media/Media.yml), [VideoPlayer](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/apidoc/Titanium/Media/VideoPlayer.yml).

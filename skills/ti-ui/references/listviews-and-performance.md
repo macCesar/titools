@@ -3,7 +3,7 @@
 > ListView, TableView, and which of the two to reach for.
 
 - Source: https://titaniumsdk.com/docs/build/ui/lists
-- Released baseline: Titanium SDK 14.0.0.GA.
+- Released baseline: Titanium SDK 14.0.1.GA.
 - Requirements and platform/version caveats below follow that release unless noted.
 - Titanium is maintained by TiDev. The Appcelerator toolchain is retired: there is no `appc` CLI, no Appcelerator Studio and no hosted build service. The supported CLI is `titanium` on npm, invoked as `ti`.
 
@@ -133,14 +133,18 @@ table.addEventListener('click', (e) => Ti.API.info(`row ${e.index}`));
 That directness is useful for a short fixed list. Prefer template-based
 `ListView` for long lists. Avoid treating the TableView model as a guarantee
 that native rows are never reused: the released
-[TableViewRow API](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.TableViewRow)
+[TableViewRow API](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/apidoc/Titanium/UI/TableViewRow.yml)
 documents structural row classes for Android rendering performance.
 
-In SDK 14 on iOS, a `TableViewRow` with `height: 0` can collapse without occupying row space. An unset height still uses the table's `rowHeight`; a positive table-level `rowHeight` or `minRowHeight` remains a lower bound and prevents full collapse. Check those table settings before treating zero as an effective row height. See the [released row contract](https://github.com/tidev/titanium-sdk/blob/14_0_0_GA/apidoc/Titanium/UI/TableViewRow.yml#L42).
+In SDK 14 on iOS, a `TableViewRow` with `height: 0` can collapse without occupying row space. An unset height still uses the table's `rowHeight`; a positive table-level `rowHeight` or `minRowHeight` remains a lower bound and prevents full collapse. Check those table settings before treating zero as an effective row height. See the [released row contract](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/apidoc/Titanium/UI/TableViewRow.yml#L42).
 
 The event is `click`, not `itemclick`.
 
 ![Two boxed screenshots labelled iOS and Android, side by side, each showing the same five-item list. On iOS the section header Modules is grey text on the window background above the first row. On Android it is white text on a filled grey bar spanning the width of the list.](https://titaniumsdk.com/docs/guides/list-view.png)
+
+## Safe areas in landscape
+
+On iOS, SDK 14.0.1 keeps list and table rows, headers and footers within the lateral safe area. This includes section headers and footers. A solid opaque `backgroundColor` on a header or footer still fills the width. Images, gradients and translucent backgrounds stop at the inset. Check both orientations on a device with a cutout. Avoid applying the same inset twice. See the [ListView contract](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/apidoc/Titanium/UI/ListView.yml#L886-L920), [TableViewSection contract](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/apidoc/Titanium/UI/TableViewSection.yml#L104-L154) and [Window conventions](platform-conventions.md#safe-areas-and-system-bars).
 
 ## Next
 

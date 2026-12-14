@@ -2,18 +2,36 @@
 
 ## Prepare the toolchain
 
-Android builds work on macOS, Windows and Linux; iOS and Catalyst require macOS with Xcode. See [compatibility](compatibility-matrix.md) for the released SDK 14.0.0.GA baseline. Both SDK 14 and CLI 9.1.0 require Node >=22.19.0. The setup guide recommends Node 22.19+ or 24; its Node 26/native-binding warning applies to SDK 13.4.1 and earlier. Install Node with a version manager or an official installer, reopen the shell, and verify `node -v`. On Homebrew `node@24` is keg-only: add its `bin` directory to PATH. Windows LTS installers follow the current LTS, so check the installed version.
+Android builds work on macOS, Windows and Linux; iOS and Catalyst require macOS with Xcode. See [compatibility](compatibility-matrix.md) for the released SDK 14.0.1.GA baseline. Both SDK 14 and CLI 9.1.0 require Node >=22.19.0. The setup guide recommends Node 22.19+ or 24; its Node 26/native-binding warning applies to SDK 13.4.1 and earlier. Install Node with a version manager or an official installer, reopen the shell, and verify `node -v`. On Homebrew `node@24` is keg-only: add its `bin` directory to PATH. Windows LTS installers follow the current LTS, so check the installed version.
 
 Install a JDK, for example Temurin 21, and set `JAVA_HOME` to its installation directory. On macOS `/usr/libexec/java_home -v 21` locates it; on Linux derive it from the resolved `javac` executable; on Windows set a user environment variable and reopen PowerShell. Verify both `javac -version` and the `javac` under `JAVA_HOME`; a shell and Gradle can otherwise use different JDKs.
+
+### Host setup options
+
+- [macOS](https://titaniumsdk.com/docs/setup/macos.md) — With nvm, run `nvm install 24` in a reopened terminal. With Homebrew, run `brew install node@24` and add `$(brew --prefix node@24)/bin` to the shell path. Set `export JAVA_HOME=$(/usr/libexec/java_home -v 21)` in the Bash or Zsh profile. For Fish use `set -gx JAVA_HOME (/usr/libexec/java_home -v 21)` in `~/.config/fish/config.fish`.
+- [Linux](https://titaniumsdk.com/docs/setup/linux.md) — Select Node 24 with nvm or a supported package repository if the distribution package is too old. For Bash or Zsh use `export JAVA_HOME=$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")`. For Fish use `set -gx JAVA_HOME (dirname (dirname (readlink -f (command -v javac))))`. Save the setting in the matching shell profile and reopen it.
+- [Windows](https://titaniumsdk.com/docs/setup/windows.md) — Choose `winget install OpenJS.NodeJS.LTS` or `winget install CoreyButler.NVMforWindows`. With nvm, reopen PowerShell as Administrator and run `nvm install 24` followed by `nvm use 24`. Install a JDK with `winget install EclipseAdoptium.Temurin.21.JDK`. In a new PowerShell session confirm the selected `javac` and set the user variable.
+
+```powershell
+[Environment]::SetEnvironmentVariable(
+  'JAVA_HOME',
+  (Get-Item (Get-Command javac).Source).Directory.Parent.FullName,
+  'User'
+)
+```
+
+Reopen PowerShell and run `& "$env:JAVA_HOME\bin\javac" -version`. On macOS or Linux run `"$JAVA_HOME/bin/javac" -version`. Check `node -v` in the same terminal.
+
+### Install Titanium
 
 ```sh
 npm install -g titanium
 ti -v
-ti sdk install 14.0.0.GA
+ti sdk install 14.0.1.GA
 ti sdk list
 ```
 
-`titanium` and `ti` are the same command. `pnpm add -g titanium` is an alternative. Use a writable Node/npm installation or the appropriate permissions for its global directory. No SDK version installs the newest stable; an explicit version makes this walkthrough reproducible.
+`titanium` and `ti` are the same command. `pnpm add -g titanium` is an alternative. Use a writable Node/npm installation or the appropriate permissions for its global directory. Omitting the SDK version installs the newest stable release; an explicit version makes this walkthrough reproducible.
 
 Install Android SDK Platform 36, Build Tools 35.0.0, Platform Tools and Emulator through Android Studio's SDK Manager or command-line tools. Extract command-line tools to `<sdk>/cmdline-tools/latest`, not directly into the SDK root:
 
@@ -53,7 +71,7 @@ ti create --type app --alloy --name Hello --id com.example.hello --platforms and
 
 `--alloy` runs `alloy new` after creation and requires Alloy on PATH; without it the created project remains Classic. Existing Classic projects can be converted with `alloy new` after backing up source. Interactive creation prompts for values. In scripts add `--no-prompt` and explicitly provide `--type` and `--workspace-dir`.
 
-Use a lower-case reverse-DNS app ID whose domain you control; it becomes the Android package and iOS bundle identifier. Avoid spaces, special characters and Java keywords. Changing it after publication creates a new listing. `--name` sets the project directory and display name. `--platforms ios` targets iPhone and iPad; `iphone` targets iPhone only. Pin `<sdk-version>14.0.0.GA</sdk-version>` in `tiapp.xml`; `--sdk` overrides it for one build.
+Use a lower-case reverse-DNS app ID whose domain you control; it becomes the Android package and iOS bundle identifier. Avoid spaces, special characters and Java keywords. Changing it after publication creates a new listing. `--name` sets the project directory and display name. `--platforms ios` targets iPhone and iPad; `iphone` targets iPhone only. Pin `<sdk-version>14.0.1.GA</sdk-version>` in `tiapp.xml`; `--sdk` overrides it for one build.
 
 ## Source and generated files
 

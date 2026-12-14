@@ -1,7 +1,7 @@
 # tiapp.xml
 
 
-This reference targets Titanium SDK 14.0.0.GA. For what
+This reference targets Titanium SDK 14.0.1.GA. For what
 `tiapp.xml` is and where it sits, see
 [project structure](https://titaniumsdk.com/docs/build/project-structure).
 
@@ -53,7 +53,7 @@ reads them: no build uses them and neither store shows them. `ti create` writes
 ## What gets built
 
 ```xml
-<sdk-version>14.0.0.GA</sdk-version>
+<sdk-version>14.0.1.GA</sdk-version>
 <deployment-targets>
   <target device="android">true</target>
   <target device="iphone">true</target>
@@ -182,7 +182,7 @@ warning.
 | `exclude-dir-from-asset-catalog`  | bool      | Keeps a directory of images out of the asset catalog                      |
 | `log-server-port`                 | int       | Port for the log server, 1024 to 65535. Derived from the app id otherwise |
 
-The SDK's own iOS floor is 16.0 in 14.0.0, so a `min-ios-ver` below that is
+The SDK's own iOS floor is 16.0 in 14.0.1, so a `min-ios-ver` below that is
 ignored rather than applied. The floor per release is on
 [compatibility](https://titaniumsdk.com/docs/reference/compatibility).
 
@@ -292,4 +292,4 @@ in a different file. See [native modules](https://titaniumsdk.com/docs/extend/mo
 
 ## Verification boundaries
 
-Use the selected SDK's parser/compiler to verify a setting when a current guide and observed behavior disagree. Source-code encryption is not secure credential storage. On SDK 14.0.0 Android defaults to `ti.crypt`, while `<encryption>ti.cloak</encryption>` opts into `ti.cloak`; unknown values warn and fall back to `ti.crypt`. iOS uses `titanium_prep` and does not read that selector. See [distribution](app-distribution.md#javascript-encryption-and-debugging) for deploy-type behavior and the verified correction to the current website.
+Use the selected SDK's parser/compiler to verify a setting when a current guide and observed behavior disagree. Source-code encryption is not secure credential storage. On SDK 14.0.1 Android defaults to `ti.crypt`, while `<encryption>ti.cloak</encryption>` opts into `ti.cloak`; unknown values warn and fall back to `ti.crypt`. iOS uses `titanium_prep` and does not read that selector. See [distribution](app-distribution.md#javascript-encryption-and-debugging) for deploy-type behavior and the verified correction to the current website.

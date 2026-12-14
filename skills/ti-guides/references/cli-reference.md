@@ -101,7 +101,7 @@ is the first command to run when a build breaks for no visible reason.
 
 ```sh
 ti sdk list
-ti sdk install 14.0.0.GA
+ti sdk install 14.0.1.GA
 ti sdk uninstall 13.3.0.GA
 ```
 
@@ -145,7 +145,9 @@ ti clean
 ti clean --platforms android
 ```
 
-For apps, removes the generated contents of `build/`; the directory itself may remain. With `--platforms android`, removes `build/android` and `build/build_android.log`. Worth doing when a failure does not match the source. Stop active builds or file generators before cleaning. SDK 14.0.0.GA does not guarantee retries when another process creates files during removal.
+For apps, removes the generated contents of `build/`; the directory itself may remain. With `--platforms android`, removes `build/android` and `build/build_android.log`. Worth doing when a failure does not match the source. Stop active builds or file generators before cleaning. SDK 14.0.1.GA does not guarantee retries when another process creates files during removal.
+
+On Windows, 14.0.1 imports platform commands through file URLs. If an older CLI/SDK combination fails while importing a platform command from a drive-letter path, verify the selected SDK and try the patched [clean command](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/cli/commands/clean.js#L231) before changing project files.
 
 ## ti setup
 
@@ -213,7 +215,7 @@ config key, then `ANDROID_SDK_ROOT`, then `ANDROID_SDK`, then `adb` on `PATH`.
 
 Certificate defaults save repeating the matching signing option on every build.
 
-For SDK 14, `ios.deviceId` must match a known destination for the current simulator/device target; an unavailable configured ID falls back to normal selection. Explicit `--device-id` wins. This setting is documented in the [SDK 14 release notes](sdk-release-notes.md) and checked by the [released iOS builder](https://github.com/tidev/titanium-sdk/blob/14_0_0_GA/iphone/cli/commands/_build.js#L676).
+For SDK 14, `ios.deviceId` must match a known destination for the current simulator/device target; an unavailable configured ID falls back to normal selection. Explicit `--device-id` wins. This setting is documented in the [SDK 14.0.0 release notes](sdk-release-notes-14.0.0.md) and checked by the [released iOS builder](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/iphone/cli/commands/_build.js#L676).
 
 ### CLI behaviour
 
@@ -267,4 +269,4 @@ is also why this one is not in version control and that one is.
 
 ## Release scope
 
-CLI commands and SDK build support are versioned separately. `ti serve` belongs to the Vite integration: check installed `ti serve --help` and the runtime's supported SDK versions before adopting it in an SDK 14.0.0.GA project. A command listed by a newer CLI does not establish support in the selected SDK. For API contracts use the project's versioned reference.
+CLI commands and SDK build support are versioned separately. `ti serve` belongs to the Vite integration: check installed `ti serve --help` and the runtime's supported SDK versions before adopting it in an SDK 14.0.1.GA project. A command listed by a newer CLI does not establish support in the selected SDK. For API contracts use the project's versioned reference.

@@ -1,6 +1,6 @@
 # Notifications
 
-Based on the [current official guide](https://titaniumsdk.com/docs/build/notifications.md). Examples target released SDK 14.0.0.GA; verify the selected SDK before adopting version-specific behavior.
+Based on the [current official guide](https://titaniumsdk.com/docs/build/notifications.md). Examples target released SDK 14.0.1.GA; verify the selected SDK before adopting version-specific behavior.
 
 Two kinds, and they share almost nothing in Titanium. A **local** notification
 is scheduled by the app on the device. A **push** notification arrives from a
@@ -130,4 +130,4 @@ The most common "push is broken" causes, in the order worth checking:
 [Using modules](https://titaniumsdk.com/docs/build/modules.md) covers adding capabilities the core SDK
 does not have, which is what `ti.playservices` above is.
 
-Contract corrections: [released Network API](https://github.com/tidev/titanium-sdk/blob/14_0_0_GA/apidoc/Titanium/Network/Network.yml), [UserNotificationCenter](https://github.com/tidev/titanium-sdk/blob/14_0_0_GA/apidoc/Titanium/App/iOS/UserNotificationCenter.yml), [NotificationManager](https://github.com/tidev/titanium-sdk/blob/14_0_0_GA/apidoc/Titanium/Android/NotificationManager/NotificationManager.yml), and [iOS notification cache delivery](https://github.com/tidev/titanium-sdk/blob/14_0_0_GA/iphone/Classes/NetworkModule.m#L253).
+Contract corrections: [released Network API](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/apidoc/Titanium/Network/Network.yml), [UserNotificationCenter](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/apidoc/Titanium/App/iOS/UserNotificationCenter.yml), [NotificationManager](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/apidoc/Titanium/Android/NotificationManager/NotificationManager.yml), and [iOS notification cache delivery](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/iphone/Classes/NetworkModule.m#L253).

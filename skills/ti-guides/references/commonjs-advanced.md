@@ -124,4 +124,4 @@ thing you just added is not working.
 
 Classic `Resources/myModule.js` and Alloy `app/lib/myModule.js` are required as `require('myModule')`; the Alloy source prefix `app/lib/` is not a runtime module prefix. Use literal native requires by ID and declare the module first. Check the selected SDK's versioned API for Node-compatible shims rather than assuming full Node behavior.
 
-Contract correction: [released module copier](https://github.com/tidev/titanium-sdk/blob/14_0_0_GA/cli/lib/module-copier.js).
+Contract correction: [released module copier](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/cli/lib/module-copier.js).
