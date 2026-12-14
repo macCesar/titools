@@ -12,6 +12,7 @@ Compare local commit and tag history with `git ls-remote --tags origin "refs/tag
 | Matching remote tag without a release | Check the producer and in-flight jobs before creating only the missing release. |
 | Existing release or draft | Compare flags, approved text and assets. Obtain specific approval for edits or promotion. Respect immutable releases. |
 | Partial upload | Verify every existing asset by hash. Add only absent approved files after explicit authorization for that edit. Never use clobber. |
+| CI succeeded but delivery is not visible yet | Recheck only the missing registry metadata, distribution tag or artifact. Follow [publication verification](publication.md#execution-and-verification). Report propagation as pending on timeout. Never rerun a successful publish. |
 | CI failed or registry missing | Inspect failed steps and registry propagation. Retry only an authorized, safe missing stage. Never repeat an already successful publish. |
 | All agreed outputs match | Report the verified result. Perform no publication writes. |
 | Wrong SHA, conflicting contents or unknown state | Stop the affected operation. Report expected and observed values with links. Preserve completed work. |
