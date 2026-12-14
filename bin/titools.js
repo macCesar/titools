@@ -22,7 +22,7 @@ program
   .name('titools')
   .description('Titanium SDK Knowledge CLI - Manage skills and knowledge for AI coding assistants')
   .version(PACKAGE_VERSION)
-  .addHelpText('after', '\nRelease skill: $module-release (deprecated alias for one version: $ti-create-release)');
+  .addHelpText('after', '\nRelease skill: $module-release (deprecated alias: $ti-create-release)');
 
 // Install command
 program

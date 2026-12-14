@@ -5,7 +5,7 @@ description: 'Use only when the user explicitly invokes $module-release, /module
 
 # Titanium native module release
 
-This is an explicit-only skill. A generic request that merely discusses releases, builds, tags or directory listings never starts this workflow. Require the current user's explicit invocation by name, including the temporary alias `ti-create-release`. Research agents may read the technical references without initiating a release.
+This is an explicit-only skill. A generic request that merely discusses releases, builds, tags or directory listings never starts this workflow. Require the current user's explicit invocation by name, including the deprecated alias `ti-create-release`. Research agents may read the technical references without initiating a release.
 
 Accept optional `ios`, `android` and one of `patch`, `minor`, `major` in either order, for example `$module-release ios minor`. Preserve natural-language constraints and existing conventions for forks and single-platform modules. Resolve conflicting inputs before affected actions. Never release an app, Titanium SDK or TiTools itself here.
 

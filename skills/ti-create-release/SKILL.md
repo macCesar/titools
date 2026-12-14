@@ -1,6 +1,6 @@
 ---
 name: ti-create-release
-description: 'Use only when the user explicitly invokes $ti-create-release, /ti-create-release or the ti-create-release skill by name. Deprecated for one version. Prefer module-release.'
+description: 'Use only when the user explicitly invokes $ti-create-release, /ti-create-release or the ti-create-release skill by name. Deprecated. Prefer module-release.'
 ---
 
 # Compatibility alias for module-release

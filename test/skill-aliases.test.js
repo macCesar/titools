@@ -79,6 +79,22 @@ test('package copies, custom content and foreign links survive only when appropr
   assert.ok(existsSync(join(mirror, target)));
 });
 
+test('an edited canonical copy prevents migration without replacing either entry', async t => {
+  const { base, dir } = fixture(t);
+  const pkg = join(base, 'package');
+  for (const name of [target, alias]) {
+    cpSync(join(root, 'skills', name), join(pkg, 'skills', name), { recursive: true });
+  }
+  await installSkills(pkg, base, [alias]);
+  const edited = join(dir, target, 'SKILL.md');
+  writeFileSync(edited, 'custom workflow');
+  const original = readFileSync(join(dir, alias, 'SKILL.md'), 'utf8');
+  writeFileSync(join(pkg, 'skills', alias, 'SKILL.md'), 'new alias');
+  await assert.rejects(installSkills(pkg, base, [alias]), /Preserved/);
+  assert.equal(readFileSync(edited, 'utf8'), 'custom workflow');
+  assert.equal(readFileSync(join(dir, alias, 'SKILL.md'), 'utf8'), original);
+});
+
 test('old and refreshed enabled plugin caches suppress only their own names', async t => {
   const { base, mirror } = fixture(t);
   await installSkills(root, base, [alias]);
