@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [5.7.0] - 2026-12-13
+
+### Added
+
+- Add the Android RadioButtons API reference and a working usage example.
+- Add microphone recording examples with platform permissions and error handling.
+- Keep the complete Titanium SDK 14.0.0 release notes alongside the new 14.0.1 notes.
+
+### Changed
+
+- Update Titanium API references and development guides to SDK 14.0.1.GA. Link API tables to the exact registry records for that release.
+- Update Alloy guides and examples for Alloy 3.1.0, including localization, configuration, models, views and widgets.
+- Refresh platform compatibility, CLI, distribution, native module and UI guidance.
+- Keep `ti-create-release` available as a deprecated alias for `module-release` throughout patch and minor releases. Retire it when new features or skills independently warrant a major release.
+
+### Fixed
+
+- Correct API coverage and document differences between published API definitions and SDK behavior for Media, AudioRecorder, RadioButtons and TabGroup.
+- Correct outdated and incomplete documentation links.
+- Preserve customized release skills during upgrades.
+- Clarify repository visibility checks and how to verify delayed publication without repeating a successful release.
+
 ## [5.6.0] - 2026-12-13
 
 ### Added

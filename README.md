@@ -10,7 +10,7 @@ TiTools is a Titanium SDK toolkit for AI coding assistants. It ships 14 skills â
 
 The reference files are maintained against official documentation whenever an official source exists, so the assistant can retrieve current framework behavior instead of guessing from generic training data. As of v5.0.0 those sources are the Titanium SDK's own API definitions and the rewritten guides at [titaniumsdk.com](https://titaniumsdk.com). [Where the references come from](#where-the-references-come-from) has the detail.
 
-The core API and SDK guide references target Titanium SDK 14.0.0.GA. They link to the matching released contracts; native modules retain their own versioned sources. The five reference skills can also be synchronized into [tidev/skills](https://github.com/tidev/skills), with TiTools as their maintenance source. See [the contribution workflow](CONTRIBUTING.md#synchronize-the-tidev-reference-skills) for the maintainer command.
+The core API and SDK guide references target Titanium SDK 14.0.1.GA. The API tables link to exact registry records alongside the rolling 14.0 documentation. Alloy examples are checked against Alloy 3.1.0. Native modules retain their own versioned sources. The five reference skills can also be synchronized into [tidev/skills](https://github.com/tidev/skills), with TiTools as their maintenance source. See [the contribution workflow](CONTRIBUTING.md#synchronize-the-tidev-reference-skills) for the maintainer command.
 
 Without TiTools, assistants rely on general training data. That data can be outdated or too generic for Titanium work. With TiTools, the assistant can look up Alloy architecture, memory cleanup patterns, PurgeTSS utility classes, and platform-specific APIs.
 
@@ -200,7 +200,7 @@ Explicitly invoke `$module-release` in Codex, `/module-release` in Claude Code o
 
 The skill plans semantic commits, manifest and documentation updates, testing and ZIP builds. It shows the exact public text and waits for approval. It verifies archive contents, hashes, remote tags and release assets, resumes incomplete publications and reports module directory discovery separately. An explicit readiness review stays read-only.
 
-`ti-create-release` forwards to `module-release` for one published version. The menu lists only the canonical skill. Updates preserve the selection and install both spellings. The following version retires the alias. Modified or unrelated copies at migration paths are preserved and reported. If an older updater installed only the forwarding entry, run `titools update` with the current CLI to restore the pair.
+The deprecated `ti-create-release` alias forwards to `module-release`. It stays available through all patch and minor releases until new features or skills warrant a major TiTools release. The menu lists only the canonical skill. Updates preserve the selection and install both spellings. Modified or unrelated copies at migration paths are preserved and reported. If an older updater installed only the forwarding entry, run `titools update` with the current CLI to restore the pair.
 
 ## Where the references come from
 
