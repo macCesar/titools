@@ -1,7 +1,7 @@
 # Ti.UI.iOS Namespace API Reference
 
 ## Ti.UI.iOS
-> Full released contract: [Titanium.UI.iOS](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.iOS)
+> [Titanium.UI.iOS](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/00975d34d5a77bc6.json)
 
 > Apple iOS specific UI capabilities.  All properties, methods and events in this namespace will only work on Apple iOS devices.
 > Extends Ti.Module
@@ -11,10 +11,10 @@
 ### Properties (unique: 4/160)
 | Property | Type | Platform | Description |
 |----------|------|----------|-------------|
-| forceTouchSupported | Boolean | ios | Determines if the 3D-Touch capability "Force Touc… |
-| appBadge | Number | ios | Value of the badge for the application's springbo… |
-| appSupportsShakeToEdit | Boolean | ios | Determines whether the shake to edit system-wide … |
-| statusBarBackgroundColor | String \| Ti.UI.Color | ios | Sets the global status bar background color for t… |
+| forceTouchSupported | Boolean | ios | Determines if the 3D-Touch capability "Force Touch" is supported (`true`) or not (`false`) by the device. |
+| appBadge | Number | ios | Value of the badge for the application's springboard icon. |
+| appSupportsShakeToEdit | Boolean | ios | Determines whether the shake to edit system-wide capability is enabled. |
+| statusBarBackgroundColor | String \| Ti.UI.Color | ios | Sets the global status bar background color for the application. Android does not support setting instances of [Titanium.UI.Color](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Color) |
 
 ### Constants (154)
 - **ACTION_POLICY_\***: ACTION_POLICY_CANCEL, ACTION_POLICY_ALLOW
@@ -77,38 +77,40 @@
 - **TABLEVIEW_INDEX_\***: TABLEVIEW_INDEX_SEARCH
 
 
-### Methods (29)
+### Methods (31)
 | Method | Returns | Platform | Description |
 |--------|---------|----------|-------------|
-| createLivePhotoBadge(type) | Ti.Blob | ios | Creates a live photo badge to be used together wi… |
-| createButtonConfiguration(parameters) | Ti.UI.iOS.ButtonConfiguration | ios | Creates a button configuration object for customi… |
+| createApplicationShortcuts(parameters) | Ti.UI.iOS.ApplicationShortcuts | ios | Creates the [application shortcuts](api-ui-ios.md#tiuiiosapplicationshortcuts) manager. |
+| createFeedbackGenerator(parameters) | Ti.UI.iOS.FeedbackGenerator | ios | Supply a `FEEDBACK_GENERATOR_TYPE_*` constant as `type` at creation. See [haptic feedback](api-ui-ios.md#tiuiiosfeedbackgenerator). |
+| createLivePhotoBadge(type) | Ti.Blob | ios | Creates a live photo badge to be used together with the [Titanium.UI.iOS.LivePhotoView](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.LivePhotoView) API. |
+| createButtonConfiguration(parameters) | Ti.UI.iOS.ButtonConfiguration | ios | Creates a button configuration object for customizing button appearance. |
 | systemImage(name, parameters) | Ti.Blob | ios | Get image from SF Symbols provided by Apple. |
-| createAnchorAttachmentBehavior(parameters) | Ti.UI.iOS.AnchorAttachmentBehavior | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createAnimator(parameters) | Ti.UI.iOS.Animator | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createBlurView(parameters) | Ti.UI.iOS.BlurView | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createCollisionBehavior(parameters) | Ti.UI.iOS.CollisionBehavior | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createCoverFlowView(parameters) | Ti.UI.iOS.CoverFlowView | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createDocumentViewer(parameters) | Ti.UI.iOS.DocumentViewer | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createDynamicItemBehavior(parameters) | Ti.UI.iOS.DynamicItemBehavior | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createGravityBehavior(parameters) | Ti.UI.iOS.GravityBehavior | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createLivePhotoView(parameters) | Ti.UI.iOS.LivePhotoView | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createMenuPopup(parameters) | Ti.UI.iOS.MenuPopup | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createNavigationWindow(parameters) | Ti.UI.iOS.NavigationWindow | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createPreviewAction(parameters) | Ti.UI.iOS.PreviewAction | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createPreviewActionGroup(parameters) | Ti.UI.iOS.PreviewActionGroup | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createPreviewContext(parameters) | Ti.UI.iOS.PreviewContext | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createPushBehavior(parameters) | Ti.UI.iOS.PushBehavior | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createSnapBehavior(parameters) | Ti.UI.iOS.SnapBehavior | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createSplitWindow(parameters) | Ti.UI.iOS.SplitWindow | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createStepper(parameters) | Ti.UI.iOS.Stepper | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createSystemButton(parameters) | Ti.UI.iOS.SystemButton | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createTabbedBar(parameters) | Ti.UI.iOS.TabbedBar | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createToolbar(parameters) | Ti.UI.iOS.Toolbar | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createTransitionAnimation(parameters) | Ti.UI.iOS.TransitionAnimation | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createViewAttachmentBehavior(parameters) | Ti.UI.iOS.ViewAttachmentBehavior | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createWebViewConfiguration(parameters) | Ti.UI.iOS.WebViewConfiguration | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createWebViewDecisionHandler(parameters) | Ti.UI.iOS.WebViewDecisionHandler | ios | Creates and returns an instance of <Titanium.UI.i… |
-| createWebViewProcessPool(parameters) | Ti.UI.iOS.WebViewProcessPool | ios | Creates and returns an instance of <Titanium.UI.i… |
+| createAnchorAttachmentBehavior(parameters) | Ti.UI.iOS.AnchorAttachmentBehavior | ios | Creates and returns an instance of [Titanium.UI.iOS.AnchorAttachmentBehavior](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.AnchorAttachmentBehavior). |
+| createAnimator(parameters) | Ti.UI.iOS.Animator | ios | Creates and returns an instance of [Titanium.UI.iOS.Animator](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.Animator). |
+| createBlurView(parameters) | Ti.UI.iOS.BlurView | ios | Creates and returns an instance of [Titanium.UI.iOS.BlurView](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.BlurView). |
+| createCollisionBehavior(parameters) | Ti.UI.iOS.CollisionBehavior | ios | Creates and returns an instance of [Titanium.UI.iOS.CollisionBehavior](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.CollisionBehavior). |
+| createCoverFlowView(parameters) | Ti.UI.iOS.CoverFlowView | ios | Creates and returns an instance of [Titanium.UI.iOS.CoverFlowView](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.CoverFlowView). |
+| createDocumentViewer(parameters) | Ti.UI.iOS.DocumentViewer | ios | Creates and returns an instance of [Titanium.UI.iOS.DocumentViewer](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.DocumentViewer). |
+| createDynamicItemBehavior(parameters) | Ti.UI.iOS.DynamicItemBehavior | ios | Creates and returns an instance of [Titanium.UI.iOS.DynamicItemBehavior](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.DynamicItemBehavior). |
+| createGravityBehavior(parameters) | Ti.UI.iOS.GravityBehavior | ios | Creates and returns an instance of [Titanium.UI.iOS.GravityBehavior](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.GravityBehavior). |
+| createLivePhotoView(parameters) | Ti.UI.iOS.LivePhotoView | ios | Creates and returns an instance of [Titanium.UI.iOS.LivePhotoView](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.LivePhotoView). |
+| createMenuPopup(parameters) | Ti.UI.iOS.MenuPopup | ios | Creates and returns an instance of [Titanium.UI.iOS.MenuPopup](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.MenuPopup). |
+| createNavigationWindow(parameters) | Ti.UI.iOS.NavigationWindow | ios | Creates and returns an instance of [Titanium.UI.iOS.NavigationWindow](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.NavigationWindow). |
+| createPreviewAction(parameters) | Ti.UI.iOS.PreviewAction | ios | Creates and returns an instance of [Titanium.UI.iOS.PreviewAction](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.PreviewAction). |
+| createPreviewActionGroup(parameters) | Ti.UI.iOS.PreviewActionGroup | ios | Creates and returns an instance of [Titanium.UI.iOS.PreviewActionGroup](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.PreviewActionGroup). |
+| createPreviewContext(parameters) | Ti.UI.iOS.PreviewContext | ios | Creates and returns an instance of [Titanium.UI.iOS.PreviewContext](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.PreviewContext). |
+| createPushBehavior(parameters) | Ti.UI.iOS.PushBehavior | ios | Creates and returns an instance of [Titanium.UI.iOS.PushBehavior](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.PushBehavior). |
+| createSnapBehavior(parameters) | Ti.UI.iOS.SnapBehavior | ios | Creates and returns an instance of [Titanium.UI.iOS.SnapBehavior](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.SnapBehavior). |
+| createSplitWindow(parameters) | Ti.UI.iOS.SplitWindow | ios | Creates and returns an instance of [Titanium.UI.iOS.SplitWindow](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.SplitWindow). |
+| createStepper(parameters) | Ti.UI.iOS.Stepper | ios | Creates and returns an instance of [Titanium.UI.iOS.Stepper](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.Stepper). |
+| createSystemButton(parameters) | Ti.UI.iOS.SystemButton | ios | Creates and returns an instance of [Titanium.UI.iOS.SystemButton](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.SystemButton). |
+| createTabbedBar(parameters) | Ti.UI.iOS.TabbedBar | ios | Creates and returns an instance of [Titanium.UI.iOS.TabbedBar](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.TabbedBar). |
+| createToolbar(parameters) | Ti.UI.iOS.Toolbar | ios | Creates and returns an instance of [Titanium.UI.iOS.Toolbar](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.Toolbar). |
+| createTransitionAnimation(parameters) | Ti.UI.iOS.TransitionAnimation | ios | Creates and returns an instance of [Titanium.UI.iOS.TransitionAnimation](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.TransitionAnimation). |
+| createViewAttachmentBehavior(parameters) | Ti.UI.iOS.ViewAttachmentBehavior | ios | Creates and returns an instance of [Titanium.UI.iOS.ViewAttachmentBehavior](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.ViewAttachmentBehavior). |
+| createWebViewConfiguration(parameters) | Ti.UI.iOS.WebViewConfiguration | ios | Creates and returns an instance of [Titanium.UI.iOS.WebViewConfiguration](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.WebViewConfiguration). |
+| createWebViewDecisionHandler(parameters) | Ti.UI.iOS.WebViewDecisionHandler | ios | Creates and returns an instance of [Titanium.UI.iOS.WebViewDecisionHandler](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.WebViewDecisionHandler). |
+| createWebViewProcessPool(parameters) | Ti.UI.iOS.WebViewProcessPool | ios | Creates and returns an instance of [Titanium.UI.iOS.WebViewProcessPool](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.WebViewProcessPool). |
 
 ### SDK 14.0.0 constants
 

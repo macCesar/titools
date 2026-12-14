@@ -7,7 +7,7 @@ description: 'Use when looking up properties, methods, events, constants, or typ
 
 ## Overview
 
-API reference for the Titanium SDK and TiDev-maintained modules. Use it to look up properties, methods, events, constants, and type signatures across 306 types grouped into 22 reference files.
+API reference for the Titanium SDK and TiDev-maintained modules. Use it to look up properties, methods, events, constants, and type signatures across 307 types grouped into 22 reference files.
 
 ## When to use
 
@@ -34,9 +34,11 @@ Do NOT use for:
 
 ## Release scope and authoritative contracts
 
-The core SDK tables are anchored to **14.0.0.GA**. Match the app's selected SDK before using a contract: `/docs/sdk` is the general API index, while [the 14.0.0 API index](https://titaniumsdk.com/docs/sdk/14.0.0) is explicitly release-scoped. Do not treat the general index or an unreleased `main` API as a feature of the installed GA.
+The core tables target **14.0.1.GA**. Check the SDK selected by the app. Use the [14.0 API index](https://titaniumsdk.com/docs/sdk/14.0) for navigation. The site redirects patch URLs to the minor line, so even a URL containing 14.0.0 can return 14.0.1. Check the version in the rendered Markdown. The general `/docs/sdk` index and SDK `main` can describe different releases.
 
-For a core type, use its complete name in the release URL, for example [Titanium.UI.Window in 14.0.0](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Window). The canonical source is the matching YAML under [tidev/titanium-sdk, tag 14_0_0_GA, apidoc](https://github.com/tidev/titanium-sdk/tree/14_0_0_GA/apidoc). Complete descriptions, examples, inherited contracts, permission/setup requirements and version restrictions take precedence over a shortened table summary. A table's em dash does not by itself distinguish a null default from an undocumented one. Method rows abbreviate parameter names; optionality, parameter types/defaults and event payload fields require the complete contract. Generated factory methods accept an optional creation dictionary.
+For an exact patch, look up the full type name in that release's [contents index](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/14.0.1/contents.json) and open the corresponding file under `registry/sdk/_pool/` at the same revision. The **14.0.1 JSON** links below the type headings point directly to those records. For an older target select its own index and SDK tag. When `since` conflicts with the registry, check the same tag's implementation and [release notes](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/14.0.1/release-notes.md) before recommending the API.
+
+For example, compare [Window in 14.0](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Window) with the [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/246e37c4f1f7c0cf.json). The canonical source is the matching YAML under [tidev/titanium-sdk, tag 14_0_1_GA, apidoc](https://github.com/tidev/titanium-sdk/tree/14_0_1_GA/apidoc). Complete descriptions, examples, inherited contracts, permission/setup requirements and version restrictions take precedence over a shortened table summary. A table's em dash does not by itself distinguish a null default from an undocumented one. Method rows abbreviate parameter names; optionality, parameter types/defaults and event payload fields require the complete contract. Check each factory’s creation requirements. A generated signature can mark the dictionary optional even when the native implementation requires specific keys.
 
 `Modules.*` types belong to independently versioned native modules. Verify their own module release and documentation; the core SDK's version does not establish a Map, BLE, NFC or other module's behavior. For guide material use [tidev/titaniumsdk.com](https://github.com/tidev/titaniumsdk.com), which owns the current website. The old titanium-docs repository is historical provenance only, excluded from the current guide content.
 
@@ -51,7 +53,7 @@ For a core type, use its complete name in the release URL, for example [Titanium
 | `Ti.UI.Animation`, `Ti.UI.Matrix2D`, `Ti.UI.Matrix3D`, `Ti.UI.WebView`, ... | [api-ui-extras.md](references/api-ui-extras.md) | Ti.UI Extras (13 APIs) |
 | `Ti.UI.iOS` and related types | [namespace and constants](references/api-ui-ios-namespace.md), [SplitWindow](references/api-ui-ios-split-window.md), [other iOS UI types](references/api-ui-ios.md) | Ti.UI.iOS (36 APIs) |
 | `Ti.UI.iOS` Animator / Physics | [api-ui-ios-animator.md](references/api-ui-ios-animator.md) | Ti.UI.iOS Animator & Physics (8 APIs) |
-| `Ti.UI.Android`, `Ti.UI.iPad` | [api-ui-android.md](references/api-ui-android.md) | Ti.UI.Android (10 APIs) |
+| `Ti.UI.Android`, `Ti.UI.Android.RadioButtons`, `Ti.UI.iPad` | [api-ui-android.md](references/api-ui-android.md) | Ti.UI.Android (11 APIs) |
 | `Ti.Android`, `Ti.Android.ActionBar`, `Ti.Android.Activity`, ... | [api-android.md](references/api-android.md) | Ti.Android (17 APIs) |
 | `Ti.App`, `Ti.App.Properties`, `Ti.App.iOS`, `Ti.Platform`, ... | [api-app-platform.md](references/api-app-platform.md) | Ti.App & Ti.Platform (19 APIs) |
 | `Ti.Media`, `Ti.Media.AudioPlayer`, `Ti.Media.AudioRecorder`, ... | [api-media.md](references/api-media.md) | Ti.Media (9 APIs) |

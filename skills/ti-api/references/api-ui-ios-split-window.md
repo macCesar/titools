@@ -2,7 +2,7 @@
 
 ## Ti.UI.iOS.SplitWindow
 
-> Full released contract: [Titanium.UI.iOS.SplitWindow](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.iOS.SplitWindow)
+> [Titanium.UI.iOS.SplitWindow](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.SplitWindow) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/ff210d021adfc308.json)
 > A window managing master/detail view controllers. Extends `Ti.UI.Window`; iPhone/iPad/macOS.
 
 Set both `masterView` and `detailView` before opening. SplitWindow is a top-level window and cannot be added inside another window or view.
@@ -47,7 +47,7 @@ Observe `displaymodechange` to react to the result; the system chooses the final
 | collapse | No additional fields declared | SDK 14.0.0+: changes to one column, for example at compact width. |
 | expand | No additional fields declared | SDK 14.0.0+: changes from one to two columns. |
 
-### Deprecated legacy controls
+### Properties (deprecated legacy controls)
 
 All five properties and both setters remain declared, but are deprecated since SDK 14.0.0. Layout is system-owned; the properties have no effect. The old 0.25–0.5 portrait/landscape fraction restriction does not define the replacement API.
 
@@ -59,7 +59,14 @@ All five properties and both setters remain declared, but are deprecated since S
 | portraitSplit | Number / master width divided by screen width | `primaryColumnWidthFraction` |
 | landscapeSplit | Number / master width divided by screen height | `primaryColumnWidthFraction` |
 
-`setShowMasterInPortrait(showMasterInPortrait: Boolean, options?: AnimatedOptions)` and `setMasterIsOverlayed(masterIsOverlayed: Boolean, options?: AnimatedOptions)` retain their signatures and void returns. Their `options` are ignored; the declared legacy default remains `{ animated: false }`. Use `displayMode` and `splitBehavior` instead.
+### Methods (deprecated legacy controls)
+
+| Method | Returns | Platform | Description |
+|--------|---------|----------|-------------|
+| setShowMasterInPortrait(showMasterInPortrait, options?) | void | ios | Takes a Boolean and optional AnimatedOptions. Use `displayMode` instead. |
+| setMasterIsOverlayed(masterIsOverlayed, options?) | void | ios | Takes a Boolean and optional AnimatedOptions. Use `splitBehavior` instead. |
+
+Both setters ignore `options`. The declared legacy default remains `{ animated: false }`.
 
 Inherited `transitionAnimation`, `swipeToClose` and `setToolbar` remain excluded by this type's declaration. See [Window](api-ui-windows-navigation.md#tiuiwindow) for other inherited members and [AnimatedOptions](api-ui-windows-navigation.md#animatedoptions) for the dictionary.
 

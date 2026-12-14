@@ -10,6 +10,7 @@
 - [Ti.UI.Android.DrawerLayout](#tiuiandroiddrawerlayout)
 - [Ti.UI.Android.FloatingActionButton](#tiuiandroidfloatingactionbutton)
 - [Ti.UI.Android.ProgressIndicator](#tiuiandroidprogressindicator)
+- [Ti.UI.Android.RadioButtons](#tiuiandroidradiobuttons)
 - [Ti.UI.Android.SearchView](#tiuiandroidsearchview)
 - [Ti.UI.Android.Snackbar](#tiuiandroidsnackbar)
 - [Ti.UI.iPad.Popover](#tiuiipadpopover)
@@ -18,7 +19,7 @@
 <!-- TOC-END -->
 
 ## Ti.UI.Android
-> Full released contract: [Titanium.UI.Android](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android)
+> [Titanium.UI.Android](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/82fa30240ea77695.json)
 
 > The Android-specific UI capabilities. All properties, methods and events in this namespace will only work on Android systems.  #### Drawer Layout  The drawer-layout components acts as a top-level container for window content that allows for interactive "drawer" views to be pulled out from one or both vertical edges of the window. It is represented by a `centerView` and optional `leftView` and `rightView` components that can be swiped in and out with additional configuration and transitions. Learn more about drawer-layouts in it's dedicated <Titanium.UI.Android.DrawerLayout> docs.
 > Extends Ti.Module
@@ -42,9 +43,9 @@ button.addEventListener('click', function() {
 });
 ```
 
-Complete overview, setup, examples and version restrictions: [official Titanium.UI.Android API](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android).
+14.0 overview, setup, examples and version restrictions: [official Titanium.UI.Android API](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android).
 
-### Constants (101)
+### Constants (100)
 - **FLAG_LAYOUT_NO_\***: FLAG_LAYOUT_NO_LIMITS
 - **FLAG_TRANSLUCENT_\***: FLAG_TRANSLUCENT_NAVIGATION, FLAG_TRANSLUCENT_STATUS
 - **GRAVITY_\***: GRAVITY_BOTTOM, GRAVITY_CENTER, GRAVITY_END, GRAVITY_FILL, GRAVITY_LEFT, GRAVITY_RIGHT, GRAVITY_START, GRAVITY_TOP
@@ -84,7 +85,6 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 - **SOFT_KEYBOARD_DEFAULT_ON_\***: SOFT_KEYBOARD_DEFAULT_ON_FOCUS
 - **SOFT_KEYBOARD_HIDE_ON_\***: SOFT_KEYBOARD_HIDE_ON_FOCUS
 - **SOFT_KEYBOARD_SHOW_ON_\***: SOFT_KEYBOARD_SHOW_ON_FOCUS
-- **STATUS_BAR_\***: STATUS_BAR_LIGHT
 - **SWITCH_STYLE_\***: SWITCH_STYLE_CHECKBOX, SWITCH_STYLE_TOGGLEBUTTON, SWITCH_STYLE_SWITCH
 - **TAB_MODE_\***: TAB_MODE_FIXED, TAB_MODE_SCROLLABLE
 - **TABS_STYLE_\***: TABS_STYLE_DEFAULT
@@ -105,19 +105,20 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 - **WEBVIEW_SCROLLBARS_HIDE_\***: WEBVIEW_SCROLLBARS_HIDE_VERTICAL, WEBVIEW_SCROLLBARS_HIDE_HORIZONTAL, WEBVIEW_SCROLLBARS_HIDE_ALL
 
 
-### Methods (12)
+### Methods (13)
 | Method | Returns | Platform | Description |
 |--------|---------|----------|-------------|
 | harmonizedColor(color) | String | android | Creates a harmonizing color |
 | moveToBackground(—) | void | android | Moves the app to the background |
 | hideSoftKeyboard(—) | void | android | Hides the soft keyboard. |
-| openPreferences(—) | void | android | Opens an application preferences dialog, using the native Android system settin… |
-| getColorResource(resourceIdOrColorName) | Ti.UI.Color | android | Returns a <Ti.Color> instance for a color defined by the system or user resourc… |
+| openPreferences(—) | void | android | Opens an application preferences dialog, using the native Android system settings interface, defined by the platform-specific `preferences.xml` and `array.xml` files. |
+| getColorResource(resourceIdOrColorName) | Ti.UI.Color | android | Returns a [Titanium.UI.Color](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Color) instance for a color defined by the system or user resources (colors.xml) |
 | createCardView(parameters) | Ti.UI.Android.CardView | android | Creates and returns an instance of <Titanium.UI.Android.CardView>. |
 | createCollapseToolbar(parameters) | Ti.UI.Android.CollapseToolbar | android | Creates and returns an instance of <Titanium.UI.Android.CollapseToolbar>. |
 | createDrawerLayout(parameters) | Ti.UI.Android.DrawerLayout | android | Creates and returns an instance of <Titanium.UI.Android.DrawerLayout>. |
 | createFloatingActionButton(parameters) | Ti.UI.Android.FloatingActionButton | android | Creates and returns an instance of <Titanium.UI.Android.FloatingActionButton>. |
 | createProgressIndicator(parameters) | Ti.UI.Android.ProgressIndicator | android | Creates and returns an instance of <Titanium.UI.Android.ProgressIndicator>. |
+| createRadioButtons(parameters) | Ti.UI.Android.RadioButtons | android | Create a native radio group. See the release caveat below. |
 | createSearchView(parameters) | Ti.UI.Android.SearchView | android | Creates and returns an instance of <Titanium.UI.Android.SearchView>. |
 | createSnackbar(parameters) | Ti.UI.Android.Snackbar | android | Creates and returns an instance of <Titanium.UI.Android.Snackbar>. |
 
@@ -125,7 +126,7 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 ---
 
 ## Ti.UI.Android.CardView
-> Full released contract: [Titanium.UI.Android.CardView](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android.CardView)
+> [Titanium.UI.Android.CardView](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android.CardView) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/5884e0cefa90c931.json)
 
 > CardView provides a layout container with rounded corners and a shadow indicating the view is elevated.
 > Extends Ti.UI.View
@@ -133,7 +134,7 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 
 | Android |
 | ------- |
-| [Android API reference](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android.CardView) |
+| [Android API reference](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android.CardView) |
 
 Use a CardView to layout content that:
 
@@ -142,11 +143,11 @@ Use a CardView to layout content that:
   * Supports variable length content or displays more than three lines of text
   * Contains rich content or interactive elements, such as comments or a favorite button
 
-If you are displaying a collection of the same type in a uniform layout without many actions, use a [ListView](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.ListView) or [TableView](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.TableView) instead.
+If you are displaying a collection of the same type in a uniform layout without many actions, use a [ListView](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.ListView) or [TableView](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.TableView) instead.
 
 For design guidelines, see
 
-Complete overview, setup, examples and version restrictions: [official Titanium.UI.Android.CardView API](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android.CardView).
+14.0 overview, setup, examples and version restrictions: [official Titanium.UI.Android.CardView API](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android.CardView).
 
 ### Properties (unique: 11/66)
 | Property | Type | Default | Platform | Description |
@@ -155,8 +156,8 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 | borderRadius | Number | 0 | android | Corner radius for CardView. |
 | elevation | Number | — | android | Elevation for CardView. |
 | maxElevation | Number | — | android | Maximum Elevation for CardView. |
-| preventCornerOverlap | Boolean | false | android | Add padding to CardView on API level 20 and before to prevent intersections bet… |
-| useCompatPadding | Boolean | false | android | Add padding on API level 21 and above to have the same measurements with previo… |
+| preventCornerOverlap | Boolean | false | android | Add padding to CardView on API level 20 and before to prevent intersections between the Card content and rounded corners. |
+| useCompatPadding | Boolean | false | android | Add padding on API level 21 and above to have the same measurements with previous versions. |
 | padding | Number | — | android | Inner padding between the edges of the Card and children of the CardView. |
 | paddingBottom | Number | — | android | Inner padding between the bottom edge of the Card and children of the CardView. |
 | paddingLeft | Number | — | android | Inner padding between the left edge of the Card and children of the CardView. |
@@ -169,7 +170,7 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 ---
 
 ## Ti.UI.Android.CollapseToolbar
-> Full released contract: [Titanium.UI.Android.CollapseToolbar](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android.CollapseToolbar)
+> [Titanium.UI.Android.CollapseToolbar](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android.CollapseToolbar) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/d8f2bd89033571f1.json)
 
 > A collapsing toolbar layout.
 > Extends Ti.UI.View
@@ -177,7 +178,7 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 
 | Android |
 | ------- |
-| [Android API reference](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android.CollapseToolbar) |
+| [Android API reference](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android.CollapseToolbar) |
 
 CollapseToolbar acts as a top-level container for window content that allows to set a parallax image and title in the toolbar. The main content goes into `centerView` and will automatically be scrollable.
 
@@ -188,14 +189,14 @@ Inherited `addEventListener`, `fireEvent` and `removeEventListener` are supporte
 |----------|------|---------|----------|-------------|
 | barColor | String | — | android | Background color of the extended toolbar when no image is shown. |
 | contentScrimColor | String | — | android | Background color of the small toolbar when the content is scrolled up. |
-| image | String | — | android | Background image for the full size toolbar. Has a parallax effect when scrollin… |
+| image | String | — | android | Background image for the full size toolbar. Has a parallax effect when scrolling upwards. |
 | imageHeight | Number | 250 | android | Height of the image. Use `height` for the height of the extended toolbar. |
 | title | String | — | android | Title of the toolbar. |
 | color | String | — | android | Color of the title. |
 | navigationIconColor | String | — | android | Color of the back arrow. |
 | contentView | Ti.UI.View | — | android | Main view below the toolbar. |
 | displayHomeAsUp | Boolean | — | android | Displays an "up" affordance on the "home" area of the action bar. |
-| flags | Number | — | android | Scroll flags. Check [Android documentation](https://developer.android.com/refer… |
+| flags | Number | — | android | Scroll flags. Check [Android documentation](https://developer.android.com/reference/com/google/android/material/appbar/AppBarLayout.LayoutParams#constants_1) for more details. |
 | onHomeIconItemSelected | Callback | — | android | Callback function called when the home icon is clicked. |
 
 
@@ -204,7 +205,7 @@ Inherited `addEventListener`, `fireEvent` and `removeEventListener` are supporte
 ---
 
 ## Ti.UI.Android.DrawerLayout
-> Full released contract: [Titanium.UI.Android.DrawerLayout](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android.DrawerLayout)
+> [Titanium.UI.Android.DrawerLayout](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android.DrawerLayout) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/74dac80f46dc1f38.json)
 
 > A panel that displays the app's main navigation options on the left edge of the screen.
 > Extends Ti.UI.View
@@ -212,7 +213,7 @@ Inherited `addEventListener`, `fireEvent` and `removeEventListener` are supporte
 
 | Android |
 | ------- |
-| [Android API reference](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android.DrawerLayout) |
+| [Android API reference](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android.DrawerLayout) |
 
 DrawerLayout acts as a top-level container for window content that allows for interactive "drawer" views to be pulled out from one or both vertical edges of the window.
 
@@ -266,7 +267,7 @@ For design guidelines, see [Google Design Guidelines: DrawerLayout](https://deve
 ---
 
 ## Ti.UI.Android.FloatingActionButton
-> Full released contract: [Titanium.UI.Android.FloatingActionButton](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android.FloatingActionButton)
+> [Titanium.UI.Android.FloatingActionButton](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android.FloatingActionButton) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/c3b772834ccc2513.json)
 
 > A floating action button (FAB) is a circular button that triggers the primary action in your app's UI.
 > Extends Ti.UI.View
@@ -292,7 +293,7 @@ For design guidelines, see [Material design: Snackbars](https://material.io/comp
 ---
 
 ## Ti.UI.Android.ProgressIndicator
-> Full released contract: [Titanium.UI.Android.ProgressIndicator](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android.ProgressIndicator)
+> [Titanium.UI.Android.ProgressIndicator](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android.ProgressIndicator) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/d67f9e1466a474f2.json)
 
 > A progress dialog or a horizontal progress bar in the title of the window.
 > Extends Ti.UI.View
@@ -300,7 +301,7 @@ For design guidelines, see [Material design: Snackbars](https://material.io/comp
 
 | Android |
 | ------- |
-| [Android API reference](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android.ProgressIndicator) |
+| [Android API reference](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android.ProgressIndicator) |
 
 A progress indicator can be used to show the progress of an operation in the UI to let the user know that some action is taking place. It is used to indicate an ongoing activity of determinate or indeterminate length.
 
@@ -311,8 +312,8 @@ A progress indicator can be either a progress dialog or a horizontal progress ba
 ### Properties (unique: 8/30)
 | Property | Type | Default | Platform | Description |
 |----------|------|---------|----------|-------------|
-| cancelable | Boolean | — | android | When `true` allows the user to cancel the progress dialog by pressing the BACK … |
-| canceledOnTouchOutside | Boolean | false | android | When `cancelable` is set to `true` and this is set to `true`, the dialog is can… |
+| cancelable | Boolean | — | android | When `true` allows the user to cancel the progress dialog by pressing the BACK button. |
+| canceledOnTouchOutside | Boolean | false | android | When `cancelable` is set to `true` and this is set to `true`, the dialog is canceled when touched outside the window's bounds. |
 | message | String | — | android | Message text. |
 | messageid | String | — | android | Key identifying a string in the locale file to use for the message text. |
 | min | Number | — | android | Minimum value of the progress bar. |
@@ -321,11 +322,13 @@ A progress indicator can be either a progress dialog or a horizontal progress ba
 | type | Number | <Titanium.UI.Android.PROGRESS_INDICATOR_INDETERMINANT> | android | Type for the progress indicator. |
 
 
+The Android implementation can forward an options argument. The 14.0.1 API contract specifies no options, so use the no-argument calls below for portable behavior.
+
 ### Methods (2)
 | Method | Returns | Platform | Description |
 |--------|---------|----------|-------------|
-| hide(options) | void | android | Hides the progress indicator and stops the animation. |
-| show(options) | void | android | Shows the progress indicator and starts the animation. |
+| hide(—) | void | android | Hides the progress indicator and stops the animation. |
+| show(—) | void | android | Shows the progress indicator and starts the animation. |
 
 ### Events (1)
 | Event | Platform | Description |
@@ -339,12 +342,45 @@ A progress indicator can be either a progress dialog or a horizontal progress ba
 
 | Property | Type | Description |
 |----------|------|-------------|
-| animated | Boolean | If `true`, animate a transition for the method/value change. Note that for most… |
+| animated | Boolean | If `true`, animate a transition for the method/value change. Note that for most uses cases the default is assumed to be `false`. The exceptions tend to be [Titanium.UI.Window](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Window) methods. |
+
+---
+
+## Ti.UI.Android.RadioButtons
+> [Titanium.UI.Android.RadioButtons](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android.RadioButtons) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/1e0385567a372299.json)
+
+Android only. Extends Ti.UI.View with [inherited exclusions](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/apidoc/Titanium/UI/Android/RadioButtons.yml#L13-L26). The 14.0.1 release notes, registry and [native proxy](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/android/modules/ui/src/java/ti/modules/titanium/ui/android/RadioButtonsProxy.java#L18-L33) include this control even though the YAML declares 14.1.0. Check the factory on the selected Android build before use, particularly for apps supporting 14.0.0.
+
+### Properties (unique: 4/31)
+| Property | Type | Default | Platform | Description |
+|----------|------|---------|----------|-------------|
+| labels | Array<String> | — | android | One label per option. Supply these before choosing a position. |
+| selectedIndex | Number | -1 | android | Zero-based selection. Set -1 to clear. Other out-of-range indices are ignored. |
+| color | String \| Ti.UI.Color | — | android | Label text color. |
+| tintColor | String \| Ti.UI.Color | — | android | Radio circle color. |
+
+### Events (1)
+| Event | Platform | Payload | Description |
+|-------|----------|---------|-------------|
+| click | android | index | The clicked option's zero-based Number index. |
+
+```js
+if (Ti.Platform.osname === 'android' && typeof Ti.UI.Android.createRadioButtons === 'function') {
+  const choices = Ti.UI.Android.createRadioButtons({
+    labels: [L('standard'), L('express')],
+    selectedIndex: 0
+  });
+  choices.addEventListener('click', e => Ti.API.info(e.index));
+  win.add(choices);
+}
+```
+
+Supply an existing Window and localized labels. Provide a different selection control when the factory is unavailable.
 
 ---
 
 ## Ti.UI.Android.SearchView
-> Full released contract: [Titanium.UI.Android.SearchView](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android.SearchView)
+> [Titanium.UI.Android.SearchView](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android.SearchView) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/bfb50aff6f354421.json)
 
 > A specialized text field for entering search text.
 > Extends Ti.UI.View
@@ -352,18 +388,18 @@ A progress indicator can be either a progress dialog or a horizontal progress ba
 
 | Android |
 | ------- |
-| [Android API reference](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android.SearchView) |
+| [Android API reference](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android.SearchView) |
 
 `SearchView` provides a user interface to enter a search query and submit a request to a search provider.
 
-Search views are most commonly used for filtering the rows in a [TableView](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.TableView). Similar to [SearchBar](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.SearchBar), you can add a search view to a table view by setting the table view's [search](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.TableView) property. A search view can be used without a `TableView`.
+Search views are most commonly used for filtering the rows in a [TableView](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.TableView). Similar to [SearchBar](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.SearchBar), you can add a search view to a table view by setting the table view's [search](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.TableView) property. A search view can be used without a `TableView`.
 
-You can also use a `SearchView` object as the <Titanium.UI.ListView.searchView> property of a [ListView](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.ListView) object.
+You can also use a `SearchView` object as the <Titanium.UI.ListView.searchView> property of a [ListView](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.ListView) object.
 
 You can also add `SearchView` to an `ActionBar` as a view (see example below).
 
 
-Complete overview, setup, examples and version restrictions: [official Titanium.UI.Android.SearchView API](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android.SearchView).
+14.0 overview, setup, examples and version restrictions: [official Titanium.UI.Android.SearchView API](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android.SearchView).
 
 ### Properties (unique: 7/69)
 | Property | Type | Default | Platform | Description |
@@ -390,12 +426,12 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 | blur | android | Fired when the search view loses focus. |
 | cancel | android | Fired when the cancel button is pressed. |
 | change | android | Fired when the value of the search view changes. |
-| submit | android | If the search query is not empty, fired when the search button is clicked on so… |
+| submit | android | If the search query is not empty, fired when the search button is clicked on soft keyboard |
 
 ---
 
 ## Ti.UI.Android.Snackbar
-> Full released contract: [Titanium.UI.Android.Snackbar](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android.Snackbar)
+> [Titanium.UI.Android.Snackbar](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android.Snackbar) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/d434e630340e7f0a.json)
 
 > Snackbars provide brief messages about app processes at the bottom of the screen.
 > Extends Ti.UI.View
@@ -403,7 +439,7 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 
 | Android |
 | ------- |
-| [Android API reference](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.Android.Snackbar) |
+| [Android API reference](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Android.Snackbar) |
 
 For design guidelines, see [Material design: Snackbars](https://material.io/components/snackbars)
 
@@ -421,7 +457,7 @@ For design guidelines, see [Material design: Snackbars](https://material.io/comp
 ### Methods (1)
 | Method | Returns | Platform | Description |
 |--------|---------|----------|-------------|
-| show(options) | void | android | Show the Snackbar |
+| show(—) | void | android | Show the Snackbar |
 
 ### Events (1)
 | Event | Platform | Description |
@@ -435,12 +471,12 @@ For design guidelines, see [Material design: Snackbars](https://material.io/comp
 
 | Property | Type | Description |
 |----------|------|-------------|
-| animated | Boolean | If `true`, animate a transition for the method/value change. Note that for most… |
+| animated | Boolean | If `true`, animate a transition for the method/value change. Note that for most uses cases the default is assumed to be `false`. The exceptions tend to be [Titanium.UI.Window](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Window) methods. |
 
 ---
 
 ## Ti.UI.iPad.Popover
-> Full released contract: [Titanium.UI.iPad.Popover](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.iPad.Popover)
+> [Titanium.UI.iPad.Popover](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iPad.Popover) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/8b80e5efc86e208b.json)
 
 > A Popover is used to manage the presentation of content in a popover.
 > Extends Ti.UI.View
@@ -450,14 +486,14 @@ A popover is created using the <Titanium.UI.iPad.createPopover> method or **`<Po
 
 Popovers are used to present information temporarily, but in a way that does not take over the entire screen in the way that a modal view does. The popover content is layered on top of the existing content in a special type of window. The popover remains visible until the user taps outside of the popover window or it is explicitly dismissed.
 
-Do not add top-level view containers, such as a `SplitWindow` or `TabGroup`, to a popover. Adding top-level view containers may have unintended side effects. See the [contentView](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.iPad.Popover) property for more information.
+Do not add top-level view containers, such as a `SplitWindow` or `TabGroup`, to a popover. Adding top-level view containers may have unintended side effects. See the [contentView](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iPad.Popover) property for more information.
 
 ### Properties (unique: 4/14)
 | Property | Type | Default | Platform | Description |
 |----------|------|---------|----------|-------------|
 | backgroundColor | String \| Ti.UI.Color | undefined (behaves as transparent) | ios | Sets the background color of the popover. |
 | arrowDirection | Number | — | ios | Indicates the arrow direction of the popover. |
-| contentView | Ti.UI.View | — | ios | View to use for the popover content. Must be set before calling the `show()` me… |
+| contentView | Ti.UI.View | — | ios | View to use for the popover content. Must be set before calling the `show()` method. |
 | passthroughViews | Array<Titanium.UI.View> | — | ios | Passthrough views to use when the popover is shown. |
 
 
@@ -479,7 +515,7 @@ Do not add top-level view containers, such as a `SplitWindow` or `TabGroup`, to 
 
 | Property | Type | Description |
 |----------|------|-------------|
-| animated | Boolean | If `true`, animate a transition for the method/value change. Note that for most… |
+| animated | Boolean | If `true`, animate a transition for the method/value change. Note that for most uses cases the default is assumed to be `false`. The exceptions tend to be [Titanium.UI.Window](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.Window) methods. |
 
 #### ShowPopoverParams
 > Dictionary of options for <Titanium.UI.iPad.Popover.show>.
@@ -487,13 +523,13 @@ Do not add top-level view containers, such as a `SplitWindow` or `TabGroup`, to 
 | Property | Type | Description |
 |----------|------|-------------|
 | animated | Boolean | Indicates whether to animate showing the popover. |
-| rect | Dimension | Sets the arrow position of the popover relative to the attached view object's d… |
+| rect | Dimension | Sets the arrow position of the popover relative to the attached view object's dimensions when showing the popover. |
 | view | Ti.UI.View | Attaches the popover to the specified view when showing the popover. |
 
 ---
 
 ## Ti.UI.iPad
-> Full released contract: [Titanium.UI.iPad](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.UI.iPad)
+> [Titanium.UI.iPad](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iPad) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/e02116e88cd7519b.json)
 
 > iPad specific UI capabilities.
 > Extends Ti.Module

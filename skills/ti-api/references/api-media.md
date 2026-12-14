@@ -16,7 +16,7 @@
 <!-- TOC-END -->
 
 ## Ti.Media
-> Full released contract: [Titanium.Media](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media)
+> [Titanium.Media](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/2f74b72b2629b97a.json)
 
 > The top-level Media module.
 > Extends Ti.Module
@@ -25,43 +25,43 @@
 
 The Media module is used to access the device's media-related functionality, such as using the device's camera and photo gallery, playing media files, or recording audio or video. For examples of using the Media APIs, refer to the [Working with Media APIs guide](https://titaniumsdk.com/docs/build/media) in addition to the other media submodule API documentation. **Note**: Some third party Android camera apps may choose to ignore video recording quality settings. If you wish to specifically set the video quality, don't assume `EXTRA_VIDEO_QUALITY` intent will be respected by the camera app and use Titanium's built-in camera window which can be used to assign the `overlay` property when calling the `showCamera()` method.
 
-### Properties (unique: 28/179)
+### Properties (unique: 28/184)
 | Property | Type | Default | Platform | Description |
 |----------|------|---------|----------|-------------|
 | QUALITY_640x480 | Number | — | both | Media type constant for medium-quality video recording. |
 | QUALITY_IFRAME_1280x720 | Number | — | both | Media type constant for medium-quality video recording. |
 | QUALITY_IFRAME_960x540 | Number | — | ios | Media type constant for medium-quality video recording. |
-| appMusicPlayer | Ti.Media.MusicPlayer | — | ios | An instance of <Titanium.Media.MusicPlayer> representing the app-specific music… |
+| appMusicPlayer | Ti.Media.MusicPlayer | — | ios | An instance of [Titanium.Media.MusicPlayer](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.MusicPlayer) representing the app-specific music player. |
 | audioPlaying | Boolean | — | ios | Returns `true` if the device is playing audio. |
 | audioSessionCategory | String | — | ios | A constant for the audio session category to be used. |
-| availableCameras | Array<Number> | — | both | Array indicating which cameras are available, `CAMERA_FRONT`, `CAMERA_REAR` or … |
+| availableCameras | Array<Number> | — | both | Array indicating which cameras are available, `CAMERA_FRONT`, `CAMERA_REAR` or both. |
 | aspectRatio | Number | Titanium.Media.ASPECT_RATIO_4_3 | android | Aspect ratio of the image. |
 | scalingMode | Number | Titanium.Media.IMAGE_SCALING_ASPECT_FILL | android | Scaling mode of the preview image. |
 | verticalAlign | Number | Titanium.Media.VERTICAL_ALIGN_CENTER | android | Vertical align of the preview image for aspect fit. |
-| useCameraX | Boolean | false | android | To use the new CameraX classes for "camera with overlay" set `useCameraX` to `t… |
+| useCameraX | Boolean | false | android | To use the new CameraX classes for "camera with overlay" set `useCameraX` to `true` |
 | availableCameraMediaTypes | Array<String> | — | ios | Array of media type constants supported for the camera. |
-| availablePhotoGalleryMediaTypes | Array<String> | — | ios | Array of media type constants supported for saving to the device's camera roll … |
+| availablePhotoGalleryMediaTypes | Array<String> | — | ios | Array of media type constants supported for saving to the device's camera roll or saved images album. |
 | availablePhotoMediaTypes | Array<String> | — | ios | Array of media type constants supported for the photo library. |
-| averageMicrophonePower | Number | — | ios | Current average microphone level in dB or -1 if microphone monitoring is disabl… |
+| averageMicrophonePower | Number | — | ios | Current average microphone level in dB or -1 if microphone monitoring is disabled. |
 | cameraFlashMode | Number | <Titanium.Media.CAMERA_FLASH_AUTO> on iOS, <Titanium.Media.CAMERA_FLASH_OFF> on Android | both | Determines how the flash is fired when using the device's camera. |
 | canRecord | Boolean | — | both | `true` if the device has a recording input device available. |
-| currentRoute | RouteDescription | — | ios | Returns a description of the current route, consisting of zero or more input po… |
+| currentRoute | RouteDescription | — | ios | Returns a description of the current route, consisting of zero or more input ports and zero or more output ports. |
 | isCameraSupported | Boolean | — | both | `true` if the device has camera support. |
 | cameraAuthorization | Number | — | ios | Returns the authorization status for the camera. |
-| cameraOutputSizes | Object | — | android | Returns an object of possible `targetImageWidth` and `targetImageHeight` values… |
+| cameraOutputSizes | Object | — | android | Returns an object of possible `targetImageWidth` and `targetImageHeight` values. The output contains a `cameraType` (front or back) and object of width/height values. You have to set `targetImageWidth` and `targetImageHeight` if you want to change the camera image output size. Note: depending on your phone and camera the values won't be used or can be different. |
 | maxZoomLevel | Number | — | android | Returns the max zoom level of the camera. |
 | minZoomLevel | Number | — | android | Returns the min zoom level of the camera. |
-| peakMicrophonePower | Number | — | ios | Current microphone level peak power in dB or -1 if microphone monitoring is dis… |
-| systemMusicPlayer | Ti.Media.MusicPlayer | — | ios | An instance of <Titanium.Media.MusicPlayer> representing the system-wide music … |
+| peakMicrophonePower | Number | — | ios | Current microphone level peak power in dB or -1 if microphone monitoring is disabled. |
+| systemMusicPlayer | Ti.Media.MusicPlayer | — | ios | An instance of [Titanium.Media.MusicPlayer](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.MusicPlayer) representing the system-wide music player. |
 | volume | Number | — | ios | Current volume of the playback device. |
 | torch | Boolean | — | android | Enable or disable the camera torch. |
 | zoomLevel | Number | — | android | Sets the zoom level of the camera. |
 
-### Constants (148)
+### Constants (153)
 - **ASPECT_RATIO_16_\***: ASPECT_RATIO_16_9
 - **ASPECT_RATIO_4_\***: ASPECT_RATIO_4_3
-- **AUDIO_FILEFORMAT_\***: AUDIO_FILEFORMAT_3GP2, AUDIO_FILEFORMAT_3GPP, AUDIO_FILEFORMAT_AIFF, AUDIO_FILEFORMAT_AMR, AUDIO_FILEFORMAT_CAF, AUDIO_FILEFORMAT_MP3, AUDIO_FILEFORMAT_MP4, AUDIO_FILEFORMAT_MP4A, AUDIO_FILEFORMAT_WAVE
-- **AUDIO_FORMAT_\***: AUDIO_FORMAT_AAC, AUDIO_FORMAT_ALAW, AUDIO_FORMAT_ILBC, AUDIO_FORMAT_IMA4, AUDIO_FORMAT_ULAW
+- **AUDIO_FILEFORMAT_\***: AUDIO_FILEFORMAT_3GP2, AUDIO_FILEFORMAT_3GPP, AUDIO_FILEFORMAT_AAC, AUDIO_FILEFORMAT_AIFF, AUDIO_FILEFORMAT_AMR, AUDIO_FILEFORMAT_CAF, AUDIO_FILEFORMAT_MP3, AUDIO_FILEFORMAT_MP4, AUDIO_FILEFORMAT_MP4A, AUDIO_FILEFORMAT_WAVE
+- **AUDIO_FORMAT_\***: AUDIO_FORMAT_AAC, AUDIO_FORMAT_AAC_ELD, AUDIO_FORMAT_AMR_NB, AUDIO_FORMAT_AMR_WB, AUDIO_FORMAT_HE_AAC, AUDIO_FORMAT_ALAW, AUDIO_FORMAT_ILBC, AUDIO_FORMAT_IMA4, AUDIO_FORMAT_ULAW
 - **AUDIO_FORMAT_APPLE_\***: AUDIO_FORMAT_APPLE_LOSSLESS
 - **AUDIO_FORMAT_LINEAR_\***: AUDIO_FORMAT_LINEAR_PCM
 - **AUDIO_SESSION_CATEGORY_\***: AUDIO_SESSION_CATEGORY_AMBIENT, AUDIO_SESSION_CATEGORY_PLAYBACK, AUDIO_SESSION_CATEGORY_RECORD
@@ -126,7 +126,7 @@ The Media module is used to access the device's media-related functionality, suc
 | openPhotoGallery(options) | void | both | Opens the photo gallery image picker. |
 | previewImage(options) | void | android | Displays the given image. |
 | saveToPhotoGallery(media, callbacks) | void | both | Saves media to the device's photo gallery / camera roll. |
-| setOverrideAudioRoute(route) | void | ios | Overrides the default audio route when using the <Titanium.Media.AUDIO_SESSION_… |
+| setOverrideAudioRoute(route) | void | ios | Overrides the default audio route when using the [Titanium.Media.AUDIO_SESSION_CATEGORY_PLAY_AND_RECORD](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media) session mode. |
 | showCamera(options) | void | both | Shows the camera. |
 | hasMusicLibraryPermissions(—) | Boolean | ios | Returns `true` if the app has music library access. |
 | requestMusicLibraryPermissions(callback) | void | ios | Request permissions for the native music-library. |
@@ -138,7 +138,7 @@ The Media module is used to access the device's media-related functionality, suc
 | stopVideoCapture(—) | void | both | Stops video capture using the camera specified. |
 | pauseVideoCapture(—) | void | android | Pauses video capturing. |
 | resumeVideoCapture(—) | void | android | Resumes video capturing. |
-| switchCamera(camera) | void | both | Switches between front and rear-facing cameras. Make sure to set one of the bel… |
+| switchCamera(camera) | void | both | Switches between front and rear-facing cameras. Make sure to set one of the below constants to determine the camera you want to switch to. |
 | hasCameraPermissions(—) | Boolean | both | Returns `true` if the app has camera access. |
 | requestCameraPermissions(callback) | Promise<RequestCameraAccessResult> | both | Requests for camera access. |
 | hasPhotoGalleryPermissions(—) | Boolean | both | Returns `true` if the app has photo gallery permissions. |
@@ -173,12 +173,12 @@ The Media module is used to access the device's media-related functionality, suc
 | success | Boolean | both | Indicates if the operation succeeded. Returns `true`. |
 | error | String | both | Error message, if any returned. |
 | code | Number | both | Error code. Returns 0. |
-| media | Ti.Blob | both | The media object, as a [Blob](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Blob). |
+| media | Ti.Blob | both | The media object, as a [Blob](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Blob). |
 | path | String | android | The path of the image when returning data from the gallery. |
-| mediaType | String | both | The type of media, either `MEDIA_TYPE_PHOTO`, `MEDIA_TYPE_LIVEPHOTO` or `MEDIA_… |
-| cropRect | Dimension | both | Simple object defining the user's selected crop rectangle, or `null` if the use… |
-| previewRect | Size | android | Simple object defining the preview image size. This will be undefined when cust… |
-| livePhoto | Ti.UI.iOS.LivePhoto | both | The live photo object, as a <Titanium.UI.iOS.LivePhoto> and `undefined` if no l… |
+| mediaType | String | both | The type of media, either `MEDIA_TYPE_PHOTO`, `MEDIA_TYPE_LIVEPHOTO` or `MEDIA_TYPE_VIDEO` defined in [Titanium.Media](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media). |
+| cropRect | Dimension | both | Simple object defining the user's selected crop rectangle, or `null` if the user has not edited the photo. `width`/`height` values are assumed to be in pixels. |
+| previewRect | Size | android | Simple object defining the preview image size. This will be undefined when custom camera overlay is not used. Values are assumed to be in pixels. |
+| livePhoto | Ti.UI.iOS.LivePhoto | both | The live photo object, as a [Titanium.UI.iOS.LivePhoto](https://titaniumsdk.com/docs/sdk/14.0/Titanium.UI.iOS.LivePhoto) and `undefined` if no live photo is selected. |
 
 #### CameraMediaMultipleItemsType
 > A media object from photo gallery when `PhotoGalleryOptionsType.allowMultiple` is `true`.
@@ -201,7 +201,7 @@ The Media module is used to access the device's media-related functionality, suc
 | height | Number | android | Height of the preview camera image |
 
 #### CameraOptionsType
-> Simple object for specifying options to [showCamera](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media).
+> Simple object for specifying options to [showCamera](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media).
 
 | Property | Type | Platform | Description |
 |----------|------|----------|-------------|
@@ -211,15 +211,15 @@ The Media module is used to access the device's media-related functionality, suc
 | cancel | Callback<FailureResponse> | both | Function to call if the user presses the cancel button. |
 | recording | Callback<CameraRecordingCallback> | android | Function to call during recording. Returns size and duration. |
 | androidback | Callback<FailureResponse> | android | Function to call if the user presses the back button. |
-| autohide | Boolean | both | Specifies if the camera should be hidden automatically after the media capture … |
+| autohide | Boolean | both | Specifies if the camera should be hidden automatically after the media capture is completed. |
 | animated | Boolean | ios | Specifies if the dialog should be animated upon showing and hiding. |
-| saveToPhotoGallery | Boolean | both | Specifies if the media should be saved to the photo gallery upon successful cap… |
+| saveToPhotoGallery | Boolean | both | Specifies if the media should be saved to the photo gallery upon successful capture. |
 | galleryFolder | String | android | Folder beneath gallery `Pictures` for captured photos; since 14.0.0, Android API 29+. |
 | allowEditing | Boolean | ios | Specifies if the media should be editable after capture/selection. |
 | zoomEnabled | Boolean | android | Specifies if pinch to zoom is enabled or not. |
-| targetImageWidth | Number | android | Maximum width of the saved image. Depending on your phone and your value this m… |
-| targetImageHeight | Number | android | Maximum height of the saved image. Depending on your phone and your value this … |
-| mediaTypes | Array<String> | both | Array of media type constants to allow. Note: If you want to select live photos… |
+| targetImageWidth | Number | android | Maximum width of the saved image. Depending on your phone and your value this might not be exactly the value you specify. Check `Ti.Media.cameraOutputSizes` first. |
+| targetImageHeight | Number | android | Maximum height of the saved image. Depending on your phone and your value this might not be exactly the value you specify. Check `Ti.Media.cameraOutputSizes` first. |
+| mediaTypes | Array<String> | both | Array of media type constants to allow. Note: If you want to select live photos, iOS only allows you to select existing live photos from the gallery, capturing new live photos is not supported by iOS public API, yet. |
 | videoMaximumDuration | Number | both | Maximum duration (in milliseconds) to allow video capture before completing. |
 | videoQuality | Number | both | Constant to indicate the video quality during capture. |
 | whichCamera | Number | android | Opens the camera with the specified camera direction. |
@@ -264,7 +264,7 @@ The Media module is used to access the device's media-related functionality, suc
 
 | Property | Type | Platform | Description |
 |----------|------|----------|-------------|
-| value | Number \| String \| Boolean | ios | The value for the given predicate. See the descriptions in <MediaQueryType> for… |
+| value | Number \| String \| Boolean | ios | The value for the given predicate. See the descriptions in <MediaQueryType> for information about which properties require which values. |
 | exact | Boolean | ios | Whether or not the predicate is for an exact match. The default is `true`. |
 
 #### MediaQueryType
@@ -280,7 +280,7 @@ The Media module is used to access the device's media-related functionality, suc
 | albumArtist | MediaQueryInfoType \| String | ios | The album artist to filter on. Value should be a String. |
 | genre | MediaQueryInfoType \| String | ios | The genre to filter on. Value should be a String. |
 | composer | MediaQueryInfoType \| String | ios | The composer to filter on. Value should be a String. |
-| isCompilation | MediaQueryInfoType \| Boolean | ios | Filter by whether or not the item is a compilation. The value should be a Boole… |
+| isCompilation | MediaQueryInfoType \| Boolean | ios | Filter by whether or not the item is a compilation. The value should be a Boolean. |
 | playCount | MediaQueryInfoType \| Number | ios | The play count to filter on. Value should be a Number. |
 | persistentID | MediaQueryInfoType \| Number | ios | The persistent ID to filter on. Value should be a Number. |
 | albumPersistentID | MediaQueryInfoType \| Number | ios | The album persistent ID to filter on. Value should be a Number. |
@@ -288,51 +288,51 @@ The Media module is used to access the device's media-related functionality, suc
 | genrePersistentID | MediaQueryInfoType \| Number | ios | The genre persistent ID to filter on. Value should be a Number. |
 | composerPersistentID | MediaQueryInfoType \| Number | ios | The composer persistent ID to filter on. Value should be a Number. |
 | isCloudItem | MediaQueryInfoType \| Boolean | ios | Filter by whether or not the item is a cloud item. Value should be a Boolean. |
-| hasProtectedAsset | MediaQueryInfoType \| Boolean | ios | Filter by whether or not the item is a protected asset. Value should be a Boole… |
+| hasProtectedAsset | MediaQueryInfoType \| Boolean | ios | Filter by whether or not the item is a protected asset. Value should be a Boolean. |
 | podcastTitle | MediaQueryInfoType \| String | ios | The podcast title to filter on. Value should be a String. |
 | podcastPersistentID | MediaQueryInfoType \| Number | ios | The podcast persistent ID to filter on. Value should be a Number. |
 
 #### MusicLibraryOptionsType
-> Simple object for specifying options to [openMusicLibrary](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media).
+> Simple object for specifying options to [openMusicLibrary](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media).
 
 | Property | Type | Platform | Description |
 |----------|------|----------|-------------|
 | success | Callback<MusicLibraryResponseType> | ios | Function to call when the music library selection is made. |
 | error | Callback<FailureResponse> | ios | Function to call upon receiving an error. |
 | cancel | Callback<FailureResponse> | ios | Function to call if the user presses the cancel button. |
-| autohide | Boolean | ios | Specifies that the library should be hidden automatically after media selection… |
+| autohide | Boolean | ios | Specifies that the library should be hidden automatically after media selection is completed. |
 | animated | Boolean | ios | Boolean if the dialog should be animated when showing and hiding. |
 | mediaTypes | Number \| Array<Number> | ios | An array of media type constants defining selectable media. |
 | allowMultipleSelections | Boolean | ios | Set to `true` to allow the user to select multiple items from the library. |
 
 #### MusicLibraryResponseType
-> Simple object passed to the [openMusicLibrary](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media) `success` callback function.
+> Simple object passed to the [openMusicLibrary](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media) `success` callback function.
 
 | Property | Type | Platform | Description |
 |----------|------|----------|-------------|
 | representative | Ti.Media.Item | both | A single representative of the selected items. |
 | items | Array<Titanium.Media.Item> | both | A list of all the items chosen by the user. |
-| types | Number | both | Media types in this collection, represented as the bitwise OR of the media type… |
+| types | Number | both | Media types in this collection, represented as the bitwise OR of the media type values for all media types represented in `items`. |
 
 #### PhotoGalleryOptionsType
-> Simple object for specifying options to [openPhotoGallery](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media).
+> Simple object for specifying options to [openPhotoGallery](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media).
 
 | Property | Type | Platform | Description |
 |----------|------|----------|-------------|
 | success | Callback<CameraMediaItemType> \| Callback<CameraMediaMultipleItemsType> | both | Function to call when the photo gallery is closed after a successful selection. |
 | error | Callback<FailureResponse> | both | Function to call upon receiving an error. |
 | cancel | Callback<FailureResponse> | both | Function to call if the user presses the cancel button. |
-| autohide | Boolean | ios | Specifies if the photo gallery should be hidden automatically after the media s… |
+| autohide | Boolean | ios | Specifies if the photo gallery should be hidden automatically after the media selection is completed. |
 | animated | Boolean | ios | Specifies if the dialog should be animated upon showing and hiding. |
 | allowEditing | Boolean | ios | Specifies if the media should be editable after capture/selection. |
-| mediaTypes | Array<String> | both | Array of media type constants to allow. Live photos is only supported on the iO… |
+| mediaTypes | Array<String> | both | Array of media type constants to allow. Live photos is only supported on the iOS platform, starting with iOS 9.1. If you want to allow live photos with [Titanium.Media.MEDIA_TYPE_LIVEPHOTO](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media), you also need to specify at least [Titanium.Media.MEDIA_TYPE_PHOTO](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media) as a fallback. If you do not allow live photos, they still can be selected, but will be represented as a normal static photo. |
 | popoverView | Ti.UI.View | ios | View to position the photo gallery popover on top of. |
 | arrowDirection | Number | ios | Controls the type of arrow and position of the popover. |
 | allowMultiple | Boolean | both | Specifies if the user should be able to select multiple photos. |
 | maxImages | Boolean | android | Specifies the number of images a user can select at maximum. |
 | pathOnly | Boolean | android | Do not include the blob in the result |
 | selectionLimit | Boolean | ios | Specifies number of media item that can be selected. |
-| allowTranscoding | Boolean | ios | Specifies if the video should be transcoded (using highest quality preset) . If… |
+| allowTranscoding | Boolean | ios | Specifies if the video should be transcoded (using highest quality preset) . If set to false no video transcoding will be performed. |
 
 #### PreviewImageError
 > The parameter passed to the `error` callback of <PreviewImageOptions>.
@@ -349,17 +349,17 @@ The Media module is used to access the device's media-related functionality, suc
 
 | Property | Type | Platform | Description |
 |----------|------|----------|-------------|
-| image | Ti.Blob | android | The image to preview. Must be a blob based on a file, such as from <Titanium.Fi… |
+| image | Ti.Blob | android | The image to preview. Must be a blob based on a file, such as from [Titanium.Filesystem.File.read](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Filesystem.File). |
 | success | Callback<SuccessResponse> | android | Function to be called back if the preview succeeds. No info is passed. |
-| error | Callback<PreviewImageError> | android | Function called back if the preview fails. Check the `message` property of pass… |
+| error | Callback<PreviewImageError> | android | Function called back if the preview fails. Check the `message` property of passed back parameter. |
 
 #### RouteDescription
 > An Object describing the current audio route.
 
 | Property | Type | Platform | Description |
 |----------|------|----------|-------------|
-| inputs | Array<String> | ios | An Array of current input ports for the session. See the `AUDIO_SESSION_PORT` c… |
-| outputs | Array<String> | ios | An Array of current output ports for the session. See the `AUDIO_SESSION_PORT` … |
+| inputs | Array<String> | ios | An Array of current input ports for the session. See the `AUDIO_SESSION_PORT` constants. |
+| outputs | Array<String> | ios | An Array of current output ports for the session. See the `AUDIO_SESSION_PORT` constants. |
 
 #### ScreenshotResult
 > The parameter passed to the <Titanium.Media.takeScreenshot> callback.
@@ -388,10 +388,8 @@ The Media module is used to access the device's media-related functionality, suc
 
 Also referenced by this API, documented elsewhere: `Dictionary`.
 
----
-
 ## Ti.Media.Android
-> Full released contract: [Titanium.Media.Android](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.Android)
+> [Titanium.Media.Android](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.Android) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/0942ad37f0565e56.json)
 
 > Android-specific media-related functionality.
 > Extends Ti.Module
@@ -401,19 +399,17 @@ Also referenced by this API, documented elsewhere: `Dictionary`.
 ### Methods (2)
 | Method | Returns | Platform | Description |
 |--------|---------|----------|-------------|
-| scanMediaFiles(paths, mimeTypes, callback) | void | android | Scans newly created or downloaded media files to make them available to other A… |
+| scanMediaFiles(paths, mimeTypes, callback) | void | android | Scans newly created or downloaded media files to make them available to other Android media providers, such as the Gallery. |
 | setSystemWallpaper(image, scale) | void | android | Set the system homescreen wallpaper. |
 
----
-
 ## Ti.Media.AudioPlayer
-> Full released contract: [Titanium.Media.AudioPlayer](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.AudioPlayer)
+> [Titanium.Media.AudioPlayer](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.AudioPlayer) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/a18a86761a969f1f.json)
 
 > An audio player object used for streaming audio to the device, and low-level control of the audio playback.
 > Extends Ti.Proxy
 > Platforms: both
 
-On Android, when you are done playing a given audio file, you must call the [release](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.AudioPlayer) method to stop buffering audio data and release associated system resources. Since 7.5.0, this method is available on iOS as well and will release all audio-player related resources. After this method has been called, the object should not be accessed anymore.
+On Android, when you are done playing a given audio file, you must call the [release](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.AudioPlayer) method to stop buffering audio data and release associated system resources. Since 7.5.0, this method is available on iOS as well and will release all audio-player related resources. After this method has been called, the object should not be accessed anymore.
 
 On iOS, you can control how the audio stream interacts with other system sounds by setting <Titanium.Media.audioSessionCategory>. Since Titanium 7.5.0, this API uses the [AVPlayer API](https://developer.apple.com/documentation/avfoundation/avplayer) for a more modern and performant audio playback.
 
@@ -422,7 +418,7 @@ Use the <Titanium.Media.createAudioPlayer> method to create an audio player.
 ### Properties (unique: 20/38)
 | Property | Type | Default | Platform | Description |
 |----------|------|---------|----------|-------------|
-| allowBackground | Boolean | false | android | Boolean to indicate if audio should continue playing even if the associated And… |
+| allowBackground | Boolean | false | android | Boolean to indicate if audio should continue playing even if the associated Android [Activity](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Android.Activity) is paused. |
 | audioFocus | Boolean | false | android | Focuses on the current audio player and stops other audio playing. |
 | audioSessionId | Number | — | android | Returns the audio session id. |
 | audioType | Number | <Titanium.Media.AudioPlayer.AUDIO_TYPE_MEDIA> | android | Changes the audio-stream-type. |
@@ -430,13 +426,13 @@ Use the <Titanium.Media.createAudioPlayer> method to create an audio player.
 | duration | Number | — | both | Estimated duration in milliseconds of the file being played. |
 | idle | Boolean | — | ios | Boolean indicating if the player is idle. |
 | muted | Boolean | — | both | Indicates whether or not audio output of the player is muted. |
-| externalPlaybackActive | Boolean | — | ios | Indicates whether the player is currently playing video in "external playback" … |
+| externalPlaybackActive | Boolean | — | ios | Indicates whether the player is currently playing video in "external playback" mode. |
 | allowsExternalPlayback | Boolean | true | ios | Indicates whether the player allows switching to "external playback" mode. |
-| rate | Number | 0 | ios | Indicates the desired rate of playback; 0.0 means "paused", 1.0 indicates a des… |
+| rate | Number | 0 | ios | Indicates the desired rate of playback; 0.0 means "paused", 1.0 indicates a desire to play at the natural rate of the current item. In addition, 2.0 would mean that the audio plays twice as fast. |
 | paused | Boolean | — | both | Boolean indicating if audio playback is paused. |
 | playing | Boolean | — | both | Boolean indicating if audio is currently playing. |
 | progress | Number | — | ios | Current playback progress, in milliseconds. |
-| state | Number | — | ios | Current state of playback, specified using one of the `STATE` constants defined… |
+| state | Number | — | ios | Current state of playback, specified using one of the `STATE` constants defined on this object. |
 | url | String | — | both | URL for the audio stream. |
 | volume | Number | — | both | Volume of the audio, from 0.0 (muted) to 1.0 (loudest). |
 | waiting | Boolean | — | ios | Boolean indicating if the playback is waiting for audio data from the network. |
@@ -451,19 +447,19 @@ Use the <Titanium.Media.createAudioPlayer> method to create an audio player.
 ### Methods (14)
 | Method | Returns | Platform | Description |
 |--------|---------|----------|-------------|
-| getPaused(—) | Boolean | ios | Returns the value of the [paused](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.AudioPlayer) property. |
-| isPaused(—) | Boolean | android | Returns the value of the [paused](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.AudioPlayer) property. |
-| getPlaying(—) | Boolean | ios | Returns the value of the [playing](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.AudioPlayer) property. |
-| isPlaying(—) | Boolean | android | Returns the value of the [playing](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.AudioPlayer) property. |
+| getPaused(—) | Boolean | ios | Returns the value of the [paused](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.AudioPlayer) property. |
+| isPaused(—) | Boolean | android | Returns the value of the [paused](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.AudioPlayer) property. |
+| getPlaying(—) | Boolean | ios | Returns the value of the [playing](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.AudioPlayer) property. |
+| isPlaying(—) | Boolean | android | Returns the value of the [playing](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.AudioPlayer) property. |
 | pause(—) | void | both | Pauses audio playback. |
 | play(—) | void | android | Starts or resumes audio playback. |
-| setPaused(paused) | void | ios | Sets the value of the [paused](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.AudioPlayer) property. |
-| seekToTime(time) | void | ios | Moves the playback cursor and invokes the specified block when the seek operati… |
+| setPaused(paused) | void | ios | Sets the value of the [paused](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.AudioPlayer) property. |
+| seekToTime(time) | void | ios | Moves the playback cursor and invokes the specified block when the seek operation has either been completed or been interrupted. |
 | release(—) | void | both | Stops buffering audio data and releases audio resources. |
 | getAudioSessionId(—) | Number | android | Returns the audio session id. |
 | start(—) | void | both | Starts or resumes audio playback. |
 | restart(—) | void | both | Restarts (stops and stars) audio playback. |
-| stateDescription(state) | String | ios | Converts a [state](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.AudioPlayer) value into a text descript… |
+| stateDescription(state) | String | ios | Converts a [state](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.AudioPlayer) value into a text description suitable for display. |
 | stop(—) | void | both | Stops audio playback. |
 
 ### Events (6)
@@ -471,15 +467,13 @@ Use the <Titanium.Media.createAudioPlayer> method to create an audio player.
 |-------|----------|-------------|
 | change | both | Fired when the state of the playback changes. |
 | complete | both | Fired when the audio has finished playing. |
-| metadata | ios | Fired when the timed metadata was encountered most recently within the media as… |
+| metadata | ios | Fired when the timed metadata was encountered most recently within the media as it plays. |
 | error | both | Fired when there's an error. |
 | progress | both | Fired once per second with the current progress during playback. |
-| seek | ios | Fired once the [seekToTime](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.AudioPlayer) method completes. |
-
----
+| seek | ios | Fired once the [seekToTime](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.AudioPlayer) method completes. |
 
 ## Ti.Media.AudioRecorder
-> Full released contract: [Titanium.Media.AudioRecorder](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.AudioRecorder)
+> [Titanium.Media.AudioRecorder](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.AudioRecorder) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/15be1f361636d0c8.json)
 
 > An audio recorder object used for recording audio from the device microphone.
 > Extends Ti.Proxy
@@ -489,13 +483,30 @@ Use the <Titanium.Media.createAudioRecorder> method to create an audio recorder.
 
 Ensure to request the permissions for audio-recording before starting a new record-session. This can be done by using <Titanium.Media.hasAudioRecorderPermissions> to check whether audio-permissions are granted and <Titanium.Media.requestAudioRecorderPermissions> to request audio-permissions.
 
-**Android Platform Note**: On Android, you also need to include the following permission into the `<android>` section of the tiapp.xml:
+On Android, merge this permission into the existing `tiapp.xml` manifest before building. Request microphone access at runtime and start only after a grant. On iOS supply a meaningful `NSMicrophoneUsageDescription`.
+
+```xml
+<android xmlns:android="http://schemas.android.com/apk/res/android">
+  <manifest>
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+  </manifest>
+</android>
+```
+
+The [14.0.1 native recorder](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/android/modules/media/src/java/ti/modules/titanium/media/AudioRecorderProxy.java#L60-L210), registry and release notes include Android format selection. [Tagged YAML](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/apidoc/Titanium/Media/AudioRecorder.yml#L54-L93) declares Android support since 14.1.0. Check the selected build and device.
+
+Set both values **before** `start()`. Use the following constants under `Ti.Media` on Android.
+
+- `AUDIO_FILEFORMAT_WAVE` always records `AUDIO_FORMAT_LINEAR_PCM` and ignores other compression choices.
+- `AUDIO_FILEFORMAT_MP4`, `AUDIO_FILEFORMAT_3GPP` and `AUDIO_FILEFORMAT_AAC` use AAC when given linear PCM. Choices include `AUDIO_FORMAT_AAC`, `AUDIO_FORMAT_HE_AAC` and `AUDIO_FORMAT_AAC_ELD`.
+- `AUDIO_FORMAT_AMR_NB` (mono 8 kHz) and `AUDIO_FORMAT_AMR_WB` (mono 16 kHz) are incompatible with the AAC file format.
+- If the device rejects a format, check the log and `recording` after `start()`. If false, retry with the WAVE and linear PCM defaults. Handle a second failure without treating it as a saved recording. Stop an active recorder with `stop()` and retain the returned file as needed.
 
 ### Properties (unique: 5/8)
 | Property | Type | Default | Platform | Description |
 |----------|------|---------|----------|-------------|
-| compression | Number | <Titanium.Media.AUDIO_FORMAT_LINEAR_PCM> | ios | Audio compression to be used for the recording. |
-| format | Number | <Titanium.Media.AUDIO_FILEFORMAT_CAF> | ios | Audio format to be used for the recording. |
+| compression | Number | Ti.Media.AUDIO_FORMAT_LINEAR_PCM | both | Audio encoding. Android restrictions above. |
+| format | Number | Android WAVE, Apple CAF | both | Audio file format. Android defaults to AUDIO_FILEFORMAT_WAVE, Apple to AUDIO_FILEFORMAT_CAF. |
 | paused | Boolean | — | both | Indicates if the audio recorder is paused. |
 | recording | Boolean | — | both | Indicates if the audio recorder is recording. |
 | stopped | Boolean | — | both | Indicates if the audio recorder is stopped. |
@@ -508,18 +519,16 @@ Ensure to request the permissions for audio-recording before starting a new reco
 | start(—) | void | both | Starts an audio recording. |
 | stop(—) | Ti.Filesystem.File | both | Stops the current audio recording and returns the recorded audio file. |
 
----
-
 ## Ti.Media.Item
-> Full released contract: [Titanium.Media.Item](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.Item)
+> [Titanium.Media.Item](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.Item) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/fa1d49bf0743193c.json)
 
-> A representation of a media item returned by [openMusicLibrary](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media) or [queryMusicLibrary](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media).
+> A representation of a media item returned by [openMusicLibrary](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media) or [queryMusicLibrary](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media).
 > Extends Ti.Proxy
 > Platforms: ios
 
 This is a read-only object that describes a single media item, not a playlist. Titanium does not support access to playlists.
 
-`Item` objects cannot be created explicitly.  The [openMusicLibrary](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media) returns `Item` objects in its `success` callback function, while [queryMusicLibrary](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media) returns an array of `Item` objects.
+`Item` objects cannot be created explicitly.  The [openMusicLibrary](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media) returns `Item` objects in its `success` callback function, while [queryMusicLibrary](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media) returns an array of `Item` objects.
 
 ### Properties (unique: 36/38)
 | Property | Type | Default | Platform | Description |
@@ -531,7 +540,7 @@ This is a read-only object that describes a single media item, not a playlist. T
 | albumTrackCount | Number | — | ios | Number of tracks for the album containing this item. |
 | albumTrackNumber | Number | — | ios | Track number for this item. |
 | artist | String | — | ios | Artist credited for this item. |
-| artwork | Ti.Blob | — | ios | Image for the item's artwork as a `Blob` object, or `null` if no artwork is ava… |
+| artwork | Ti.Blob | — | ios | Image for the item's artwork as a `Blob` object, or `null` if no artwork is available. |
 | assetURL | String | — | ios | A URL pointing to the media item. |
 | beatsPerMinute | Number | — | ios | The number of musical beats per minute for the media item. |
 | bookmarkTime | String | — | ios | The user's place in the media item the most recent time it was played. |
@@ -561,16 +570,14 @@ This is a read-only object that describes a single media item, not a playlist. T
 | title | String | — | ios | Title of this item. |
 | userGrouping | String | — | ios | Grouping information for the media item. |
 
----
-
 ## Ti.Media.MusicPlayer
-> Full released contract: [Titanium.Media.MusicPlayer](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.MusicPlayer)
+> [Titanium.Media.MusicPlayer](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.MusicPlayer) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/f3f292651bfc9b89.json)
 
 > This object represents a music controller.
 > Extends Ti.Proxy
 > Platforms: ios
 
-A `MusicPlayer` lets you manage and playback a queue of media [Item](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.Item) objects.
+A `MusicPlayer` lets you manage and playback a queue of media [Item](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.Item) objects.
 
 To retrieve an instance of a MusicPlayer object, use either the
 
@@ -595,7 +602,7 @@ To retrieve an instance of a MusicPlayer object, use either the
 | skipToNext(—) | void | ios | Skips to the next media item in the queue. |
 | skipToPrevious(—) | void | ios | Skips to the previous media item in the queue. |
 | stop(—) | void | ios | Stops playback of the current media queue. |
-| stopSeeking(—) | void | ios | Ends a seek operation and returns to the previous playback state. See also: [se… |
+| stopSeeking(—) | void | ios | Ends a seek operation and returns to the previous playback state. See also: [seekForward](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.MusicPlayer) and [seekBackward](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.MusicPlayer). |
 
 ### Events (2)
 | Event | Platform | Description |
@@ -603,16 +610,14 @@ To retrieve an instance of a MusicPlayer object, use either the
 | playingchange | ios | Fired when the currently playing media item changes. |
 | statechange | ios | Fired when the music player's playback state changes. |
 
----
-
 ## Ti.Media.Sound
-> Full released contract: [Titanium.Media.Sound](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.Sound)
+> [Titanium.Media.Sound](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.Sound) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/8f4c261db31ec0c4.json)
 
 > An object for playing basic audio resources.
 > Extends Ti.Proxy
 > Platforms: both
 
-The `Sound` object loads the entire media resource in memory before playing.  If you need to support streaming, use the [AudioPlayer](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.AudioPlayer) API.
+The `Sound` object loads the entire media resource in memory before playing.  If you need to support streaming, use the [AudioPlayer](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.AudioPlayer) API.
 
 You can control how the sound interacts with other system sounds by setting <Titanium.Media.audioSessionCategory>.
 
@@ -624,7 +629,7 @@ Use the <Titanium.Media.createSound> method to create a `Sound` object. You can 
 ### Properties (unique: 9/27)
 | Property | Type | Default | Platform | Description |
 |----------|------|---------|----------|-------------|
-| allowBackground | Boolean | false | android | Determines whether the audio should continue playing even when its activity is … |
+| allowBackground | Boolean | false | android | Determines whether the audio should continue playing even when its activity is paused. |
 | audioType | Number | <Titanium.Media.AudioPlayer.AUDIO_TYPE_MEDIA> | android | Changes the audio-stream-type. |
 | duration | Number | — | both | Duration of the audio resource. |
 | looping | Boolean | false | both | Determines whether the audio should loop upon completion. |
@@ -642,16 +647,16 @@ Use the <Titanium.Media.createSound> method to create a `Sound` object. You can 
 ### Methods (10)
 | Method | Returns | Platform | Description |
 |--------|---------|----------|-------------|
-| isLooping(—) | Boolean | both | Returns the value of the [looping](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.Sound) property. |
-| isPaused(—) | Boolean | both | Returns the value of the [paused](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.Sound) property. |
-| isPlaying(—) | Boolean | both | Returns the value of the [playing](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.Sound) property. |
+| isLooping(—) | Boolean | both | Returns the value of the [looping](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.Sound) property. |
+| isPaused(—) | Boolean | both | Returns the value of the [paused](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.Sound) property. |
+| isPlaying(—) | Boolean | both | Returns the value of the [playing](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.Sound) property. |
 | pause(—) | void | both | Pauses the audio. |
 | play(—) | void | both | Starting playing the sound, or resume playing a paused sound. |
 | release(—) | void | both | Releases all internal resources. |
 | reset(—) | void | both | Resets the audio playback position to the beginning. |
-| setLooping(looping) | void | both | Sets the value of the [looping](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.Sound) property. |
-| setPaused(paused) | void | ios | Sets the value of the [paused](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.Sound) property. |
-| stop(—) | void | both | Stops playing the audio and resets the playback position to the beginning of th… |
+| setLooping(looping) | void | both | Sets the value of the [looping](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.Sound) property. |
+| setPaused(paused) | void | ios | Sets the value of the [paused](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.Sound) property. |
+| stop(—) | void | both | Stops playing the audio and resets the playback position to the beginning of the clip. |
 
 ### Events (5)
 | Event | Platform | Description |
@@ -662,10 +667,8 @@ Use the <Titanium.Media.createSound> method to create a `Sound` object. You can 
 | interrupted | ios | Fired when audio playback is interrupted by the device. |
 | resume | ios | Fired when audio playback is resumed after an interruption. |
 
----
-
 ## Ti.Media.SystemAlert
-> Full released contract: [Titanium.Media.SystemAlert](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.SystemAlert)
+> [Titanium.Media.SystemAlert](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.SystemAlert) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/b89c3fb310eec48e.json)
 
 > An object for playing system sounds.
 > Extends Ti.Proxy
@@ -691,10 +694,8 @@ Know more about [System Sound Services](https://developer.apple.com/reference/au
 |--------|---------|----------|-------------|
 | play(—) | void | ios | Start playing the system alert. |
 
----
-
 ## Ti.Media.VideoPlayer
-> Full released contract: [Titanium.Media.VideoPlayer](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.VideoPlayer)
+> [Titanium.Media.VideoPlayer](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.VideoPlayer) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/54707e81ac144bdc.json)
 
 > A native control for playing videos.
 > Extends Ti.UI.View
@@ -704,13 +705,13 @@ The video player is a native view that can be used to play videos, either stored
 
 Use the <Titanium.Media.createVideoPlayer> method to create a video player.
 
-All platforms support specifying the video content as a URL, either to a local file or a remote stream. This is done by setting the [url](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.VideoPlayer) property.
+All platforms support specifying the video content as a URL, either to a local file or a remote stream. This is done by setting the [url](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.VideoPlayer) property.
 
 ### iOS Implementation Notes
 
-On iOS, video content can also be specified as a [Blob](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Blob) or [File](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Filesystem.File) object using the [media](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.VideoPlayer) property.
+On iOS, video content can also be specified as a [Blob](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Blob) or [File](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Filesystem.File) object using the [media](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.VideoPlayer) property.
 
-Complete overview, setup, examples and version restrictions: [official Titanium.Media.VideoPlayer API](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.VideoPlayer).
+14.0 overview, setup, examples and version restrictions: [official Titanium.Media.VideoPlayer API](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.VideoPlayer).
 
 ### Properties (unique: 27/100)
 | Property | Type | Default | Platform | Description |
@@ -718,23 +719,23 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 | allowsAirPlay | Boolean | — | ios | Whether or not the current movie can be played on a remote device. |
 | autoplay | Boolean | true | both | Indicates if a movie should automatically start playback. |
 | autoHide | Boolean | false | android | Indicates if player is hidden by default and shown when its ready. |
-| backgroundView | Ti.UI.View | — | ios | Sets the background view for customization which is always displayed behind mov… |
+| backgroundView | Ti.UI.View | — | ios | Sets the background view for customization which is always displayed behind movie content. |
 | currentPlaybackTime | Number | — | both | Current playback time of the current movie in milliseconds. |
 | duration | Number | 0 | both | The duration of the current movie in milliseconds, or 0.0 if not known. |
 | endPlaybackTime | Number | 0 | both | The end time of movie playback, in milliseconds. |
-| fairPlayConfiguration | FairPlayConfiguration | — | ios | Handle DRM-encrypted video assets using the [Apple FairPlay Streaming API](http… |
-| fullscreen | Boolean | false | android | Determines if the movie is presented in the entire screen (obscuring all other … |
+| fairPlayConfiguration | FairPlayConfiguration | — | ios | Handle DRM-encrypted video assets using the [Apple FairPlay Streaming API](https://developer.apple.com/streaming/fps/). |
+| fullscreen | Boolean | false | android | Determines if the movie is presented in the entire screen (obscuring all other application content). |
 | initialPlaybackTime | Number | 0 | both | The start time of movie playback, in milliseconds. |
 | loadState | Number | — | both | Returns the network load state of the movie player. |
-| media | Ti.Blob \| Ti.Filesystem.File \| String | — | ios | Media object to play, as either a `Ti.Filesystem.File`, a `Ti.Blob`, or an URL … |
+| media | Ti.Blob \| Ti.Filesystem.File \| String | — | ios | Media object to play, as either a `Ti.Filesystem.File`, a `Ti.Blob`, or an URL `String`. |
 | mediaControlStyle | Number | System default video controls (<Titanium.Media.VIDEO_CONTROL_DEFAULT>). | android | The style of the playback controls. |
 | mediaTypes | String | <Titanium.Media.VIDEO_MEDIA_TYPE_VIDEO> | ios | The type of media in the player's current item first track. |
 | moviePlayerStatus | Number | — | ios | Returns the status of the movie player. |
 | naturalSize | MovieSize | — | ios | Returns the natural size of the movie. |
 | speed | Number | — | android | Playback speed of the video. |
-| overlayView | Ti.UI.View | — | ios | Use the overlay view to add additional custom views between the video content a… |
+| overlayView | Ti.UI.View | — | ios | Use the overlay view to add additional custom views between the video content and the controls. |
 | pictureInPictureEnabled | Boolean | true | ios | Whether or not the receiver allows Picture in Picture playback. |
-| playableDuration | Number | 0 | both | Currently playable duration of the movie, in milliseconds, for progressively do… |
+| playableDuration | Number | 0 | both | Currently playable duration of the movie, in milliseconds, for progressively downloaded network content, or 0.0 if not known. |
 | playbackState | Number | — | both | Current playback state of the video player. |
 | playing | Boolean | — | both | Boolean to indicate if the player has started playing. |
 | repeatMode | Number | Titanium.Media.VIDEO_REPEAT_MODE_NONE | both | Determines how the movie player repeats when reaching the end of playback. |
@@ -750,7 +751,7 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 | pause(—) | void | both | Pauses playing the video. |
 | play(—) | void | both | Starts playing the video. |
 | release(—) | void | both | Releases the internal video resources immediately. |
-| requestThumbnailImagesAtTimes(times, option, callback) | void | both | Asynchronously request thumbnail images for one or more points in time in the v… |
+| requestThumbnailImagesAtTimes(times, option, callback) | void | both | Asynchronously request thumbnail images for one or more points in time in the video. |
 | stop(—) | void | both | Stops playing the video. |
 
 ### Events (16)
@@ -766,9 +767,9 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 | durationavailable | both | Fired when the video duration is available. |
 | error | both | Fired when movie playback encounters an error. |
 | load | both | Fired when the movie play loads. |
-| loadstate | both | Fired when the network [loadState](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.VideoPlayer) change… |
+| loadstate | both | Fired when the network [loadState](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.VideoPlayer) changes. |
 | naturalsizeavailable | ios | Fired when the natural size of the current movie is determined. |
-| playbackstate | both | Fired when the [playbackState](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Media.VideoPlayer) change… |
+| playbackstate | both | Fired when the [playbackState](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Media.VideoPlayer) changes. |
 | playing | both | Fired when the currently playing movie changes. |
 | preload | android | Fired when the movie has preloaded and is ready to play. |
 | resize | ios | Fired when the movie player is resized. |
@@ -780,8 +781,8 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 
 | Property | Type | Description |
 |----------|------|-------------|
-| licenseURL | String | The FairPlay Streaming license URL to handle the server-side authentication flo… |
-| certificate | Ti.Blob | The FairPlay Streaming public certificate to authenticate the content key reque… |
+| licenseURL | String | The FairPlay Streaming license URL to handle the server-side authentication flow. |
+| certificate | Ti.Blob | The FairPlay Streaming public certificate to authenticate the content key request. |
 
 #### MovieSize
 > Simple object used to describe the size of a movie.

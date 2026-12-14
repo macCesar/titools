@@ -22,7 +22,7 @@
 <!-- TOC-END -->
 
 ## Ti.Calendar
-> Full released contract: [Titanium.Calendar](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Calendar)
+> [Titanium.Calendar](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/05fab820d85e4a2f.json)
 
 > The Calendar module provides an API for accessing the native calendar functionality.
 > Extends Ti.Module
@@ -34,17 +34,17 @@ Modifying or deleting existing events and creating recurring events are only sup
 
 ### Android
 On Android, calendar permissions must be explicitly configured in `tiapp.xml` in order to access the
-calendar and you have to use [requestCalendarPermissions](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Calendar)
+calendar and you have to use [requestCalendarPermissions](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar)
 to request runtime permissions.
 
 ### Properties (unique: 6/72)
 | Property | Type | Default | Platform | Description |
 |----------|------|---------|----------|-------------|
-| calendarAuthorization | Number | — | ios | Returns an authorization constant indicating if the application has access to t… |
+| calendarAuthorization | Number | — | ios | Returns an authorization constant indicating if the application has access to the events in the EventKit. |
 | allAlerts | Array<Titanium.Calendar.Alert> | — | android | All alerts in selected calendars. |
 | allCalendars | Array<Titanium.Calendar.Calendar> | — | both | All calendars known to the native calendar app. |
-| allEditableCalendars | Array<Titanium.Calendar.Calendar> | — | ios | All calendars known to the native calendar app that can add, edit, and delete i… |
-| selectableCalendars | Array<Titanium.Calendar.Calendar> | — | android | All calendars selected within the native calendar app, which may be a subset of… |
+| allEditableCalendars | Array<Titanium.Calendar.Calendar> | — | ios | All calendars known to the native calendar app that can add, edit, and delete items in the calendar. |
+| selectableCalendars | Array<Titanium.Calendar.Calendar> | — | android | All calendars selected within the native calendar app, which may be a subset of `allCalendars`. |
 | defaultCalendar | Ti.Calendar.Calendar | — | both | Calendar that events are added to by default, as specified by user settings. |
 
 ### Constants (63)
@@ -79,7 +79,7 @@ to request runtime permissions.
 ---
 
 ## Ti.Calendar.Alert
-> Full released contract: [Titanium.Calendar.Alert](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Calendar.Alert)
+> [Titanium.Calendar.Alert](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar.Alert) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/7924b94f9fd70f03.json)
 
 > An object that represents a single alert for an event in an calendar.
 > Extends Ti.Proxy
@@ -95,13 +95,13 @@ to request runtime permissions.
 | end | Date | — | android | End date/time for the corresponding event. |
 | eventId | Number | — | both | Identifier of the event for which this alert is set. |
 | id | String | — | android | Identifier of this alert. |
-| minutes | Number | — | android | Reminder notice period in minutes, that determines how long prior to the event … |
+| minutes | Number | — | android | Reminder notice period in minutes, that determines how long prior to the event this alert should trigger. |
 | state | Number | — | android | The current state of the alert. |
 
 ---
 
 ## Ti.Calendar.Attendee
-> Full released contract: [Titanium.Calendar.Attendee](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Calendar.Attendee)
+> [Titanium.Calendar.Attendee](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar.Attendee) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/931319246573a5bc.json)
 
 > An object that represents a single attendee of an event.
 > Extends Ti.Proxy
@@ -117,7 +117,7 @@ The type declares `platforms: [iphone, ipad, macos]`, but four of its properties
 | isOrganizer | Boolean | — | ios | Indicates whether this attendee is the event organizer. |
 | name | String | — | both | The attendee name. |
 | email | String | — | both | The attendee email. |
-| relationship | Number | — | android | The relationship of the attendee to the user. Read-only. Values come from the `Ti.Calendar.RELATIONSHIP_*` constants. Since 6.2.0. |
+| relationship | Number | — | android | Read-only attendee relationship since 6.2.0. See `Ti.Calendar.RELATIONSHIP_*`. The type platform list omits Android, but the member YAML and [native Android proxy](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/android/modules/calendar/src/java/ti/modules/titanium/calendar/AttendeeProxy.java#L12-L27) define it. |
 | role | Number | — | ios | The role of the attendee. |
 | type | Number | — | both | The type of the attendee. |
 | status | Number | — | both | The status of the attendee. |
@@ -125,7 +125,7 @@ The type declares `platforms: [iphone, ipad, macos]`, but four of its properties
 ---
 
 ## Ti.Calendar.Calendar
-> Full released contract: [Titanium.Calendar.Calendar](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Calendar.Calendar)
+> [Titanium.Calendar.Calendar](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar.Calendar) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/a84ecd2e182d6b8a.json)
 
 > An object that represents a single calendar.
 > Extends Ti.Proxy
@@ -158,7 +158,7 @@ The type declares `platforms: [iphone, ipad, macos]`, but four of its properties
 ---
 
 ## Ti.Calendar.Event
-> Full released contract: [Titanium.Calendar.Event](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Calendar.Event)
+> [Titanium.Calendar.Event](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar.Event) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/1825f234812038ea.json)
 
 > An object that represents a single event in a calendar.
 > Extends Ti.Proxy
@@ -173,7 +173,7 @@ See <Titanium.Calendar> for examples of retrieving event information and creatin
 ### Properties (unique: 18/21)
 | Property | Type | Default | Platform | Description |
 |----------|------|---------|----------|-------------|
-| alerts | Array<Titanium.Calendar.Alert> | — | both | Alarms associated with the calendar item, as an array of <Titanium.Calendar.Ale… |
+| alerts | Array<Titanium.Calendar.Alert> | — | both | Alarms associated with the calendar item, as an array of [Titanium.Calendar.Alert](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar.Alert) objects. |
 | allDay | Boolean | false | both | Indicates whether this event is all day. |
 | begin | Date | — | both | Start date/time of this event. |
 | notes | String | — | ios | Notes for this event. |
@@ -186,11 +186,11 @@ See <Titanium.Calendar> for examples of retrieving event information and creatin
 | reminders | Array<Titanium.Calendar.Reminder> | — | android | Existing reminders for this event. |
 | status | Number | — | both | Status of this event. |
 | availability | Number | — | ios | Availability of this event. |
-| isDetached | Boolean | — | ios | Boolean value that indicates whether an event is a detached instance of a repea… |
+| isDetached | Boolean | — | ios | Boolean value that indicates whether an event is a detached instance of a repeating event. |
 | title | String | — | both | Title of this event. |
 | recurrenceRules | Array<Titanium.Calendar.RecurrenceRule> | — | both | The recurrence rules for the calendar item. |
 | visibility | Number | — | android | Visibility of this event. |
-| attendees | Array<Titanium.Calendar.Attendee> | — | ios | The list of event attendees. This list will be empty if the event has no attend… |
+| attendees | Array<Titanium.Calendar.Attendee> | — | ios | The list of event attendees. This list will be empty if the event has no attendees. |
 
 ### Methods (10)
 | Method | Returns | Platform | Description |
@@ -199,7 +199,7 @@ See <Titanium.Calendar> for examples of retrieving event information and creatin
 | createReminder(data) | Ti.Calendar.Reminder | android | Creates a reminder for this event. |
 | getExtendedProperty(name) | String | android | Gets the value of the specified extended property. |
 | setExtendedProperty(name, value) | void | android | Sets the value of the specified extended property. |
-| createRecurrenceRule(data) | Ti.Calendar.RecurrenceRule | both | Creates an recurrence pattern for a recurring event. All of the properties for … |
+| createRecurrenceRule(data) | Ti.Calendar.RecurrenceRule | both | Creates an recurrence pattern for a recurring event. All of the properties for the recurrence rule must be set during creation. The recurrence rule properties cannot be modified. |
 | save(span) | Boolean | both | Saves changes to an event permanently. |
 | remove(span) | Boolean | both | Removes an event from the calendar. |
 | refresh(—) | Boolean | ios | Updates the event's data with the current information in the Calendar database. |
@@ -214,17 +214,17 @@ See <Titanium.Calendar> for examples of retrieving event information and creatin
 ---
 
 ## Ti.Calendar.RecurrenceRule
-> Full released contract: [Titanium.Calendar.RecurrenceRule](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Calendar.RecurrenceRule)
+> [Titanium.Calendar.RecurrenceRule](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar.RecurrenceRule) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/2de09eca01a5bd48.json)
 
 > An object that is used to describe the recurrence pattern for a recurring event.
 > Extends Ti.Proxy
 > Platforms: both
 
 On Android there is no option to have multiple recurrence rules set for the same event.
-Android always uses only the first element in the array passed to [recurrenceRules](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Calendar.Event).
+Android always uses only the first element in the array passed to [recurrenceRules](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar.Event).
 
-In case of having [daysOfTheWeek](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Calendar.RecurrenceRule) and [daysOfTheMonth](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Calendar.RecurrenceRule)
-for an event with a recurrence rule of type [RECURRENCEFREQUENCY_MONTHLY](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Calendar) only
+In case of having [daysOfTheWeek](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar.RecurrenceRule) and [daysOfTheMonth](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar.RecurrenceRule)
+for an event with a recurrence rule of type [RECURRENCEFREQUENCY_MONTHLY](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar) only
 [daysOfTheWeek] will be used.
 
 ### Properties (unique: 10/13)
@@ -232,13 +232,13 @@ for an event with a recurrence rule of type [RECURRENCEFREQUENCY_MONTHLY](https:
 |----------|------|---------|----------|-------------|
 | calendarID | String | — | both | Identifier for the recurrence rule's calendar. |
 | frequency | Number | — | both | Frequency of the recurrence rule. |
-| interval | Number | 1 | both | The interval between instances of this recurrence. For example, a weekly recurr… |
-| daysOfTheWeek | Array<daysOfTheWeekDictionary> | — | both | The days of the week that the event occurs, as an array of objects `daysOfWeek`… |
-| daysOfTheMonth | Array<Number> | — | both | The days of the month that the event occurs, as an array of number objects. Val… |
-| monthsOfTheYear | Array<Number> | — | both | The months of the year that the event occurs, as an array of Number objects. Va… |
-| weeksOfTheYear | Array<Number> | — | both | The weeks of the year that the event occurs, as an array of number objects. Val… |
-| daysOfTheYear | Array<Number> | — | both | The days of the year that the event occurs, as an array of number objects. Valu… |
-| setPositions | Array<Number> | — | ios | An array of ordinal numbers that filters which recurrences to include in the re… |
+| interval | Number | 1 | both | The interval between instances of this recurrence. For example, a weekly recurrence rule with an interval of 2 occurs every other week. Must be greater than 0. |
+| daysOfTheWeek | Array<daysOfTheWeekDictionary> | — | both | The days of the week that the event occurs, as an array of objects `daysOfWeek` and `Week`. |
+| daysOfTheMonth | Array<Number> | — | both | The days of the month that the event occurs, as an array of number objects. Values can be from 1 to 31 and from -1 to -31. This parameter is only valid for recurrence rules of type [RECURRENCEFREQUENCY_MONTHLY](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar). |
+| monthsOfTheYear | Array<Number> | — | both | The months of the year that the event occurs, as an array of Number objects. Values can be from 1 to 12. This parameter is only valid for recurrence rules of type [RECURRENCEFREQUENCY_YEARLY](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar). |
+| weeksOfTheYear | Array<Number> | — | both | The weeks of the year that the event occurs, as an array of number objects. Values can be from 1 to 53 and from -1 to -53. This parameter is only valid for recurrence rules of type [RECURRENCEFREQUENCY_YEARLY](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar). |
+| daysOfTheYear | Array<Number> | — | both | The days of the year that the event occurs, as an array of number objects. Values can be from 1 to 366 and from -1 to -366. This parameter is only valid for recurrence rules of type [RECURRENCEFREQUENCY_YEARLY](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar). |
+| setPositions | Array<Number> | — | ios | An array of ordinal numbers that filters which recurrences to include in the recurrence rule's frequency. For example, a yearly recurrence rule that has a [daysOfTheWeek](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar.RecurrenceRule) value that specifies Monday through Friday, and a `setPositions` array containing 2 and -1, occurs only on the second weekday and last weekday of every year. |
 | end | recurrenceEndDictionary | — | both | End of a recurrence rule. |
 
 ### Related Types
@@ -248,13 +248,13 @@ for an event with a recurrence rule of type [RECURRENCEFREQUENCY_MONTHLY](https:
 
 | Property | Type | Description |
 |----------|------|-------------|
-| endDate | Date | End date of the recurrence end, or undefined if the recurrence end is count-bas… |
-| occurrenceCount | Number | Occurrence count of the recurrence end, or 0 if the recurrence end is date-base… |
+| endDate | Date | End date of the recurrence end, or undefined if the recurrence end is count-based. |
+| occurrenceCount | Number | Occurrence count of the recurrence end, or 0 if the recurrence end is date-based. |
 
 ---
 
 ## Ti.Calendar.Reminder
-> Full released contract: [Titanium.Calendar.Reminder](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Calendar.Reminder)
+> [Titanium.Calendar.Reminder](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Calendar.Reminder) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/069ff2f544436193.json)
 
 > An object that represents a single reminder for an event in a calendar.
 > Extends Ti.Proxy
@@ -271,12 +271,12 @@ reminders for events.
 |----------|------|---------|----------|-------------|
 | id | String | — | android | Identifier of this reminder. |
 | method | Number | — | android | Method by which this reminder will be delivered. |
-| minutes | Number | — | android | Reminder notice period in minutes, that determines how long prior to the event … |
+| minutes | Number | — | android | Reminder notice period in minutes, that determines how long prior to the event this reminder should trigger. |
 
 ---
 
 ## Ti.Contacts
-> Full released contract: [Titanium.Contacts](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Contacts)
+> [Titanium.Contacts](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Contacts) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/138333a1ffc65a47.json)
 
 > The top-level Contacts module, used for accessing and modifying the system contacts address book.
 > Extends Ti.Module
@@ -292,19 +292,19 @@ On iOS, the contacts database may be modified by an external application, causin
 not guaranteed to remain the same, so updating an object when it is out of sync may have
 unpredictable results.
 
-To avoid this, listen for the [reload](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Contacts) event. When you receive a
+To avoid this, listen for the [reload](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Contacts) event. When you receive a
 `reload` event, you should assume that any existing `Person` or `Group` objects are invalid and
 reload them from the `Contacts` module before modifying them.
 
 See the examples for a sample use of the `reload` event.
 
-Complete overview, setup, examples and version restrictions: [official Titanium.Contacts API](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Contacts).
+14.0 overview, setup, examples and version restrictions: [official Titanium.Contacts API](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Contacts).
 
 ### Properties (unique: 2/12)
 | Property | Type | Default | Platform | Description |
 |----------|------|---------|----------|-------------|
-| includeNote | Boolean | true | ios | A boolean value that indicates whether to fetch the notes stored in contacts or… |
-| contactsAuthorization | Number | — | both | Returns an authorization constant indicating if the application has access to t… |
+| includeNote | Boolean | true | ios | A boolean value that indicates whether to fetch the notes stored in contacts or not. |
+| contactsAuthorization | Number | — | both | Returns an authorization constant indicating if the application has access to the address book. |
 
 ### Constants (7)
 - **AUTHORIZATION_\***: AUTHORIZATION_AUTHORIZED, AUTHORIZATION_DENIED, AUTHORIZATION_UNKNOWN
@@ -316,11 +316,11 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 | Method | Returns | Platform | Description |
 |--------|---------|----------|-------------|
 | createGroup(parameters) | Ti.Contacts.Group | ios | Creates and returns an instance of <Titanium.Contacts.Group>. |
-| createPerson(parameters) | Ti.Contacts.Person | both | Creates and returns an instance of <Titanium.Contacts.Person>, and commits all … |
+| createPerson(parameters) | Ti.Contacts.Person | both | Creates and returns an instance of [Titanium.Contacts.Person](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Contacts.Person), and commits all pending changes to the underlying contacts database. |
 | getAllGroups(—) | Array<Titanium.Contacts.Group> | ios | Gets all groups. |
 | getAllPeople(limit) | Array<Titanium.Contacts.Person> | both | Gets all people, unless a limit is specified. |
 | getGroupByIdentifier(id) | Ti.Contacts.Group | ios | Gets the group with the specified identifier. |
-| getPeopleWithName(name) | Array<Titanium.Contacts.Person> | both | Gets people with a `firstName`, `middleName` or `lastName` field, or a combinat… |
+| getPeopleWithName(name) | Array<Titanium.Contacts.Person> | both | Gets people with a `firstName`, `middleName` or `lastName` field, or a combination of these fields, that match the specified name. |
 | getPersonByIdentifier(id) | Ti.Contacts.Person | both | Gets the person with the specified identifier. |
 | removeGroup(group) | void | ios | Removes a group from the address book. |
 | removePerson(person) | void | both | Removes a contact from the address book. |
@@ -341,16 +341,16 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 
 | Property | Type | Description |
 |----------|------|-------------|
-| animated | Boolean | Determines whether to animate the show/hide of the contacts picker (iPhone, iPa… |
+| animated | Boolean | Determines whether to animate the show/hide of the contacts picker (iPhone, iPad only.) |
 | fields | Array<String> | Field names to show when selecting properties. By default, shows all available. |
 | cancel | Callback<Object> | Function to call when selection is canceled. |
-| selectedPerson | Callback<Object> | Function to call when a person is selected. Must not be used with `selectedProp… |
-| selectedProperty | Callback<Object> | Function to call when a property is selected. Must not be used with `selectedPe… |
+| selectedPerson | Callback<Object> | Function to call when a person is selected. Must not be used with `selectedProperty` property. |
+| selectedProperty | Callback<Object> | Function to call when a property is selected. Must not be used with `selectedPerson` property. Note: If ringtone or texttone is selected, null values are returned, since these are unsupported by Apple. Since iOS 9.0, there is a native apple issue whereby it may return null if the birthday property is selected on certain device models. The callback contains the selected property and a 'person' object of type `Titanium.Contacts.Person`. Since iOS 9.0, apple only returns the person object with partial information. Currently it is known to at least contain the selected property and fullName. |
 
 ---
 
 ## Ti.Contacts.Group
-> Full released contract: [Titanium.Contacts.Group](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Contacts.Group)
+> [Titanium.Contacts.Group](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Contacts.Group) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/f806b2bed6f27845.json)
 
 > An object which represents a group in the system contacts address book.
 > Extends Ti.Proxy
@@ -371,13 +371,13 @@ These APIs are unavailable on macOS if the app is built on a version of Xcode < 
 |--------|---------|----------|-------------|
 | add(person) | void | ios | Adds a person to this group. |
 | members(—) | Array<Titanium.Contacts.Person> | ios | Gets people that are members of this group. |
-| remove(person) | void | ios | Removes a person from this group. For >= iOS 9, it is not required to call <Tit… |
+| remove(person) | void | ios | Removes a person from this group. For >= iOS 9, it is not required to call [Titanium.Contacts.save](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Contacts) after calling this method. |
 | sortedMembers(sortBy) | Array<Titanium.Contacts.Person> | ios | Gets people that are members of this group, sorted in the specified order. |
 
 ---
 
 ## Ti.Contacts.Person
-> Full released contract: [Titanium.Contacts.Person](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Contacts.Person)
+> [Titanium.Contacts.Person](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Contacts.Person) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/c4a755b0d6eb60e5.json)
 
 > An object that represents a contact record for a person or organization in the system contacts  address book.
 > Extends Ti.Proxy
@@ -399,7 +399,7 @@ Support for adding and modifying properties is currently supported on iOS and An
 
 ### Keys as Address Book UI Labels
 
-Complete overview, setup, examples and version restrictions: [official Titanium.Contacts.Person API](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Contacts.Person).
+14.0 overview, setup, examples and version restrictions: [official Titanium.Contacts.Person API](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Contacts.Person).
 
 ### Properties (unique: 29/32)
 | Property | Type | Default | Platform | Description |
@@ -419,7 +419,7 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 | instantMessage | Dictionary | — | both | Instant messenger information of the person. Multi-value. |
 | socialProfile | Dictionary | — | ios | Social profile information of the person. Multi-value. |
 | jobTitle | String | — | both | Job title of the person. Single value. |
-| kind | Number | — | both | Determines the type of information the person record contains; either person or… |
+| kind | Number | — | both | Determines the type of information the person record contains; either person or organization. Read-only on Android. |
 | lastName | String | — | both | Last name of the person. Single value. |
 | lastPhonetic | String | — | both | Phonetic last name of the person. Single value. |
 | middleName | String | — | both | Middle name of the person. Single value. |
@@ -442,7 +442,7 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 ---
 
 ## Ti.Geolocation
-> Full released contract: [Titanium.Geolocation](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Geolocation)
+> [Titanium.Geolocation](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Geolocation) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/65ecf3986ee2af2e.json)
 
 > The top level Geolocation module. The Geolocation module is used for accessing device location based information.
 > Extends Ti.Module
@@ -464,7 +464,7 @@ your application.
 The location services systems of the underlying platforms are very different, so there
 are significant implementation differences between the platforms.
 
-Complete overview, setup, examples and version restrictions: [official Titanium.Geolocation API](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Geolocation).
+14.0 overview, setup, examples and version restrictions: [official Titanium.Geolocation API](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Geolocation).
 
 ### Properties (unique: 15/46)
 | Property | Type | Default | Platform | Description |
@@ -474,14 +474,14 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 | hasCompass | Boolean | — | both | Indicates whether the current device supports a compass. |
 | headingFilter | Number | 0 (No limit on heading updates) | both | Minimum heading change (in degrees) before a `heading` event is fired. |
 | headingTime | Number | 250 | android | Interval in milliseconds before a `heading` event is fired. |
-| locationServicesAuthorization | Number | — | ios | Returns an authorization constant indicating if the application has access to l… |
-| locationServicesEnabled | Boolean | — | both | Indicates if the user has enabled or disabled location services for the device … |
+| locationServicesAuthorization | Number | — | ios | Returns an authorization constant indicating if the application has access to location services. |
+| locationServicesEnabled | Boolean | — | both | Indicates if the user has enabled or disabled location services for the device (not the application). |
 | showCalibration | Boolean | true | ios | Determines whether the compass calibration UI is shown if needed. |
-| showBackgroundLocationIndicator | Boolean | false | ios | Specifies that an indicator be shown when the app makes use of continuous backg… |
-| trackSignificantLocationChange | Boolean | false | ios | Indicates if the location changes should be updated only when a significant cha… |
+| showBackgroundLocationIndicator | Boolean | false | ios | Specifies that an indicator be shown when the app makes use of continuous background location updates. |
+| trackSignificantLocationChange | Boolean | false | ios | Indicates if the location changes should be updated only when a significant change in location occurs. |
 | allowsBackgroundLocationUpdates | Boolean | false | ios | Determines if the app can do background location updates. |
 | activityType | Number | <Titanium.Geolocation.ACTIVITYTYPE_OTHER> | ios | The type of user activity to be associated with the location updates. |
-| locationAccuracyAuthorization | Number | <Titanium.Geolocation.ACCURACY_AUTHORIZATION_REDUCED> | ios | A value that indicates the level of location accuracy the app has permission to… |
+| locationAccuracyAuthorization | Number | <Titanium.Geolocation.ACCURACY_AUTHORIZATION_REDUCED> | ios | A value that indicates the level of location accuracy the app has permission to use. |
 | pauseLocationUpdateAutomatically | Boolean | false | ios | Indicates whether the location updates may be paused. |
 | lastGeolocation | String | — | both | JSON representation of the last geolocation received. |
 
@@ -510,7 +510,7 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 | getCurrentPosition(callback?) | Promise<LocationResults> | both | Retrieves the current location from the device. |
 | hasLocationPermissions(authorizationType) | Boolean | both | Returns `true` if the app has location access. |
 | requestLocationPermissions(authorizationType, callback) | Promise<LocationAuthorizationResponse> | both | Requests for location access. |
-| requestTemporaryFullAccuracyAuthorization(purposeKey, callback) | void | ios | Requests the user's permission to temporarily use location services with full a… |
+| requestTemporaryFullAccuracyAuthorization(purposeKey, callback) | void | ios | Requests the user's permission to temporarily use location services with full accuracy. |
 | reverseGeocoder(latitude, longitude, callback) | Promise<ReverseGeocodeResponse> | both | Tries to resolve a location to an address. |
 
 On Android in SDK 14.0.0, `getCurrentPosition()` immediately returns a cached location less than 30 seconds old. Otherwise it requests one fresh fix, using Google Play Services' fused provider when available or the platform location manager, with priority selected by `Ti.Geolocation.accuracy`. After 30 seconds without a fix, the optional callback receives an error and the Promise rejects, so the call always completes. On iOS, radios may be used when the location is too old. The optional callback and Promise receive equivalent results.
@@ -550,8 +550,8 @@ On Android in SDK 14.0.0, `getCurrentPosition()` immediately returns a cached lo
 | altitude | Number | Altitude of the location update, in meters. |
 | accuracy | Number | Accuracy of the location update, in meters. |
 | altitudeAccuracy | Number | Vertical accuracy of the location update, in meters. |
-| heading | Number | Compass heading, in degrees. May be unknown if device is not moving. On iOS, a … |
-| speed | Number | Current speed in meters/second. On iOS, a negative value indicates that the hea… |
+| heading | Number | Compass heading, in degrees. May be unknown if device is not moving. On iOS, a negative value indicates that the heading data is not valid. |
+| speed | Number | Current speed in meters/second. On iOS, a negative value indicates that the heading data is not valid or the accuracy is configured incorrectly. Note: Due to the Apple Geolocation API, set the [Titanium.Geolocation.accuracy](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Geolocation) property to [Titanium.Geolocation.ACCURACY_BEST_FOR_NAVIGATION](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Geolocation) in order to properly measure speed changes and prevent the app from returning negative values. |
 | timestamp | Number | Timestamp for this location update, in milliseconds. |
 | floor | LocationCoordinatesFloor | The floor of the building on which the user is located. |
 
@@ -567,7 +567,7 @@ On Android in SDK 14.0.0, `getCurrentPosition()` immediately returns a cached lo
 ---
 
 ## Ti.Geolocation.Android
-> Full released contract: [Titanium.Geolocation.Android](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Geolocation.Android)
+> [Titanium.Geolocation.Android](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Geolocation.Android) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/161ad0e4ea48f649.json)
 
 > Module for Android-specific geolocation functionality.
 > Extends Ti.Module
@@ -589,12 +589,12 @@ Manual configuration involves managing *providers* and *rules*:
 
 Configuring geolocation manually involves three steps:
 
-Complete overview, setup, examples and version restrictions: [official Titanium.Geolocation.Android API](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Geolocation.Android).
+14.0 overview, setup, examples and version restrictions: [official Titanium.Geolocation.Android API](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Geolocation.Android).
 
 ### Properties (unique: 1/7)
 | Property | Type | Default | Platform | Description |
 |----------|------|---------|----------|-------------|
-| manualMode | Boolean | false | android | Set to `true` to enable manual configuration of location updates through this m… |
+| manualMode | Boolean | false | android | Set to `true` to enable manual configuration of location updates through this module. |
 
 ### Constants (3)
 - **PROVIDER_\***: PROVIDER_GPS, PROVIDER_NETWORK, PROVIDER_PASSIVE
@@ -602,17 +602,17 @@ Complete overview, setup, examples and version restrictions: [official Titanium.
 ### Methods (6)
 | Method | Returns | Platform | Description |
 |--------|---------|----------|-------------|
-| addLocationProvider(provider) | void | android | Adds and enables the specified location provider, possibly replacing an existin… |
+| addLocationProvider(provider) | void | android | Adds and enables the specified location provider, possibly replacing an existing one. |
 | removeLocationProvider(provider) | void | android | Disables and removes the specified location provider. |
 | addLocationRule(rule) | void | android | Adds and enables the specified location rule. |
 | removeLocationRule(rule) | void | android | Disables and removes the specified location rule. |
-| createLocationProvider(parameters) | Ti.Geolocation.Android.LocationProvider | android | Creates and returns an instance of <Titanium.Geolocation.Android.LocationProvid… |
+| createLocationProvider(parameters) | Ti.Geolocation.Android.LocationProvider | android | Creates and returns an instance of [Titanium.Geolocation.Android.LocationProvider](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Geolocation.Android.LocationProvider). |
 | createLocationRule(parameters) | Ti.Geolocation.Android.LocationRule | android | Creates and returns an instance of <Titanium.Geolocation.Android.LocationRule>. |
 
 ---
 
 ## Ti.Geolocation.Android.LocationProvider
-> Full released contract: [Titanium.Geolocation.Android.LocationProvider](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Geolocation.Android.LocationProvider)
+> [Titanium.Geolocation.Android.LocationProvider](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Geolocation.Android.LocationProvider) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/df62e94e8326293b.json)
 
 > Represents a source of location information, such as GPS.
 > Extends Ti.Proxy
@@ -624,14 +624,14 @@ manually configure location updates.
 ### Properties (unique: 3/6)
 | Property | Type | Default | Platform | Description |
 |----------|------|---------|----------|-------------|
-| name | String | — | android | Type of location provider: [PROVIDER_GPS](Titanium.Geolocation.Android.PROVIDER… |
-| minUpdateTime | Number | — | android | Limits the frequency of location updates to no more than one per `minUpdateTime… |
-| minUpdateDistance | Number | — | android | Don't send a location update unless the location has changed at least `minUpdat… |
+| name | String | — | android | Type of location provider: [PROVIDER_GPS](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Geolocation.Android), [PROVIDER_NETWORK](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Geolocation.Android), or [PROVIDER_PASSIVE](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Geolocation.Android). |
+| minUpdateTime | Number | — | android | Limits the frequency of location updates to no more than one per `minUpdateTime` seconds. |
+| minUpdateDistance | Number | — | android | Don't send a location update unless the location has changed at least `minUpdateDistance` meters since the previous update. |
 
 ---
 
 ## Ti.Geolocation.Android.LocationRule
-> Full released contract: [Titanium.Geolocation.Android.LocationRule](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.Geolocation.Android.LocationRule)
+> [Titanium.Geolocation.Android.LocationRule](https://titaniumsdk.com/docs/sdk/14.0/Titanium.Geolocation.Android.LocationRule) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/f0d08bfffd6df9c4.json)
 
 > A location rule to filter the results returned by location providers.
 > Extends Ti.Proxy
@@ -645,15 +645,15 @@ manually configure location updates.
 ### Properties (unique: 4/7)
 | Property | Type | Default | Platform | Description |
 |----------|------|---------|----------|-------------|
-| name | String | — | android | If specified, this rule only applies to updates generated by the specified prov… |
+| name | String | — | android | If specified, this rule only applies to updates generated by the specified provider. If `null`, this rule applies to all updates. |
 | accuracy | Number | — | android | Minimum accuracy required for a location update. |
 | minAge | Number | — | android | Controls the frequency of location updates. |
-| maxAge | Number | — | android | Controls the freshness of location updates. Do not forward an update unless it … |
+| maxAge | Number | — | android | Controls the freshness of location updates. Do not forward an update unless it is newer than `maxAge` milliseconds. |
 
 ---
 
 ## Ti.WatchSession
-> Full released contract: [Titanium.WatchSession](https://titaniumsdk.com/docs/sdk/14.0.0/Titanium.WatchSession)
+> [Titanium.WatchSession](https://titaniumsdk.com/docs/sdk/14.0/Titanium.WatchSession) · [14.0.1 JSON](https://github.com/tidev/titaniumsdk.com/blob/ba46bba44b3c9037849bdba3d1134d30cb22be3d/registry/sdk/_pool/ad5e15e5301abf35.json)
 
 > Used to enable data and file transfers between a watchOS and iOS application.
 > Extends Ti.Module
@@ -668,7 +668,7 @@ using the iOS Watch Connectivity framework introduced in iOS 9 and watchOS 2.
 |----------|------|---------|----------|-------------|
 | activationState | Number | — | ios | Returns the current activation state of the watch. |
 | hasContentPending | Boolean | — | ios | Returns `true` if there is more content for the session to deliver. |
-| remainingComplicationUserInfoTransfers | Number | 0 | ios | The number of calls remaining to `transferCurrentComplication` before the syste… |
+| remainingComplicationUserInfoTransfers | Number | 0 | ios | The number of calls remaining to `transferCurrentComplication` before the system starts transferring the complicationUserInfo as regular userInfos. |
 | isSupported | Boolean | — | ios | Returns `true` if the device supports watch connectivity. |
 | isPaired | Boolean | — | ios | Returns `true` if the device is paired with a watch. |
 | isWatchAppInstalled | Boolean | — | ios | Returns `true` if the accompanying watch app is installed. |
@@ -697,17 +697,17 @@ using the iOS Watch Connectivity framework introduced in iOS 9 and watchOS 2.
 ### Events (11)
 | Event | Platform | Description |
 |-------|----------|-------------|
-| receivemessage | ios | App received message from Apple Watch in foreground. Will be called on startup … |
-| receiveapplicationcontext | ios | App received app context from Apple Watch. Will be called on startup if an appl… |
-| receiveuserinfo | ios | App received user info from Apple Watch in background. Will be called on startu… |
+| receivemessage | ios | App received message from Apple Watch in foreground. Will be called on startup if the incoming message caused the receiver to launch. |
+| receiveapplicationcontext | ios | App received app context from Apple Watch. Will be called on startup if an applicationContext is available. |
+| receiveuserinfo | ios | App received user info from Apple Watch in background. Will be called on startup if the user info finished transferring when the receiver was not running. |
 | receivefile | ios | App received file from Apple Watch in background. |
 | watchstatechanged | ios | The watch state has changed. |
 | reachabilitychanged | ios | The watch reachability state has changed. |
 | finishuserinfotransfer | ios | Fired when the application completed user info transfer to the watch app. |
 | finishfiletransfer | ios | App completed file transfer to watch app. |
-| inactive | ios | Called when the session can no longer be used to modify or add any new transfer… |
-| deactivate | ios | Called when all events for the previously selected watch has occurred. The sess… |
-| activationCompleted | ios | Called when the session has completed activation. If session state is <Titanium… |
+| inactive | ios | Called when the session can no longer be used to modify or add any new transfers and, all interactive messages will be cancelled, but events for background transfers can still fire. This will happen when the selected watch is being changed. |
+| deactivate | ios | Called when all events for the previously selected watch has occurred. The session can be re-activated for the now selected watch using activateSession. |
+| activationCompleted | ios | Called when the session has completed activation. If session state is [Titanium.WatchSession.ACTIVATION_STATE_NOT_ACTIVATED](https://titaniumsdk.com/docs/sdk/14.0/Titanium.WatchSession) there will be an error with more details. |
 
 ### Related Types
 
