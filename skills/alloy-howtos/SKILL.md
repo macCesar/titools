@@ -5,6 +5,8 @@ description: Use when working on current Titanium Alloy app creation and convers
 
 # Alloy workflows and configuration
 
+These workflows target [Alloy 3.1.0](https://github.com/tidev/alloy/blob/0ef8652e76b1a2772f6ed07d66af6c60b0f68832/package.json). For localized strings and `alloy extract-i18n`, use the localization guide in `alloy-guides`.
+
 Load the relevant reference before changing an Alloy project's configuration or workflow.
 
 | Task | Reference |

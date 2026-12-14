@@ -86,4 +86,4 @@ $.index.open();
 
 Bindings retain the view. Always call `$.destroy()` when disposing of a binding controller, alongside cleanup for listeners and timers described in [controllers](./CONTROLLERS.md#cleaning-up).
 
-Source: [models and collections](https://titaniumsdk.com/docs/alloy/models.md). The singleton wording is corrected against released Alloy 3.0.1; explicit declaration is required.
+Source: [models and collections](https://titaniumsdk.com/docs/alloy/models.md). The singleton wording is corrected against released Alloy 3.1.0; explicit declaration is required.

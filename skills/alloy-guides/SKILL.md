@@ -5,6 +5,8 @@ description: Use when writing or reviewing Titanium Alloy XML views, TSS styles,
 
 # Alloy guides
 
+Compiler baseline: [Alloy 3.1.0](https://github.com/tidev/alloy/blob/0ef8652e76b1a2772f6ed07d66af6c60b0f68832/package.json). Check `alloy --version` separately from the Titanium SDK version.
+
 Use this skill for Alloy screen structure, styling, controller lifecycle, persistent data and reusable widgets. Load the relevant reference before writing code.
 
 All fixed product text starts with `L('literal_key')` and

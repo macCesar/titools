@@ -58,6 +58,8 @@ For a native module, install its compatible binary and declare it in `tiapp.xml`
 
 ## Composing screens
 
+In [Alloy 3.1.0](https://github.com/tidev/alloy/blob/0ef8652e76b1a2772f6ed07d66af6c60b0f68832/Alloy/commands/compile/parsers/Alloy.Require.js#L91-L117), children nested inside `Require` are appended to the child array only when their platform, `if` and form-factor conditions allow them. A receiving controller must tolerate missing children. Avoid relying on a fixed array index for an optional view.
+
 ```xml
 <Alloy>
     <Window>
@@ -80,4 +82,4 @@ Provide the `header` view/controller in the app. `$.header` is its controller, s
 
 Continue with [styles](./VIEWS_STYLES.md), [models](./MODELS.md) and [widgets](./WIDGETS.md).
 
-Source: [views](https://titaniumsdk.com/docs/alloy/views.md). The form-factor caveat corrects that page's compile-time wording against released Alloy 3.0.1.
+Source: [views](https://titaniumsdk.com/docs/alloy/views.md). The form-factor caveat corrects that page's compile-time wording against released Alloy 3.1.0.

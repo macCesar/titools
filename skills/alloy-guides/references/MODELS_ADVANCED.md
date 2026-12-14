@@ -35,6 +35,6 @@ This creates the initial table; it is not an example of adding a column to an ex
 
 ## Backbone configuration
 
-Pin Backbone explicitly in `app/config.json` using `"backbone": "1.4.0"`. The currently published guide attributes 1.4.0 to Alloy 3.1.0, while the released Alloy 3.0.1 template already selects it. Do not infer an installed Alloy version from that sentence; check `alloy --version` and the project's actual setting.
+Pin Backbone explicitly in `app/config.json` using `"backbone": "1.4.0"`. Both Alloy 3.0.1 and the [3.1.0 template](https://github.com/tidev/alloy/blob/0ef8652e76b1a2772f6ed07d66af6c60b0f68832/Alloy/template/config.json) select it. Check `alloy --version` and the project setting independently, especially in an upgraded project.
 
-Source: [models and collections](https://titaniumsdk.com/docs/alloy/models.md). Adapter and release caveats are checked against released Alloy 3.0.1.
+Source: [models and collections](https://titaniumsdk.com/docs/alloy/models.md). Adapter and release caveats are checked against released Alloy 3.1.0.
