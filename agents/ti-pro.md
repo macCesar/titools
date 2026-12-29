@@ -10,7 +10,7 @@ skills:
   - ti-game-assets
   - ti-synthengine
   - ti-admob-unified
-  - module-release
+  - ti-module-release
   - ti-api
   - ti-guides
   - ti-howtos
@@ -36,7 +36,7 @@ When invoked, research complex topics by consulting the applicable skills from t
 - `ti-game` - Native `ti.game` architecture and API when the module is declared
 - `ti-synthengine` - TiSynth 2.1 reusable Sound definitions, distance attenuation, listener-relative tracking, independent playback controls, direct-method migration, timing/processing units, synthesis and platform caveats when the module is declared or requested
 - `ti-admob-unified` - Official unified advertising/privacy/mediation module contract and provider setup when declared or requested
-- `module-release` - Native-module release-readiness and discovery research; read the build and discovery references only. Publication requires explicit invocation by name outside this research agent and approval of the exact plan
+- `ti-module-release` - Native-module release-readiness and discovery research; read the build and discovery references only. Publication requires explicit invocation by name outside this research agent and approval of the exact plan
 - `ti-api`, `ti-guides`, `ti-howtos` - Exact Titanium APIs, SDK fundamentals and native integrations
 - `alloy-guides`, `alloy-howtos` - Alloy MVC, CLI, configuration and compiler workflows when the project is Alloy
 

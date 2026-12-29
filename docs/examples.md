@@ -105,10 +105,10 @@ using the appropriate references."
 See [how the knowledge index works](knowledge-index.md) for reference discovery.
 
 
-## Native module releases — module-release
+## Native module releases — ti-module-release
 
-- "$module-release ios — Prepare an iOS-only release of this Titanium module using its existing tag and build conventions."
-- "$module-release — Publish the agreed Android/iOS ZIPs from the verified source commit and check the module's discovery topics and description."
-- "$module-release — Review this fork's release readiness without publishing or changing GitHub metadata."
+- "$ti-module-release ios — Prepare an iOS-only release of this Titanium module using its existing tag and build conventions."
+- "$ti-module-release — Publish the agreed Android/iOS ZIPs from the verified source commit and check the module's discovery topics and description."
+- "$ti-module-release — Review this fork's release readiness without publishing or changing GitHub metadata."
 
-Use [the release skill](../skills/module-release/SKILL.md) for artifact provenance, authorized publication and directory discovery. App-store releases use their own workflows.
+Use [the release skill](../skills/ti-module-release/SKILL.md) for artifact provenance, authorized publication and directory discovery. App-store releases use their own workflows.

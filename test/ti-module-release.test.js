@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const run = promisify(execFile);
-const script = fileURLToPath(new URL('../skills/module-release/scripts/verify_zip.py', import.meta.url));
+const script = fileURLToPath(new URL('../skills/ti-module-release/scripts/verify_zip.py', import.meta.url));
 
 test('native ZIP verifier documents inputs and requires expected source values', async () => {
   assert.match((await run('python3', [script, '--help'])).stdout, /--payload/);
