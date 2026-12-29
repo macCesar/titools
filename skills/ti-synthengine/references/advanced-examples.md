@@ -1,4 +1,4 @@
-> Source snapshot: official TiSynthEngine documentation at commit `9d74aa45f84d3f2822d4aab76874efe37d81257f` (2026-11-03). Published module 2.0.0. Upstream `documentation/examples.md` SHA-256: `ee8aed566a63062ae63ae78f0b96fa8d73c70ab2f50aed81081c26acc24718af`.
+> Source snapshot: official TiSynthEngine documentation at commit `a58b89253a9b0e6172c72b4dd83c169f23b01e59` (2026-12-28). Published module 2.1.0. Upstream `documentation/examples.md` SHA-256: `81187610b36abe3ffc5d802101ef0cc3c7f67c677854d48b2c33b206bb760d2d`.
 
 ## Sustained game motor
 

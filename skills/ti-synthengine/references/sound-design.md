@@ -1,4 +1,4 @@
-> Source snapshot: official TiSynthEngine documentation at commit `9d74aa45f84d3f2822d4aab76874efe37d81257f` (2026-11-03). Published module 2.0.0. Upstream `documentation/sound-design.md` SHA-256: `41f294143b8a4bb8cbee550a66b51768c13a583c94e1f7f810dfdeb471f14922`.
+> Source snapshot: official TiSynthEngine documentation at commit `a58b89253a9b0e6172c72b4dd83c169f23b01e59` (2026-12-28). Published module 2.1.0. Upstream `documentation/sound-design.md` SHA-256: `41f294143b8a4bb8cbee550a66b51768c13a583c94e1f7f810dfdeb471f14922`.
 
 # Sound design with TiSynthEngine
 

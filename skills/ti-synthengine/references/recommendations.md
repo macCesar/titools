@@ -1,4 +1,4 @@
-> Source snapshot: official TiSynthEngine documentation at commit `9d74aa45f84d3f2822d4aab76874efe37d81257f` (2026-11-03). Published module 2.0.0. Upstream `documentation/recommendations.md` SHA-256: `0e7c55830b05ef21bdd1fd125e7d158ea5b598e02618202e65ddd8b8d2044cab`.
+> Source snapshot: official TiSynthEngine documentation at commit `a58b89253a9b0e6172c72b4dd83c169f23b01e59` (2026-12-28). Published module 2.1.0. Upstream `documentation/recommendations.md` SHA-256: `30496ec79f1a60e55fa29aa80a38641928c5633aebb3a4daa47c1a1357b328e1`.
 
 # Recommendations
 
@@ -120,7 +120,7 @@ Use the [integration guide](guide.md#integrate-binaural-in-a-2d-app) to convert 
 - Patterns run on the sample clock in beats or milliseconds. Root and step `interval` control onset spacing; `length` independently controls note duration.
 - `lowPassHz` is a plain one-pole filter. The resonant filter has fixed 12 dB per octave and one exponential sweep; there is no filter envelope.
 - FM has one modulator and works only on `SINE`.
-- Binaural positions occupy a front plane. Spatial held voices support smooth live movement; there is no rear positioning, distance attenuation or head tracking. Output is two channels, without a multichannel 2.1/5.1 routing API.
+- Binaural positions occupy a front plane. Spatial held voices support smooth live movement. Use [native distance attenuation](guide.md#follow-a-source-in-world-coordinates) separately when the installed module supports it. There is no rear positioning or head tracking. Output is two channels, without a multichannel 2.1/5.1 routing API.
 - One chorus/delay/reverb/saturation chain processes selected categories; per-voice sends override selection. It does not provide arbitrary routing or one processor per category.
 - The module provides generic synthesis primitives and does not emulate hardware cycle by cycle.
 

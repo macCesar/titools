@@ -40,7 +40,9 @@ an audio or advertising module.
 
 ## Native synthesis — ti-synthengine
 
-- "Install the public TiSynthEngine 2.0.0 Android/iOS packages and start audio after the window layout settles."
+- "Follow a moving ti.game sprite with a layered held sound and rotate stereo pan with the listener. Handle builds without spatialTracking."
+- "Use bindDistance for a motor, keep its base volume editable and retry a rejected noteOff when the sprite disappears."
+- "Install the public TiSynthEngine 2.1.0 Android/iOS packages and start audio after the window layout settles."
 - "Create a reusable laser Sound with flat per-shot pitch and position overrides."
 - "Move a held spatial motor through its note control, then release it on touch cancellation."
 - "Play music and a victory pattern independently; stop only the cue and wait for its end event before replacing it."

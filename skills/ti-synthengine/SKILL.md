@@ -1,11 +1,11 @@
 ---
 name: ti-synthengine
-description: "Use when a Titanium app declares ti.synthengine in tiapp.xml, imports require('ti.synthengine'), or needs TiSynth 2.0 createSound presets, play/noteOn controls, native repetitions or patterns, chords, ADSR, sweeps, FM, filters, noise, binaural spatialX/spatialY, attack variation, shared effects, gain staging or audio diagnostics. Also use for migrating direct playback calls to Sound objects, version metadata, processing units, TypeScript declarations and lifecycle cleanup. Not for audio-file decoding, sample streaming or unrelated synthesizers."
+description: "Use when a Titanium app declares ti.synthengine in tiapp.xml, imports require('ti.synthengine'), or needs TiSynth 2.1 createSound presets, play/noteOn controls, native repetitions or patterns, chords, ADSR, sweeps, FM, filters, noise, binaural spatialX/spatialY, bindDistance attenuation, bindSpatial tracking, moving ti.game sources, attack variation, shared effects, gain staging or audio diagnostics. Also use for migrating direct playback calls to Sound objects, version metadata, processing units, TypeScript declarations and lifecycle cleanup. Not for audio-file decoding, sample streaming or unrelated synthesizers."
 ---
 
 # ti.synthengine: sound design for Titanium
 
-Write JavaScript for the requested sound using TiSynth 2.0.0 on Android and iOS. Briefly explain the waveform, envelope, pitch and filter movement, and placement in the user's language. Prefer reusable Sound definitions and independent playback controls for new code. Existing direct methods remain supported. [source: references/sound-api.md] [source: references/upgrade-2.0.0.md]
+Write JavaScript for the requested sound using TiSynth 2.1.0 on Android and iOS. Briefly explain the waveform, envelope, pitch and filter movement, and placement in the user's language. Prefer reusable Sound definitions and independent playback controls for new code. Existing direct methods remain supported. [source: references/sound-api.md] [source: references/upgrade-2.0.0.md]
 
 ## Required workflow
 
@@ -20,6 +20,7 @@ Before writing or reviewing code, read the reference for the task. Use the Sound
 | Design a laser, instrument, reward, alarm or game motor | [Sound design](references/sound-design.md), [examples](references/examples.md) |
 | Preserve a complete effect or adapt it into a playable instrument | [Instruments and effects](references/instruments-and-effects.md) |
 | Retro cues, xylophone, memory pads, layered chords and interaction ownership | [Recipes](references/recipes.md), [interaction recipes](references/recipes-interaction.md) |
+| Follow moving sources or rotate the listener | [Distance](references/api.md#native-distance-attenuation), [spatial tracking](references/api.md#native-spatial-tracking), [emitter helper](assets/example/README.md#distance-example) |
 | Held movement, native scores, effects and modulation examples | [Advanced examples](references/advanced-examples.md) |
 | Author bounded attack variation, amount, ranges and seeds | [Native variation](references/native-variation.md) |
 | Choose voice capacity, headroom, spatial processing or diagnostics | [Recommendations](references/recommendations.md), [audio engine](references/audio-engine.md) |
@@ -31,7 +32,7 @@ Cite factual guidance with `[source: references/<file>.md]`. If the required ref
 
 ## First sound
 
-Reuse the project's engine owner. If the project has none, start audio after the screen has settled and shut it down when its owner closes. Download matching [Android 2.0.0](https://github.com/macCesar/TiSynthEngine/releases/tag/android-2.0.0) and [iOS 2.0.0](https://github.com/macCesar/TiSynthEngine/releases/tag/ios-2.0.0) packages and follow the guide's installation/rebuild steps. The module requires Titanium SDK 13.2.0.GA+, Android compile API 35+, and iOS 15+. The Apple package includes Mac Catalyst. [source: references/guide.md]
+Reuse the project's engine owner. If the project has none, start audio after the screen has settled and shut it down when its owner closes. Download matching [Android 2.1.0](https://github.com/macCesar/TiSynthEngine/releases/tag/android-2.1.0) and [iOS 2.1.0](https://github.com/macCesar/TiSynthEngine/releases/tag/ios-2.1.0) packages and follow the guide's installation/rebuild steps. The module requires Titanium SDK 13.2.0.GA+, Android compile API 35+, and iOS 15+. The Apple package includes Mac Catalyst. [source: references/guide.md]
 
 ```javascript
 const synth = require('ti.synthengine')
@@ -72,6 +73,14 @@ Every execution can return `false`. Check the result type before calling control
 Release held notes when a touch is cancelled, the app pauses or the owner closes. If release is rejected, follow the guide's bounded retry policy. An accepted release retires the control. Compatible live edits preserve phase and envelope through native 10 ms transitions. Waveform, variation, routing category and attack/release cannot change through live note updates. [source: references/sound-api.md] [source: references/guide.md]
 
 Repetitions use the original finite renderer. Their integer `interval` runs from 1 to 60,000 ms, independently of tempo. An update keeps the next deadline; its new interval controls the following gap. `stop()` lets already admitted attacks finish. Patterns use the native clock, with up to 512 steps and 1 to 4 configured slots. Coalesce replacement scores while capacity is occupied and wait for the owned control's `end` event. `{ reason: 'completed' | 'stopped' }` marks transport retirement; release and effect tails may remain audible. [source: references/sound-api.md]
+
+## Follow a moving source
+
+Android and iOS 2.1.0 support both bindings. The 2.0.0 ZIPs lack both. Read `synth.getContract().capabilities` before selecting a method. With neither capability, update compatible live fields manually. [source: references/source-notes.md]
+
+- Use `distanceAttenuation` for `synth.bindDistance(note, options)` when the app controls direction. Use `spatialTracking` for `synth.bindSpatial(note, options)` when the engine should also follow listener rotation. Each replaces the previous binding. Both apply distance gain once. [source: references/api.md]
+- Bind one live held Note or distinct Notes from the same engine. Pass `source`, `listener` and `maxDistance` in one coordinate system. Plain points are snapshots. Native XY proxies follow movement. For binaural tracking start with both spatial coordinates set to zero. Otherwise tracking drives stereo pan. [source: references/api.md]
+- Check Boolean acceptance and retain ownership on failure. Either unbind method restores the latest base volume and keeps the last direction. Release notes on cancellation or sprite removal, even when inaudible. Keep the control for retry if release fails. [source: references/api.md] [source: references/guide.md]
 
 ## Timing, processing and sound fidelity
 

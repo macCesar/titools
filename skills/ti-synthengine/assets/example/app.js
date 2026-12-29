@@ -9,8 +9,8 @@ var sequenceOwner = require('lib/sequenceOwner')(Synth, {
 function publishSequence(options) { return sequenceOwner.submit(options) }
 
 var defaults = Synth.getContract()
-if (!defaults || defaults.version !== '2.0.0') {
-  throw new Error('TiSynthEngine 2.0.0 is required')
+if (!defaults || defaults.version !== '2.1.0') {
+  throw new Error('TiSynthEngine 2.1.0 is required')
 }
 
 if (!defaults.limits || !defaults.limits.spatialX || !defaults.limits.spatialY
@@ -208,7 +208,7 @@ function makeHero() {
     height: Ti.UI.SIZE,
     top: dp(16)
   })
-  badgeRow.add(makeBadge('API 2.0.0', COLORS.indigo))
+  badgeRow.add(makeBadge('API 2.1.0', COLORS.indigo))
   badgeRow.add(makeBadge('ANDROID + iOS', COLORS.surfaceMuted))
   hero.add(badgeRow)
   hero.add(statusPill)

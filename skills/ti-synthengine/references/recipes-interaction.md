@@ -1,6 +1,6 @@
 # Instrument, polyphony and expressive recipes
 
-These TiTools recipes use the supported direct interface in 2.0.0 and share
+These TiTools recipes use the supported direct interface in 2.1.0 and 2.0.0 and share
 the running engine and runtime `WAVE` constants from
 [the arcade recipes](recipes.md). Keep one engine owner, check native acceptance
 and follow the [verification checklist](recipes.md#recipe-verification-checklist).

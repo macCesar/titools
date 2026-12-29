@@ -1,4 +1,4 @@
-> Source snapshot: official TiSynthEngine documentation at commit `9d74aa45f84d3f2822d4aab76874efe37d81257f` (2026-11-03). Published module 2.0.0. Upstream `documentation/upgrade-2.0.0.md` SHA-256: `d25459ad28ec6fea2e40796d09aa0d6348b0f2a177cd79e3ef223fbe3ae23172`.
+> Source snapshot: official TiSynthEngine documentation at commit `a58b89253a9b0e6172c72b4dd83c169f23b01e59` (2026-12-28). Published module 2.1.0. Upstream `documentation/upgrade-2.0.0.md` SHA-256: `d25459ad28ec6fea2e40796d09aa0d6348b0f2a177cd79e3ef223fbe3ae23172`.
 
 # Upgrade to TiSynth 2.0.0
 

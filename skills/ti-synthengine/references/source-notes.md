@@ -1,10 +1,20 @@
 # Source and platform caveats
 
-These references cover published TiSynthEngine 2.0.0, reviewed at
-`9d74aa45f84d3f2822d4aab76874efe37d81257f` on 2026-11-03. Both platform
-release ZIPs declare 2.0.0 and their packaged declarations match the bundled
-[TypeScript asset](../assets/index.d.ts). Read the [guide](guide.md) for
-installation and the [upgrade guide](upgrade-2.0.0.md) for migration.
+The [guide](guide.md) covers the published Android and iOS 2.1.0 packages
+from `a58b89253a9b0e6172c72b4dd83c169f23b01e59`. Both packages include the
+[TypeScript declarations](../assets/index.d.ts) bundled here. The example app
+checks for 2.1.0 at startup. Sound objects first shipped in 2.0.0, whose
+public packages lack both native bindings. Use the installed package's
+declarations when maintaining older apps.
+
+Check `distanceAttenuation` and `spatialTracking` separately at runtime.
+The [distance helper](../assets/example/lib/distance.js) starts muted and
+keeps a rejected release available for retry. Prefer that helper for production.
+The short [beacon example](examples.md#follow-a-moving-source) throws if
+both binding and release fail. Its local note then falls out of scope.
+Store the control on the owner before binding so a rejected release can
+be retried even after an exception. See the [binding contract](api.md#native-distance-attenuation)
+for validation and the [upgrade guide](upgrade-2.0.0.md) for migration.
 
 ## Choose the correct interface
 

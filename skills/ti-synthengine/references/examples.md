@@ -1,10 +1,10 @@
-> Source snapshot: official TiSynthEngine documentation at commit `9d74aa45f84d3f2822d4aab76874efe37d81257f` (2026-11-03). Published module 2.0.0. Upstream `documentation/examples.md` SHA-256: `ee8aed566a63062ae63ae78f0b96fa8d73c70ab2f50aed81081c26acc24718af`.
+> Source snapshot: official TiSynthEngine documentation at commit `a58b89253a9b0e6172c72b4dd83c169f23b01e59` (2026-12-28). Published module 2.1.0. Upstream `documentation/examples.md` SHA-256: `81187610b36abe3ffc5d802101ef0cc3c7f67c677854d48b2c33b206bb760d2d`.
 
 # Examples
 
 Additional [curated recipes](recipes.md) provide application sound and interaction variants.
 
-Every snippet on this page uses TiSynthEngine 2.0.0 (including its retained direct playback methods). Unless a snippet includes startup code, it assumes the engine is already running.
+Every snippet on this page uses TiSynthEngine 2.1.0 (including its retained direct playback methods). Unless a snippet includes startup code, it assumes the engine is already running.
 
 For interactive instruments and native processing, begin with [held motors](advanced-examples.md#sustained-game-motor), [native sequences](advanced-examples.md#native-sequence-with-chords-and-edits), [master processing](advanced-examples.md#chorus-delay-reverb-and-creative-saturation) or [two LFOs](advanced-examples.md#two-voice-lfos). Use matching official packages and check method availability before enabling a feature.
 
@@ -13,8 +13,8 @@ var synth = require('ti.synthengine')
 var contract = synth.getDefaults()
 var WAVE = contract.waveTypes
 
-if (contract.version !== '2.0.0') {
-  throw new Error('TiSynthEngine 2.0.0 is required')
+if (contract.version !== '2.1.0') {
+  throw new Error('TiSynthEngine 2.1.0 is required')
 }
 ```
 
@@ -23,6 +23,7 @@ if (contract.version !== '2.0.0') {
 
 - [Reuse a sound with different notes](#reuse-a-sound-with-different-notes)
 - [Hold a note and release its control](#hold-a-note-and-release-its-control)
+- [Follow a moving source](#follow-a-moving-source)
 - [Repeat finite attacks](#repeat-finite-attacks)
 - [Direct native parameter examples](#direct-native-parameter-examples)
 - [Start once after layout](#start-once-after-layout)
@@ -87,6 +88,34 @@ if (note) {
 ```
 
 Keep each note control with its interaction owner. On a rejected release, retain it for bounded retry or owner shutdown. A control cannot act on a restarted engine.
+
+## Follow a moving source
+
+This example requires TiSynthEngine 2.1.0 with `distanceAttenuation`. The plain points work without a game module. Substitute two moving `ti.game` sprites for the source and listener to keep following them without a JavaScript timer.
+
+```javascript
+function startBeacon(source, listener) {
+  if (!synth.getContract().capabilities.distanceAttenuation) return false
+  var tone = synth.createSound({
+    sound: { waveType: WAVE.TRIANGLE, volume: 0.12, attack: 20, release: 80 },
+    playback: { type: 'held', frequencies: [330] }
+  })
+  var note = tone.noteOn()
+  if (!note) return false
+  if (!synth.bindDistance(note, {
+    source: source, listener: listener, minDistance: 20, maxDistance: 100, curve: 'linear'
+  })) {
+    if (!note.noteOff()) throw new Error('Release rejected. Retry or shut down the owning engine.')
+    return false
+  }
+  return note
+}
+
+var beacon = startBeacon({ x: 60, y: 0 }, { x: 0, y: 0 })
+if (beacon) beacon.update({ volume: 0.2 }) // 0.1 after distance, before the output mix
+```
+
+Keep `beacon` until the interaction ends. Call `synth.unbindDistance(beacon)` to hear its new base volume of 0.2. Call `beacon.noteOff()` on release or cancellation and retain the control for retry if release fails. To start out of range without a full-volume attack, start the note at volume zero and set its base volume after binding. A layered source can pass `[motor, wind]` instead of a single control. See [the reusable helper](../assets/example/README.md#distance-example) for a complete lifecycle.
 
 ## Repeat finite attacks
 

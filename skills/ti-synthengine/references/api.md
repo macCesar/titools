@@ -1,10 +1,10 @@
-> Source snapshot: official TiSynthEngine documentation at commit `9d74aa45f84d3f2822d4aab76874efe37d81257f` (2026-11-03). Published module 2.0.0. Upstream `documentation/api.md` SHA-256: `ca5b7f1a44ef79543399fd1a40fa83024c190c086b6412fb79dc54de91a2a329`.
+> Source snapshot: official TiSynthEngine documentation at commit `a58b89253a9b0e6172c72b4dd83c169f23b01e59` (2026-12-28). Published module 2.1.0. Upstream `documentation/api.md` SHA-256: `8b7e9e5f05eac84bb4966bd04d800b478842df20259226809c8a886c7fbcb7f0`.
 
 # API reference
 
 Module id: `ti.synthengine`
 
-Module version: `2.0.0`. Read the [Sound object reference](sound-api.md) for reusable definitions, playback controls and property units. This page documents the global controls and direct native parameters behind those interpretations.
+Module version: `2.1.0`. Read the [Sound object reference](sound-api.md) for reusable definitions, playback controls and property units. This page documents the global controls and direct native parameters behind those interpretations.
 
 Android and iOS expose the same public methods and waveform values. Pattern controls emit `end`; direct native sequences emit `sequenceend`. Option objects are strict: an unknown key is rejected with `unsupported_option`. Reported metadata and rejection diagnostics have platform differences; this reference does not promise sample-identical rendering between Android and iOS.
 
@@ -34,6 +34,7 @@ Android and iOS expose the same public methods and waveform values. Pattern cont
 - [`shutdown()`](#shutdown)
 - [`sequenceend` event](#sequenceend-event)
 - [Strict validation](#strict-validation)
+- [Native distance attenuation](#native-distance-attenuation)
 - [Binaural front-plane positioning](#binaural-front-plane-positioning)
 - [`getStats()`](#getstats)
 - [`enableStats()` and `disableStats()`](#enablestats-and-disablestats)
@@ -54,6 +55,8 @@ Android and iOS expose the same public methods and waveform values. Pattern cont
 | `Sound.set({ sound?, playback? })` | Atomic stored revision for future executions |
 | `Sound.getPreset()` | Detached authored definition |
 | Note `update(changes)`, `noteOff()` | Edit or release that held note |
+| `bindDistance(noteOrNotes, options)` | Apply [native distance attenuation](#native-distance-attenuation) to held notes |
+| `unbindDistance(noteOrNotes)` | Remove the selected distance multipliers |
 | Repetition `update(changes)`, `stop()` | Edit future finite attacks or cancel repetition |
 | Pattern `update(changes)`, `stop()`, `getState()` | Edit, stop or inspect that pattern |
 | Pattern `addEventListener('end', fn)`, `removeEventListener('end', fn)` | Subscribe to that pattern's completion or stopping |
@@ -82,12 +85,12 @@ Returns the installed contract without starting the audio stream.
 var contract = synth.getDefaults()
 ```
 
-The shared result in TiSynth 2.0.0 has this shape; Android adds the platform metadata described below. `version` identifies the installed module, with no independent API version:
+The shared result in TiSynth 2.1.0 has this shape; Android adds the platform metadata described below. `version` identifies the installed module, with no independent API version:
 
 ```javascript
 {
-  version: '2.0.0',
-  capabilities: { variation: true, toneRepetition: true },
+  version: '2.1.0',
+  capabilities: { variation: true, toneRepetition: true, distanceAttenuation: true, spatialTracking: true },
   variationSchemaVersion: 1,
   defaults: {
     maxVoices: 8,
@@ -668,6 +671,59 @@ Explicit values are not clamped. Read `getDefaults().limits` when accepting user
 
 Some transport and control rejection paths do not emit a structured warning. Check acceptance directly; absence of a log entry does not prove success.
 
+## Native distance attenuation
+
+Android and iOS 2.1.0 expose `getContract().capabilities.distanceAttenuation` and `getDefaults().capabilities.distanceAttenuation`. Check the capability before using `bindDistance` or `unbindDistance`. The original 2.0.0 packages lack these two methods.
+
+### Bind a source
+
+`synth.bindDistance(noteOrNotes, options)` returns a boolean. Pass one live Note from `Sound.noteOn()` or held `Sound.play()`, or a nonempty array of distinct Notes from the same engine. A group shares one measurement and keeps each layer's own pitch, envelope, base volume and routing. Rebinding replaces the previous endpoints and range for the selected notes only.
+
+| Option | Type | Meaning |
+| --- | --- | --- |
+| `source` | DistancePoint | Required position of the sound |
+| `listener` | DistancePoint | Required listening position |
+| `minDistance` | number | Nonnegative full-volume radius, default `0` |
+| `maxDistance` | number | Required silence radius, strictly greater than `minDistance` |
+| `curve` | string | `'quadratic'` by default, or `'linear'` |
+
+Use finite numbers and the same coordinate space for both points and radii. Plain `{ x, y }` objects are copied once. Editing the JavaScript object later requires rebinding. Supported native XY proxies such as `ti.game` sprites are retained and sampled about every 30 ms while bound. Android reads public numeric `getX()` and `getY()` methods. iOS reads `x` and `y` methods returning `NSNumber`. Getters must be inexpensive, synchronous and safe on the main thread. A temporarily nonfinite native position silences the binding until it recovers.
+
+For Euclidean distance `d`, the linear factor is `clamp((maxDistance - d) / (maxDistance - minDistance), 0, 1)`. The quadratic curve squares that factor. The result multiplies the note's latest volume, never the previously attenuated result. Volume changes use the normal 10 ms ramp. At half range, a base volume of `0.4` becomes `0.2` with a linear curve and `0.1` with a quadratic curve. A silent note still occupies a voice.
+
+Distance does not set `pan`, `spatialX`, `spatialY`, pitch, listener orientation, occlusion or Doppler. It works with stereo and binaural notes. Finite attacks, repeating controls, patterns, numeric voice IDs and preset definitions cannot be bound. Use the position at attack time for one-shot effects.
+
+### Native spatial tracking
+
+Check `synth.getContract().capabilities.spatialTracking` before calling `bindSpatial(noteOrNotes, options)`. It uses the same held notes, distance options, gain curve, return values and lifetime as `bindDistance`. One native poll samples both endpoints and the listener heading about every 30 ms. There is no JavaScript update loop.
+
+```javascript
+// engineNote is a live held Note. Both sprites use world coordinates.
+if (synth.getContract().capabilities.spatialTracking) {
+  const accepted = synth.bindSpatial(engineNote, {
+    source: rivalSprite, listener: playerSprite,
+    minDistance: 20, maxDistance: 800, headingOffset: 0
+  })
+  if (!accepted) Ti.API.warn('Could not bind the rival engine')
+}
+```
+
+World X increases right and Y increases down. The listener's optional `rotation` is in clockwise degrees from up. Android reads numeric `getRotation()` and iOS reads `rotation` returning an NSNumber. Missing rotation means zero. Plain listener objects capture rotation once. The optional finite `headingOffset` adds degrees to the heading. Use 90 for artwork facing right at zero rotation.
+
+The controller normalizes the source displacement and projects it onto the listener's right and forward axes. Coincident points produce two zeros. A source directly right moves to the center when the listener turns 90 degrees clockwise, with unchanged gain.
+
+- Stereo notes receive the right component as `pan`.
+- Start a note with `spatialX: 0, spatialY: 0` to use binaural processing. The right and forward components drive `spatialX` and `spatialY`. Forward maps to above and backward to below in the existing front plane. This does not simulate rear localization or Doppler.
+- Groups can mix both modes. Keep manual direction edits for after unbinding. Volume and pitch remain independently editable while tracking.
+
+Each note has one binding. Calling either bind method replaces it. `unbindSpatial(noteOrNotes)` and `unbindDistance(noteOrNotes)` both stop tracking, leave the last direction in place and restore the latest base volume. Switching to distance alone also leaves direction in place.
+
+### Remove a binding
+
+`synth.unbindDistance(noteOrNotes)` restores the latest base volume without restarting the envelope. It is safe to call again for a live note. A successful `noteOff()` stops tracking that note and releases it from its current level. Voice retirement, `stopAll()` and `shutdown()` also end tracking. Removing a sprite from a scene does not release its audio. Release its notes or unbind them before discarding the object.
+
+Both methods return `true` when the native controller accepts the request. The gain reaches the renderer asynchronously. A full audio queue causes the controller to retry the latest target. Released controls, stale generations, unavailable voices or unsupported native endpoints return `false`. A failed group validation leaves existing bindings intact. Invalid options, malformed points, duplicate notes or the wrong control type throw `TypeError`. See [integration](guide.md#follow-a-source-in-world-coordinates) and [examples](examples.md#follow-a-moving-source).
+
 ## Binaural front-plane positioning
 
 `playTone`, `playChord`, `noteOn` and sequence voice/overrides accept `spatialX` and `spatialY`, finite numbers from -1 to 1. Supplying either enables headphone binaural processing for that event; the omitted coordinate is 0. Timed events keep a fixed position; spatial held voices support smooth updates. `spatialX: -1` is left, `1` is right, `spatialY: -1` is below, and `1` is above. The center is in front of the listener. The grid spans approximately 60 degrees horizontally and 40 degrees vertically, with interpolated diagonals. A chord shares one position across its voices; each voice is filtered separately.
@@ -685,7 +741,7 @@ if (!accepted) Ti.API.warn('Spatial explosion rejected')
 
 There is no `binaural` Boolean option or percentage parameter on the native API. JavaScript chooses which coordinates to send for each event; `spatialX: 0, spatialY: 0` still enables binaural at the front center. To turn it off, omit both keys. The [integration guide](guide.md#integrate-binaural-in-a-2d-app) shows a switch, amplitude sliders and screen-coordinate conversion without changing synthesis recipes.
 
-Listen with stereo headphones. Height perception depends on the listener, headphones and sound spectrum; a low sine tone is a weak test of elevation. This version models a front plane without rear sources, distance attenuation, room reflections or head tracking. The output remains two channels. Filter positions do not follow objects automatically; submit later events at their updated coordinates.
+Listen with stereo headphones. Height perception depends on the listener, headphones and sound spectrum. A low sine tone is a weak test of elevation. The model uses a front plane and two output channels, without rear sources, room reflections or head tracking. Submit updated coordinates for directional changes. [Distance attenuation](#native-distance-attenuation) controls the level separately.
 
 ## `getStats()`
 

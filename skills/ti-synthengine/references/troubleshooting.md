@@ -1,4 +1,4 @@
-> Source snapshot: official TiSynthEngine documentation at commit `9d74aa45f84d3f2822d4aab76874efe37d81257f` (2026-11-03). Published module 2.0.0. Upstream `documentation/troubleshooting.md` SHA-256: `edf85de5fa08ead37820264f8381e1ef6e72d67c274fac0650dda723446dedbc`.
+> Source snapshot: official TiSynthEngine documentation at commit `a58b89253a9b0e6172c72b4dd83c169f23b01e59` (2026-12-28). Published module 2.1.0. Upstream `documentation/troubleshooting.md` SHA-256: `9f33191a66d838436240858e0cf75a77069e8f124ca008f6ddf91046b99d509d`.
 
 # Troubleshooting
 
@@ -53,16 +53,16 @@ Check the native binary at startup:
 
 ```javascript
 var actual = synth.getDefaults().version
-if (actual !== '2.0.0') {
-  throw new Error('Expected TiSynthEngine 2.0.0, found ' + actual)
+if (actual !== '2.1.0') {
+  throw new Error('Expected TiSynthEngine 2.1.0, found ' + actual)
 }
 ```
 
-`version` is the installed module version in both `getDefaults()` and `getContract()`. TiSynth has no independent API version. Pin both entries in `tiapp.xml` to the intended module version and rebuild the app so Titanium includes the new archive. For 2.0.0, the directories are:
+`version` is the installed module version in both `getDefaults()` and `getContract()`. TiSynth has no independent API version. Pin both entries in `tiapp.xml` to the intended module version and rebuild the app so Titanium includes the new archive. For 2.1.0, the directories are:
 
 ```text
-modules/android/ti.synthengine/2.0.0/
-modules/iphone/ti.synthengine/2.0.0/
+modules/android/ti.synthengine/2.1.0/
+modules/iphone/ti.synthengine/2.1.0/
 ```
 
 Check the required methods and capability/schema pair before using variation. For binaural, inspect `getDefaults().limits.spatialX` and `.spatialY`. Copying a package does not update an installed app: rebuild and reinstall it.
@@ -83,7 +83,7 @@ The [integration guide](guide.md#integrate-binaural-in-a-2d-app) contains the Ja
 
 ## Statistics are missing or show `null`
 
-The 2.0.0 module includes statistics methods. Check `typeof synth.getStats`, `typeof synth.enableStats`, `typeof synth.disableStats` and `typeof synth.resetStats`; install the current packages, rebuild and reinstall the app if needed.
+The 2.1.0 module includes statistics methods. Check `typeof synth.getStats`, `typeof synth.enableStats`, `typeof synth.disableStats` and `typeof synth.resetStats`; install the current packages, rebuild and reinstall the app if needed.
 
 Basic voice/queue/rejection counters do not require diagnostics. Timing, output peak/RMS and limiter reduction require `enableStats()` and a measured callback/window. `null` means unmeasured or unavailable; keep it distinct from zero. The current iOS backend always reports `null` for underruns, output buffer size and estimated hardware latency. Android backend metrics are best-effort and independent of the diagnostic switch.
 
@@ -166,7 +166,7 @@ If later sounds remain silent, capture the Android or Xcode log around the route
 - Confirm the deployment target is iOS 15 or newer.
 - Check whether another module changes `AVAudioSession` after startup.
 - Test interruptions, phone calls, Bluetooth and route changes on hardware.
-- Use the matching device or simulator slice from the 2.0.0 archive.
+- Use the matching device or simulator slice from the 2.1.0 archive.
 
 ## What to include in a bug report
 
@@ -175,6 +175,12 @@ Include the platform, OS version, device model, Titanium SDK version, module ver
 ## Held notes, sequences or effects methods are missing
 
 Use `createSound()` and its returned playback controls for held notes, repetitions and patterns. Detect `noteOn`/`noteOff`/`updateNote`, all four sequence methods and `setMasterProcessing` according to the feature needed. Install matching current Android/iOS packages, rebuild and reinstall the consumer app. A stale development binary may report the same version without the complete release API. See [capability detection](guide.md#detect-required-capabilities).
+
+## Distance does not change the volume
+
+Check `getContract().capabilities.distanceAttenuation` and the boolean result of `bindDistance`. The original 2.0.0 archives predate this feature. Install matching builds for each platform and rebuild the app. A plain JavaScript point is copied when bound. Use a supported native XY proxy for continuous movement or rebind after changing a fixed point.
+
+Verify that both positions share the same units and that the distance passes through the interval between the two radii. A note outside `maxDistance` is silent and still occupies a voice. If a sound gets too quiet, remove any second distance multiplier in your own volume updates. Test with `unbindDistance(note)` to hear the current base level. Panning and binaural coordinates are independent. See [the distance API](api.md#native-distance-attenuation).
 
 ## A held voice does not release or update
 

@@ -1,7 +1,7 @@
 # Curated sound and interaction recipes
 
-These recipes use the supported direct native interface in `ti.synthengine` 2.0.0
-and earlier 1.x modules. For reusable definitions in new code, use
+These recipes use the supported direct native interface in `ti.synthengine` 2.1.0,
+2.0.0 and earlier 1.x modules. For reusable definitions in new code, use
 [Sound objects](sound-api.md) while preserving how each recipe renders.
 
 The examples use public option keys and valid explicit envelopes. They read

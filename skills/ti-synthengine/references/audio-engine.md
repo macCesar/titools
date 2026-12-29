@@ -1,4 +1,4 @@
-> Source snapshot: official TiSynthEngine documentation at commit `9d74aa45f84d3f2822d4aab76874efe37d81257f` (2026-11-03). Module 2.0.0. Upstream `documentation/audio-engine.md` SHA-256: `d5cabb81a1f36d4f32d13d8a03bd492a73c3e34c1c0888bb8af9dfa15a4e4d41`.
+> Source snapshot: official TiSynthEngine documentation at commit `a58b89253a9b0e6172c72b4dd83c169f23b01e59` (2026-12-28). Published module 2.1.0. Upstream `documentation/audio-engine.md` SHA-256: `503cc70ccf87b10d7e406fc3dfd623df8095ffb89f12ab6f7f787cb661bc9f87`.
 
 # Audio engine
 
@@ -23,6 +23,7 @@ This reference explains how the native signal path, mixing profiles and voice ca
 - [Latency](#latency)
 - [Route behavior](#route-behavior)
 - [Regression coverage](#regression-coverage)
+- [Distance control](#distance-control)
 - [Binaural front-plane renderer](#binaural-front-plane-renderer)
 - [Own-platform performance verification](#own-platform-performance-verification)
 - [Engine statistics](#engine-statistics)
@@ -285,6 +286,12 @@ clang -fobjc-arc -Wall -Wextra -framework Foundation \
 ```
 
 The iOS renderer uses the same DSP header. Its actual Objective-C render body has a host PCM/state comparison described below; device scheduling and audible output require separate checks.
+
+## Distance control
+
+The native control layer samples each active source/listener pair once per group, approximately every 30 ms. Android uses a main-thread handler while moving endpoints or queue retries exist. Apple reuses the held-voice metadata timer. Fixed coordinates need a single successful publication. Unchanged gain targets do not enqueue new commands. A release removes its note from the group and the last removal frees the endpoints. The engine also retires references when a voice is stolen.
+
+The control layer computes the [distance factor](api.md#native-distance-attenuation) outside the real-time callback. It submits a scalar through the existing generation-checked held-note queue. The shared C renderer retains nominal volume independently, then ramps to the product over 10 ms. A volume edit at zero gain is remembered for the return trip. Unbound voices use unity gain. The callback performs no coordinate lookup, object traversal, JavaScript calls, locking or allocation for distance.
 
 ## Binaural front-plane renderer
 

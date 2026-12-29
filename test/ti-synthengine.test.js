@@ -69,10 +69,11 @@ test('distributed synthesis resources omit maintainer reports and contain every 
   }
 });
 
-test('bundled synthesis demo accepts the published 2.0 metadata before building its UI', () => {
+test('bundled synthesis demo accepts the published module metadata before building its UI', () => {
+  const { version } = JSON.parse(read(snapshotPath));
   const synth = {
-    getContract: () => ({ version: '2.0.0', limits: { spatialX: {}, spatialY: {} }, waveTypes: {} }),
-    getDefaults: () => ({ version: '2.0.0', limits: { spatialX: {}, spatialY: {} }, waveTypes: {} }),
+    getContract: () => ({ version, limits: { spatialX: {}, spatialY: {} }, waveTypes: {} }),
+    getDefaults: () => ({ version, limits: { spatialX: {}, spatialY: {} }, waveTypes: {} }),
   };
   for (const name of ['getStats', 'resetStats', 'enableStats', 'disableStats', 'createSound']) synth[name] = () => {};
   const app = read(path.join(skill, 'assets/example/app.js'));
@@ -224,4 +225,41 @@ test('reviewed working trees accept only their exact tracked and untracked state
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
+});
+
+test('distance emitter gates startup and retains a rejected release for retry', () => {
+  const helper = {};
+  vm.runInNewContext(read(path.join(skill, 'assets/example/lib/distance.js')), { exports: helper });
+  const capabilities = {};
+  const events = [];
+  let accepted = false;
+  const note = {
+    update({ volume }) { events.push(volume); return true; },
+    noteOff() { events.push('release'); return accepted; },
+  };
+  const emitter = helper.createEmitter({
+    getContract: () => ({ capabilities, waveTypes: { TRIANGLE: 3 } }),
+    createSound({ sound }) {
+      assert.equal(sound.volume, 0);
+      return { noteOn() { events.push('start'); return note; } };
+    },
+    bindDistance(control) {
+      assert.equal(control, note);
+      events.push('bind');
+      return accepted;
+    },
+  });
+  const start = () => emitter.start({ x: 60, y: 0 }, { x: 0, y: 0 });
+  assert.equal(start(), false);
+  assert.deepEqual(events, []);
+  capabilities.distanceAttenuation = true;
+  assert.equal(start(), false);
+  assert.equal(start(), false);
+  assert.deepEqual(events, ['start', 'bind', 'release']);
+  accepted = true;
+  assert.equal(emitter.stop(), true);
+  assert.equal(start(), true);
+  assert.equal(emitter.stop(), true);
+  assert.equal(emitter.stop(), true);
+  assert.deepEqual(events.slice(3), ['release', 'start', 'bind', 0.2, 'release']);
 });

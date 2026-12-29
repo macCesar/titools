@@ -1,10 +1,10 @@
-> Source snapshot: official TiSynthEngine documentation at commit `9d74aa45f84d3f2822d4aab76874efe37d81257f` (2026-11-03). Published module 2.0.0. Upstream `documentation/native-variation.md` SHA-256: `6cfd65b0741dea79d37bb5eee14d1bcb98445ee6b5db14a8c00e3ccfd00a5190`.
+> Source snapshot: official TiSynthEngine documentation at commit `a58b89253a9b0e6172c72b4dd83c169f23b01e59` (2026-12-28). Published module 2.1.0. Upstream `documentation/native-variation.md` SHA-256: `c4a9261be052d82120c8a04744f5a2f6b5e9f4332689a548367de7f026fa7ae9`.
 
 # Native per-attack variation
 
 `variation` lets the engine choose bounded parameter values when it admits an attack. Repeated shots can have different pitch, noise color or filter settings without JavaScript randomization. Each voice keeps the chosen values for its lifetime; existing envelopes, sweeps and LFOs continue from that starting configuration.
 
-Android and iOS support this dictionary in TiSynth 2.0.0. The variation data schema is `1`. Store it in `sound.variation`; a pattern step can supply `steps[i].sound.variation`.
+Android and iOS support this dictionary in TiSynth 2.1.0. The variation data schema is `1`. Store it in `sound.variation`; a pattern step can supply `steps[i].sound.variation`.
 
 <!-- TOC-START -->
 ## Contents
@@ -47,12 +47,12 @@ Call playback after engine startup. The detailed native dictionaries below expla
 
 ## Select the module version
 
-Install the matching Android and iOS 2.0.0 archives in the app and select them in `tiapp.xml`:
+Install the matching Android and iOS 2.1.0 archives in the app and select them in `tiapp.xml`:
 
 ```xml
 <modules>
-  <module platform="android" version="2.0.0">ti.synthengine</module>
-  <module platform="iphone" version="2.0.0">ti.synthengine</module>
+  <module platform="android" version="2.1.0">ti.synthengine</module>
+  <module platform="iphone" version="2.1.0">ti.synthengine</module>
 </modules>
 ```
 

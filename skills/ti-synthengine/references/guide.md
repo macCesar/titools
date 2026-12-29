@@ -1,4 +1,4 @@
-> Source snapshot: official TiSynthEngine documentation at commit `9d74aa45f84d3f2822d4aab76874efe37d81257f` (2026-11-03). Published module 2.0.0. Upstream `documentation/guide.md` SHA-256: `873379c35afe13d947eaf3262e942884e7d1e6b572a7a7867e646f89c7fd1e0f`.
+> Source snapshot: official TiSynthEngine documentation at commit `a58b89253a9b0e6172c72b4dd83c169f23b01e59` (2026-12-28). Published module 2.1.0. Upstream `documentation/guide.md` SHA-256: `77d482f966ed4145fe25b82bf6de5619d9bb26ab6563244c8f0f0fdb774f74e1`.
 
 # Guide
 
@@ -12,6 +12,7 @@ Install TiSynthEngine, start it after layout settles, and release its native aud
 - [Lifecycle](#lifecycle)
 - [Detect required capabilities](#detect-required-capabilities)
 - [Hold and edit a voice](#hold-and-edit-a-voice)
+- [Follow a source in world coordinates](#follow-a-source-in-world-coordinates)
 - [Choose the musical transport](#choose-the-musical-transport)
 - [Add master effects](#add-master-effects)
 - [Play the first sound](#play-the-first-sound)
@@ -34,23 +35,23 @@ Install TiSynthEngine, start it after layout settles, and release its native aud
 
 ## Install the module
 
-Use matching Android/iOS 2.0.0 packages. Source builds produce these archives under `android/dist` and `ios/dist`:
+Use matching Android/iOS 2.1.0 packages. Source builds produce these archives under `android/dist` and `ios/dist`:
 
-- `ti.synthengine-android-2.0.0.zip`
-- `ti.synthengine-iphone-2.0.0.zip`
+- `ti.synthengine-android-2.1.0.zip`
+- `ti.synthengine-iphone-2.1.0.zip`
 
 Put the archives in the Titanium project root or install them through the Titanium CLI. Pin the same version for both platforms:
 
 ```xml
 <modules>
-  <module platform="android" version="2.0.0">ti.synthengine</module>
-  <module platform="iphone" version="2.0.0">ti.synthengine</module>
+  <module platform="android" version="2.1.0">ti.synthengine</module>
+  <module platform="iphone" version="2.1.0">ti.synthengine</module>
 </modules>
 ```
 
 TiSynthEngine requires Titanium SDK 13.2.0.GA or newer. Android projects must compile against API 35 or newer. The iOS module requires iOS 15 or newer.
 
-These declarations select version 2.0.0. Check the [variation metadata](#variation-support) before using native attack variation.
+These declarations select version 2.1.0. Check the [variation metadata](#variation-support) before using native attack variation.
 
 ## Load and verify the contract
 
@@ -60,8 +61,8 @@ Require the module once in the code that owns audio, and check the installed mod
 var synth = require('ti.synthengine')
 var contract = synth.getContract()
 
-if (contract.version !== '2.0.0') {
-  throw new Error('TiSynthEngine 2.0.0 is required; found ' + contract.version)
+if (contract.version !== '2.1.0') {
+  throw new Error('TiSynthEngine 2.1.0 is required; found ' + contract.version)
 }
 ```
 
@@ -115,7 +116,7 @@ Use one owner for the engine. Start it once, pass a small audio service to the s
 
 ## Detect required capabilities
 
-TiSynth 2.0.0 supplies reusable sounds, held notes, patterns, repetitions and shared processing. Inspect `getContract().capabilities.soundObjects` and the documented property limits. The variation dictionary also uses `capabilities.variation` and `variationSchemaVersion`.
+TiSynth 2.1.0 supplies reusable sounds, held notes, patterns, repetitions and shared processing. Inspect `getContract().capabilities.soundObjects` and the documented property limits. The variation dictionary also uses `capabilities.variation` and `variationSchemaVersion`.
 
 Start the engine successfully before publishing audio. Reading metadata and creating definitions do not open the stream. Rebuild the app after replacing a native module.
 
@@ -139,6 +140,18 @@ if (note) {
 Release on key up, touch cancellation, pause and owner close. Keep a rejected release retryable: retry at most twice at 16 ms, then shut down/report if it still fails. These timers recover lifecycle operations; they do not schedule musical attacks. Shutdown invalidates the control.
 
 Compatible live updates use 10 ms transitions and retain phase and envelope. Waveform, table, filter type, ADSR, variation, bus and priority are fixed at attack. See [held fields](sound-api.md#held-notes). Chords played as independent held notes have independent gain and admission; use the chord interpretation for an atomic finite group.
+
+## Follow a source in world coordinates
+
+Check `synth.getContract().capabilities.distanceAttenuation` first. The feature is available in 2.1.0 for both platforms. Apps that also ship the original 2.0.0 packages can keep their existing manual volume calculation as a fallback.
+
+1. Pick a listening point. Use a character for player-relative sound, or a camera target for a spectator. Keep the source, listener and radii in the same world units. A camera zoom should not change how far a sound carries.
+2. Start each sustained layer with `Sound.noteOn()`. Bind the live control or the group once. Pass native XY proxies to follow movement automatically. A plain JavaScript point is a fixed snapshot, useful for a stationary speaker or a listening point at the origin.
+3. Choose where the sound stays at full level and where it fades to silence. With `minDistance: 20` and `maxDistance: 100`, a source at 60 units has half amplitude with `'linear'` or quarter amplitude with `'quadratic'`.
+4. Update base volume for changes such as engine load. Let the binding apply the distance factor once. Continue sending pan or binaural direction when it changes. Rebind the same notes to switch listeners without retriggering the sound.
+5. Leave local player sounds unbound when both players share the speakers. To resume normal volume on a bound note, call `synth.unbindDistance(note)`. For a disappearing source, call `note.noteOff()` instead. Retry a rejected release as described in [held note cleanup](#hold-and-edit-a-voice).
+
+Binding does not require `ti.game`. Start with the [fixed point example](examples.md#follow-a-moving-source), then substitute two real sprites. For very large scenes, retire inaudible notes to keep the voice budget available. See [the API](api.md#native-distance-attenuation) for input validation, timing and cleanup.
 
 ## Choose the musical transport
 
@@ -186,7 +199,7 @@ bell.play({ notes: ['C5'] })
 
 A finite tone returns acceptance and finishes naturally. The same reusable definition can receive temporary pitch or synthesis overrides. Use `bell.set({ sound: { volume: 0.2 } })` to change future executions; `bell.getPreset()` returns an independent copy.
 
-The sections below explain the direct native parameter dictionaries for shaping and spatial conversion. Those methods remain supported in 2.0.0. New application code can use the same synthesis fields under `sound` and pitches/timing under `playback`; see [Sound properties](sound-api.md#property-allowlists).
+The sections below explain the direct native parameter dictionaries for shaping and spatial conversion. Those methods remain supported in 2.1.0. New application code can use the same synthesis fields under `sound` and pitches/timing under `playback`; see [Sound properties](sound-api.md#property-allowlists).
 
 ## Choose a pitch
 
@@ -550,7 +563,7 @@ if (!synth.playSequence({
 
 ### Listen and measure
 
-Use stereo headphones and compare isolated broadband noise above/below before testing many collisions. Perceived elevation varies with the listener, headphones and spectrum; low sine tones are weak tests. The output is still stereo, with a front plane and no rear sources, distance attenuation, room reflections or head tracking. A 100% slider uses the modeled directional range; it does not guarantee strong localization for every person.
+Use stereo headphones and compare isolated broadband noise above/below before testing many collisions. Perceived elevation varies with the listener, headphones and spectrum. Low sine tones are weak tests. The output is stereo, with a front plane and no rear sources, room reflections or head tracking. A 100% slider uses the modeled directional range. Localization still varies by person. Use a [distance binding](#follow-a-source-in-world-coordinates) to vary amplitude independently of direction.
 
 Measure CPU cost on the intended device with realistic event overlap. The cost depends on concurrent spatial voices and their short tails; the total number of effects over a game does not determine it. Host replay supports comparisons but does not measure device CPU, battery, heat or underruns. See [the renderer](audio-engine.md#binaural-front-plane-renderer) and [diagnostic checks](troubleshooting.md#binaural-does-not-change-the-position).
 
@@ -614,13 +627,13 @@ Fixed event/input gain does not normalize continuously by active voice count. Co
 
 ## Variation support
 
-Source builds produce archives at `android/dist/ti.synthengine-android-2.0.0.zip` and `ios/dist/ti.synthengine-iphone-2.0.0.zip`. Install both matching 2.0.0 packages in the consumer app and select them explicitly:
+Source builds produce archives at `android/dist/ti.synthengine-android-2.1.0.zip` and `ios/dist/ti.synthengine-iphone-2.1.0.zip`. Install both matching 2.1.0 packages in the consumer app and select them explicitly:
 
 ```xml
 <modules>
-  <module platform="android" version="2.0.0">ti.synthengine</module>
-  <module platform="iphone" version="2.0.0">ti.synthengine</module>
+  <module platform="android" version="2.1.0">ti.synthengine</module>
+  <module platform="iphone" version="2.1.0">ti.synthengine</module>
 </modules>
 ```
 
-Rebuild and reinstall the application after replacing the native modules. TiSynth 2.0.0 retains native finite-tone repetition. Check the variation announcements directly as well. Send a `variation` dictionary only when `getDefaults().capabilities.variation === true` and `getDefaults().variationSchemaVersion === 1`. If either announcement is absent, omit the property completely, including at amount zero. See [native attack variation](native-variation.md) for accepted locations, bounded ranges and seed behavior.
+Rebuild and reinstall the application after replacing the native modules. TiSynth 2.1.0 retains native finite-tone repetition. Check the variation announcements directly as well. Send a `variation` dictionary only when `getDefaults().capabilities.variation === true` and `getDefaults().variationSchemaVersion === 1`. If either announcement is absent, omit the property completely, including at amount zero. See [native attack variation](native-variation.md) for accepted locations, bounded ranges and seed behavior.

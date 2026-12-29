@@ -1,17 +1,17 @@
-> Source snapshot: official TiSynthEngine documentation at commit `9d74aa45f84d3f2822d4aab76874efe37d81257f` (2026-11-03). Published module 2.0.0. Upstream `documentation/sound-api.md` SHA-256: `bb7bfe10a63aba700bdd3584e803436852e07200b82798f5f16c83383687a546`.
+> Source snapshot: official TiSynthEngine documentation at commit `a58b89253a9b0e6172c72b4dd83c169f23b01e59` (2026-12-28). Published module 2.1.0. Upstream `documentation/sound-api.md` SHA-256: `069aacc20754dde109bb62d8d7e1707ef75469a90efb283256d2dd483abea235`.
 
-# Sound objects: TiSynth 2.0.0
+# Sound objects: TiSynth 2.1.0
 
-TiSynth 2.0.0 provides reusable sound definitions and independent playback controls on Android and iOS. `createSound()` allocates no voice. Its definition survives `shutdown()` and can play again after `start()`. Rendering, gain, admission limits and scheduling use the existing native tone, chord, held, repetition and sequence paths.
+TiSynth 2.1.0 provides reusable sound definitions and independent playback controls on Android and iOS. `createSound()` allocates no voice. Its definition survives `shutdown()` and can play again after `start()`. Rendering, gain, admission limits and scheduling use the existing native tone, chord, held, repetition and sequence paths.
 
-TiSynth uses one version: the installed module version. Both `getContract().version` and `getDefaults().version` report `2.0.0`. `getContract()` also describes `capabilities.soundObjects: true`, supported interpretations, property names and units.
+TiSynth uses one version: the installed module version. Both `getContract().version` and `getDefaults().version` report `2.1.0`. `getContract()` also describes `capabilities.soundObjects: true`, supported interpretations, property names and units.
 
 ## First sound
 
 ```javascript
 const synth = require('ti.synthengine')
 const contract = synth.getContract()
-if (contract.version !== '2.0.0') throw new Error('Sound objects require TiSynth 2.0.0')
+if (contract.version !== '2.1.0') throw new Error('Sound objects require TiSynth 2.1.0')
 if (!synth.start({ maxVoices: 16, maxSequences: 4, mixingProfile: 'conservative', audioSession: 'ambient' })) {
   throw new Error('Audio startup rejected')
 }
@@ -91,6 +91,14 @@ Each start returns an independent `{ update, noteOff }` control with private ide
 `Note.update()` accepts `notes` or `frequencies`, `volume`, `pan`, `lfoFreq`, `lfoDepth`, `noiseRate`, `lowPassHz`, `pulseWidth`, `filterHz`, `filterQ`, `fmRatio`, `fmDepth`, `spatialX`, `spatialY`, `effectSend` and `modulations`. Only compatible source controls can change; variation, waveform, attack/release, bus and priority are not live fields. Live FM depth can reach zero. Updates retain phase and envelope, using the existing native 10 ms transition. They validate the live patch without requiring attack-only settings again.
 
 Release on touch cancellation, pause and owner teardown. A rejected release remains retryable; the [held ownership guidance](guide.md#hold-and-edit-a-voice) describes bounded recovery. After an accepted release, that control no longer updates or releases a second time. Ended or stolen voices retain the native no-op edit behavior while their control generation remains valid.
+
+### Native distance for held notes
+
+The optional `bindDistance` and `unbindDistance` module methods accept a Note or a group of Notes. Call them on live controls. Distance belongs to that execution and is absent from the Sound preset, playback overrides and serialized data. The same Sound can have one local note at full volume and another following a moving source. `note.update({ volume })` edits the underlying level. Unbinding restores that level without changing pitch or restarting the envelope.
+
+Check `getContract().capabilities.distanceAttenuation` when supporting released 2.0.0 packages. See [the distance contract](api.md#native-distance-attenuation) and [fixed and moving points](examples.md#follow-a-moving-source).
+
+For automatic stereo pan or binaural direction, check `getContract().capabilities.spatialTracking` and use [`bindSpatial`](api.md#native-spatial-tracking). It replaces the distance binding for the selected notes and includes the same attenuation.
 
 ## Repetition
 

@@ -34,7 +34,7 @@ When invoked, research complex topics by consulting the applicable skills from t
 - `ti-ui` - Current official native UI, layout, list, icon and platform guides
 - `ti-game-assets` - Visual and sound asset contracts, raster generation, alpha/export validation, synthesis variants and stereo coordination when assets are involved
 - `ti-game` - Native `ti.game` architecture and API when the module is declared
-- `ti-synthengine` - TiSynth 2.0 reusable Sound definitions, independent playback controls, direct-method migration, timing/processing units, synthesis and platform caveats when the module is declared or requested
+- `ti-synthengine` - TiSynth 2.1 reusable Sound definitions, distance attenuation, listener-relative tracking, independent playback controls, direct-method migration, timing/processing units, synthesis and platform caveats when the module is declared or requested
 - `ti-admob-unified` - Official unified advertising/privacy/mediation module contract and provider setup when declared or requested
 - `module-release` - Native-module release-readiness and discovery research; read the build and discovery references only. Publication requires explicit invocation by name outside this research agent and approval of the exact plan
 - `ti-api`, `ti-guides`, `ti-howtos` - Exact Titanium APIs, SDK fundamentals and native integrations
