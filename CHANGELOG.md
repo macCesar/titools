@@ -6,6 +6,34 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [6.0.0] - 2026-12-28
+
+### Breaking changes
+
+- Rename `module-release` to `ti-module-release`.
+- Remove the deprecated `ti-create-release` alias.
+- Run `titools update` to migrate existing installations.
+  Customized skill copies are preserved.
+
+### Added
+
+- Update `ti-synthengine` for TiSynthEngine 2.1.0,
+  including native distance attenuation, spatial tracking,
+  listener rotation and working examples.
+- Document ti.game 1.1.0 features, collision behavior
+  and camera framing on phones and tablets.
+- Add guidance for sizing game artwork across screen
+  densities and camera zoom levels.
+- Expand file association and document handling guidance
+  for iOS, Android and Mac Catalyst.
+
+### Fixed
+
+- Correct native module API references and installation
+  guidance.
+- Preserve selected skills and Claude Code mirrors
+  when migrating renamed skills.
+
 ## [5.7.0] - 2026-12-13
 
 ### Added
