@@ -53,4 +53,4 @@ This skill covers the released SDK 14.0.1.GA baseline. Verify version-specific c
 | Localized product text, language files and extraction | `alloy-guides` |
 | Individual Titanium API properties, methods and event contracts | `ti-api` |
 | Media, notifications, maps, location and other native integrations | `ti-howtos` |
-| Native module dependency updates | `ti-module-update` |
+| Native module dependency updates | Use `ti-module-update` if installed separately from TiDev. For app integration, check `ti-guides` → `commonjs-advanced.md` and the selected module’s release notes. |
