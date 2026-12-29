@@ -8,12 +8,14 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Bash(node *)
 
 `ti.game` is Michael Gangolf's native sprite engine for Titanium: OpenGL ES 2.0 on Android and Metal on iPhone, iPad and Mac Catalyst. JavaScript describes the scene and reacts to discrete events; Android and iOS run rendering, animation, physics, collision, gestures, audio, particles, ropes, tile layers, camera work, and telemetry natively.
 
-Reviewed on **2026-10-23** against `macCesar/ti.game@2bf5f82`, based on
+For [release 1.1.0](https://github.com/m1ga/ti.game/releases/tag/1.1.0), use [the tagged changes](references/source-notes.md#release-110), including spatial queries, camera lead, animated zoom, capped falling speed and mass-weighted contacts. Check [API details](references/api.md#gameview) before using these on older builds.
+
+Base review on **2026-10-23** against `macCesar/ti.game@2bf5f82`, based on
 upstream `m1ga/ti.game@88e181c`. Both manifests declare **`1.0.0`** and
 minimum Titanium SDK **`13.4.0`**; documented builds use **`13.4.1.GA`**.
 The fork's documentation/build adjustments and upstream engine are recorded
 separately in [references/source-notes.md](references/source-notes.md).
-Upstream PR #39 was merged on **2026-10-29**; current upstream `db11980`
+Upstream PR #39 was merged on **2026-10-29**; that merge `db11980`
 has the same complete Git tree as the audited `2bf5f82` revision.
 Identify installed artifacts by source commit and ZIP hash; the version alone
 does not prove these capabilities or publication of the fork.
@@ -48,6 +50,16 @@ Open the references relevant to the task before proposing code. Do not answer fr
 In the response, cite factual guidance with `[source: references/<file>.md]`. If a relevant reference cannot be consulted, prefix the claim with `FROM_MEMORY (unverified):` instead of silently filling the gap.
 
 The module's demos are integration evidence, not production templates. Preserve the API combination they prove, but remove launcher plumbing, repeated navigation controls, and avoidable global state when adapting them.
+
+## Camera framing on phones and tablets
+
+For follow cameras, demos and open arenas, use extra tablet space to show more of the world when that suits gameplay. Keep cars, road widths or asteroids at a comparable apparent size. Scaling zoom directly with the short side magnifies the whole scene. A fixed tablet zoom discount also misses differences in density and window size.
+
+- On Apple, check [Metal drawable scale](references/source-notes.md#metal-drawable-scale) when the whole scene looks pixelated in Simulator. Older libraries can still force 1× there.
+- Measure the GameView surface in pixels on `resize` and its laid-out bounds in logical units. For matching bounds, let `d = surfaceWidthPx / viewWidthLogical`. Check both axes and wait for valid dimensions. For a sprite spanning `S` world units at a target of `L` logical units, start with `cameraScale = L * d / S`. Apply density once. Recompute framing on resize without changing physics or hitboxes. Size HUD and touch targets separately.
+- For a full-map view, fit both axes with `min(surfaceWidthPx / mapWidth, surfaceHeightPx / mapHeight)`. Extend terrain or water to cover exposed margins. Keep the playable geometry proportional.
+- Treat extra population as a separate balance decision. Ti Frontier Arcade keeps asteroid sizes and adds two rocks per wave at a logical short side of 600 and four total at 1000 on mobile. These are game-specific thresholds. In a race, the same field can reveal more rivals and upcoming turns without adding cars. Respect competitive visibility rules.
+- Compare the same scene side by side on a phone and tablet, including a dense phone. Check projected sizes, visible distance ahead, controls and motion through turns at each zoom. Logical sizing approximates perceived size. Confirm it on hardware.
 
 ## The engine rule
 
@@ -146,8 +158,8 @@ When sources disagree, use this order:
 3. Upstream `README.md` and `tutorial.md` for intended public usage.
 4. Upstream `TODO.md` for what remains partial or absent.
 
-The reviewed launcher has **35 demos**: 34 mobile touch scenes plus
-Configurable Input on Mac. Helpers and layout/focus behavior are cataloged in
+The 1.0.0 launcher has **35 demos**: 34 mobile touch scenes plus
+Configurable Input on Mac. Version 1.1.0 adds Scene queries. Helpers and layout/focus behavior are cataloged in
 [references/examples.md](references/examples.md). Source inspection and host
 regressions do not certify installed binaries or physical-device behavior.
 
@@ -160,6 +172,7 @@ right/middle mouse limitations belong in [references/input.md](references/input.
 ## Before returning code
 
 - Confirm the installed module build exposes every API used; the manifest version alone is insufficient.
+- For every game, check whether steering, aiming or other controls start near a system gesture edge. Follow [Prevent accidental exits](references/project-setup.md#prevent-accidental-exits) before choosing window properties or moving controls.
 - Keep per-frame work native and JS event-driven.
 - Prefer a demo-backed combination, then refactor it into focused, maintainable code.
 - Preserve Android/iOS parity; do not rely on an Android-only permissive argument shape.

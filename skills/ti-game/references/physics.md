@@ -69,7 +69,7 @@ For `θ = rotation·π/180`, forward `f=(sin θ,−cos θ)` and right
 | Direct character control | Topdown | Velocity follows input immediately, including diagonal normalization |
 | Arcade car | Racing | Forward/lateral velocity, throttle, steering, drag and grip |
 | Ball with static-surface reflection | Volley, Plinko, Circles, Slopes | Gravity, geometry normals and restitution |
-| Equal-mass circle bodies | Pool, Plinko, Drum, Circles | Bilateral normal impulse and separation |
+| Circle bodies with equal default masses | Pool, Plinko, Drum, Circles (explicit ratios in 1.1.0) | Bilateral normal impulse and separation |
 | Circular containment | Drum | Keep ball centers inside radius `R−r` |
 | Position constraints | Rope | Verlet displacement and link-distance relaxation |
 | Fast body or instant query | Swept, Raycast, Worldwrap | Swept movement versus a discrete ray query |
@@ -206,7 +206,7 @@ Inherited ship velocity is a deliberate application choice. A fixed
 world-speed projectile instead assigns only `f·speed`.
 
 **Analytical** impulse: `Δv=J/m`. The demos add a chosen velocity change
-directly; Sprite has no configurable rigid-body mass. `v+=Δv` bends existing
+directly. Version 1.1.0 uses Sprite mass for mutual circle push only. `v+=Δv` bends existing
 motion, whereas `v=vNew` replaces it. Pool strikes are additive, Flappy's
 vertical flap is a replacement, and Drum's SHAKE replaces velocities while
 its contact-driven TUMBLE adds increments.
@@ -318,7 +318,7 @@ if vn < 0:
 ```
 
 This preserves tangential velocity. The small-rebound cutoff belongs to
-this response, not the equal-mass bilateral impulse below. No contact
+this response, not the bilateral impulse below. No contact
 friction or collision-generated spin is implied.
 
 **Demo Volley** replaces the ball's velocity on player contact:
@@ -346,18 +346,17 @@ if vn < 0:
     vA += j·n; vB -= j·n
 ```
 
-Each pair resolves once. Restitution1 exchanges normal components; tangent
-components remain unchanged. Even differently sized circles are equal-mass
-bodies. Without mutual groups the response falls back to a one-sided solid.
+Each pair resolves once. Restitution 1 exchanges normal components; tangent
+components remain unchanged. Even differently sized circles have equal mass by default. Without mutual groups the response falls back to a one-sided solid.
 
 Pool uses restitution 0.96, damping 0.62, and a cue velocity increment
 `2600·min(1,tapDistance/(0.55W))` along the tap direction. That limits the
 strike increment, not total speed when a moving cue is hit again. Pockets
 are triggers, not 3D drops.
 
-**Analytical**, unequal masses would require
+**Engine 1.1.0**, unequal positive masses use
 `j=−(1+e)·vn/(1/mA+1/mB)`, then `vA+=j·n/mA`, `vB−=j·n/mB`.
-That is not the current `push` implementation.
+Split penetration proportionally to each inverse mass. With equal masses this reduces to the 1.0.0 equations above. Only mutual circle push uses this weight.
 
 **Engine contain**: a ball of radius r inside a container of radius R has
 allowed center distance `R−r`. If exceeded, the correcting normal points
@@ -524,7 +523,7 @@ Sources: [Android SceneRenderer](https://github.com/m1ga/ti.game/blob/88e181cb85
 Assisted spacecraft flight can use deliberate resistance, but it is not
 airplane aerodynamics. A fuller aircraft model needs relative airspeed,
 lift, drag, stall, altitude and bank response. Ships, tires, springs,
-variable masses and collision torque also need separate modeling choices.
+variable masses outside mutual circle push and collision torque also need separate modeling choices.
 Do not claim those simulations from a sprite's artwork or camera angle.
 See [roadmap.md](roadmap.md) before naming a missing API, and retain the
 distinction between analytical tuning, application rules and native support.

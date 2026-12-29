@@ -14,6 +14,7 @@ Installing the module, wiring it into Classic and Alloy projects, organizing art
 - [Lifecycle and cleanup](#lifecycle-and-cleanup)
 - [Debugging and tuning](#debugging-and-tuning)
 - [Platform differences](#platform-differences)
+- [Prevent accidental exits](#prevent-accidental-exits)
 - [Window resizing, focus and app configuration](#window-resizing-focus-and-app-configuration)
 - [Apple diagnostic workflows](#apple-diagnostic-workflows)
 
@@ -27,8 +28,8 @@ There is no registry and no `ti module install` command — Titanium modules are
 
 ```
 modules/
-├── android/ti.game/1.0.0/
-└── iphone/ti.game/1.0.0/
+├── android/ti.game/1.1.0/
+└── iphone/ti.game/1.1.0/
 ```
 
 Unzipping the module zip at the project root creates exactly that layout.
@@ -39,8 +40,8 @@ Then declare it in `tiapp.xml`. The iOS platform key is `iphone`, not `ios`:
 
 ```xml
 <modules>
-  <module platform="android" version="1.0.0">ti.game</module>
-  <module platform="iphone" version="1.0.0">ti.game</module>
+  <module platform="android" version="1.1.0">ti.game</module>
+  <module platform="iphone" version="1.1.0">ti.game</module>
 </modules>
 ```
 
@@ -48,8 +49,8 @@ Pinning `version` is worth the extra attribute: with two module versions install
 
 ### Requirements and source builds
 
-Both manifests declare version `1.0.0` and minimum Titanium SDK `13.4.0`.
-The documented build SDK is `13.4.1.GA`. Android uses OpenGL ES 2.0.
+For the [tagged release](source-notes.md#release-110), both manifests declare version `1.1.0` and minimum Titanium SDK `13.4.0`.
+The 1.0.0 example used the build SDK `13.4.1.GA`. Android uses OpenGL ES 2.0.
 Apple uses Metal and requires iOS/iPadOS 15 or later; the package contains
 arm64 devices, arm64/x86_64 Simulator and arm64/x86_64 Mac Catalyst slices.
 Architecture presence does not establish execution on that hardware.
@@ -78,8 +79,8 @@ initialization error logs a diagnostic and stops the view; there is no public
 backend selector or production Apple OpenGL fallback.
 
 Upstream's nightly is an automated `main` build, not a stable release. Record
-source commit and ZIP SHA-256 for any installed artifact: version `1.0.0`
-alone does not establish the reviewed fork's feature set. Probe a method before
+source commit and ZIP SHA-256 for any installed artifact. Several builds can
+share a version string, including builds based on different commits. Probe a method before
 calling it; read a property before writing it. Unknown Kroll properties can
 round-trip without native support, so write-then-read is not proof.
 
@@ -386,14 +387,24 @@ Since 2026-08-23 the module retires the previous generation itself: stale render
 The public API is mostly shared. Preserve these platform contracts:
 
 - **`Ti.UI.createNotification` (Android Toast) does not exist on iOS.** The demos branch on `Ti.Platform.osname` and fall back to `Ti.UI.createAlertDialog`.
-- **The iOS Simulator renders at a 1x logical drawable** (the Metal port retains this policy for comparisons). Simulator timing is not a controlled comparison with physical hardware. Real iPhone and iPad builds keep the device's native screen scale. Judge performance on device.
-- **`logicalDensityFactor` lies in the iOS Simulator** — it reports the device scale while the surface renders at 1x. Derive dp→scene units from the surface instead: `H / Ti.Platform.displayCaps.platformHeight`.
+- **Check the Apple drawable against the installed build.** With the Metal screen-scale fix, Simulator, iPhone and iPad use the window’s screen scale. Earlier builds, including the original 1.1.0, forced the simulator drawable to 1×. See [build provenance](source-notes.md#metal-drawable-scale). Judge performance on hardware.
+- **Convert logical dimensions using the actual surface.** After layout, divide the pixel width and height reported by `resize` by the matching logical dimensions of the GameView. Use the full display height only for a full-height view. A reported `logicalDensityFactor` can be correct for the screen while an older simulator library renders a smaller surface. Recompute after resize and apply the conversion once.
 - **Android's `touchFeedback` ripple** cannot animate over the GL canvas and logs `RippleDrawable` errors; give on-screen buttons manual `backgroundColor` feedback on `touchstart`/`touchend`.
 - **Sound formats**: WAV, MP3 and OGG on Android; WAV, MP3 and M4A on iOS. WAV for effects, MP3 for music covers both.
 - **TileLayer grid configuration**: assign `legend`, `firstGid`, `cols`, and `rows` in `createTileLayer()`. iOS accepts later writes; Android treats them as creation-time inputs.
 - **Android `legend` compatibility**: string-row maps require build `c216e7f` or newer. Older Android proxies ignore a normal nested JS legend object; use numeric data or update the module.
 - **Performance telemetry**: `averagePresentMs` and `presentFailures` exist only on Apple and are omitted on Android. They measure CPU drawable acquisition/submission and drawable/command failures, not GPU time or confirmed physical presentation.
-- **`theme: 'Theme.Titanium.DayNight.NoTitleBar'`** on the window is the Android idiom for a fullscreen game surface; on iOS use `navBarHidden`/`statusBarHidden` (or the Alloy XML equivalents).
+- **Window chrome.** On Android, `theme: 'Theme.Titanium.DayNight.NoTitleBar'` removes the title bar. Set `fullscreen` separately to hide system bars. On iOS, use `navBarHidden` for the navigation bar and `fullscreen` for the status bar.
+
+## Prevent accidental exits
+
+Check the **gameplay window** in Classic or Alloy when the player swipes near an edge. These are Titanium SDK settings on `Ti.UI.Window`. Keep them off the `ti.game` GameView. Leave normal system navigation in place on menus and other screens without a gesture conflict.
+
+- **Android.** Set `fullscreen: true` when creating the window (`fullscreen="true"` in Alloy). If the menu needs visible system bars, open gameplay in a separate fullscreen window and close it to return. In [Titanium 14.0.1.GA](https://github.com/tidev/titanium-sdk/blob/14_0_1_GA/android/titanium/src/java/org/appcelerator/titanium/TiBaseActivity.java#L546-L558), this enables [transient system bars on swipe](https://developer.android.com/develop/ui/views/layout/immersive). A swipe can reveal the navigation bar before another takes the player Home. Test on the target device. Android reserves [Home and quick switch](https://developer.android.com/develop/ui/views/touch-and-input/gestures/gesturenav).
+- **iPhone and iPad.** Check the exact SDK build for native support of [Apple's edge deferral API](https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredscreenedgesdeferringsystemgestures). The proposed Titanium property is experimental. Only on builds that implement it, set `win.deferSystemGestures = [Ti.UI.EXTEND_EDGE_BOTTOM]` on the visible game window. Set it to `[]` when the conflict ends. Verify support in the SDK source or API docs. A JavaScript assignment can succeed even when UIKit receives nothing.
+- **Older or unsupported builds.** Stock Titanium 14.0.1.GA lacks that iOS property. Keep drag targets clear of the bottom safe area. The `homeIndicatorAutoHidden` preference controls visibility. Neither hiding the indicator nor extending the layout protects a swipe. See [Apple's full-screen guidance](https://developer.apple.com/design/human-interface-guidelines/going-full-screen).
+
+On hardware, try the actual control near the edge and then swipe deliberately to leave. With iOS bottom-edge deferral, the first swipe activates the indicator and the next can exit. Check that the menu regains normal behavior and the controls still respond after returning to the game.
 
 ## Window resizing, focus and app configuration
 

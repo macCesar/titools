@@ -29,6 +29,7 @@ Reviewed on 2026-10-23 against upstream native `88e181c` and
 
 ## Already shipped — do not recreate in JS
 
+- [Release 1.1.0](source-notes.md#release-110) adds shape queries, camera look-ahead and `zoomTo`, `maxFallSpeed`, and relative mass for mutual circle push.
 - Native `TileLayer`: visible-cell drawing, strings/flat/nested data, Tiled GID offset, solid/one-way cells, live edits, cell lookup, parallax, tint/opacity, and `findPath` participation.
 - Debug object form, screen-space performance HUD, optional bitmap `hudFont`, and the opt-in `performance` event.
 - Camera follow on both axes, bounds, smoothing, zoom, shake, fullscreen tint/glitch, and per-object `scrollFactor`.
@@ -51,7 +52,7 @@ Reviewed on 2026-10-23 against upstream native `88e181c` and
 
 - Full 2D lighting/shadows.
 - Skeletal animation such as Spine.
-- Box2D-class rigid-body physics: masses, joints, torque, compound bodies, frictional contacts, spin, iterative stacking.
+- Box2D-class rigid-body physics: general mass dynamics outside circle push, joints, torque, compound bodies, frictional contacts, spin, iterative stacking.
 - General render-to-texture. The internal fullscreen camera effect is not a public render-target API.
 
 ## Checking a moving target

@@ -21,7 +21,7 @@ const gameView = Game.createGameView({
 | `debug: true` | Global collision shapes only; shorthand for `{ hitbox: true }` |
 | `{ hitbox: true }` | Global sprite and tile-cell collision visualization |
 | `{ hud: true }` | Performance HUD in `topLeft` |
-| `{ hud: 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight' }` | HUD in an explicit corner |
+| `{ hud: 'topLeft' }` | HUD corner. Also accepts `topRight`, `bottomLeft`, and `bottomRight`. |
 | `{ hud: true, hudFont: font }` | HUD drawn with a `Game.createFont()` bitmap font |
 
 Writing the object replaces both modes: omit `hitbox` and it becomes false; omit `hud` and the HUD turns off. Reading `gameView.debug` returns `{ hitbox: boolean, hud: false | corner }`; `hudFont` is configuration, not part of the readback. Sprite-level `sprite.debug` remains a boolean.
@@ -66,6 +66,8 @@ The scale properties affect collision, not the touch rectangle. `hitboxShape: 'c
 
 The event also includes `surfaceWidth` and `surfaceHeight`. Android omits `averagePresentMs` and `presentFailures`; do not interpret missing keys as zero.
 
+In [1.1.0](source-notes.md#release-110), off-camera sprites can be culled before batching. `visibleSprites` counts survivors. Simulation, sorting and collisions still run. Collision candidates use a grid. A sprite spanning over 64 cells becomes a candidate for every mover, so prefer TileLayer terrain over many oversized solids. Compare UPDATE with BATCH when diagnosing off-camera costs.
+
 ## Programmatic telemetry
 
 The `performance` event fires at most once per second and only while a listener exists:
@@ -93,8 +95,16 @@ Telemetry is opt-in inside the renderers. With the HUD disabled and no `performa
 - `maxFps: 60` can prevent a 120 Hz display from doubling work when the game does not need it.
 - Judge final performance on hardware. The Apple backend uses Metal on iPhone, iPad, Simulator and Mac Catalyst. Simulator/host fixture results do not establish physical-device GPU timing or presentation.
 
-The Apple Simulator keeps a 1× logical drawable; physical iPhone/iPad builds
-use native screen scale. A frame-cap request is platform scheduling, and a
+When Metal looks pixelated in Simulator, check [the installed build](source-notes.md#metal-drawable-scale).
+Compare `resize` pixels with the GameView’s logical bounds after layout. For
+example, a view of 874 × 402 points on a 3× display gives 2622 × 1206 pixels
+with the screen-scale fix. A surface of 874 × 402 pixels at those same bounds
+indicates the older 1× policy. Confirm the linked simulator slice before
+resizing assets or changing camera zoom. Physical iPhones and iPads already
+used screen scale. Rendering at 3× processes nine times as many pixels as 1×
+for the same bounds. Measure the impact separately from display cadence.
+
+A frame-cap request is platform scheduling, and a
 Metal frame can be skipped when its in-flight slot or drawable is unavailable.
 The next successful simulation frame includes elapsed time capped at 0.1 s.
 Do not compare telemetry across different drawable scales or call submission

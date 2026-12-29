@@ -1,6 +1,6 @@
 # Module example catalog
 
-Catalog checked against `macCesar/ti.game@2bf5f82:README.md` (Learn from the examples) and `example/app.js`: 35 demos at the reviewed snapshot, 34 touch-ready entries on phones/tablets and the additional Configurable Input entry on Mac Catalyst (`osname === 'macos'`). The launcher and `backnav.js`, `keyboard.js`, and `pool-viewport.js` are helpers, not demos. The current upstream branch is `m1ga/ti.game@88e181c`; the reviewed checkout adds documentation commit `2bf5f82`. These features are not established by the older `3bea2f4` skill pin. `wallhit` now has one user — `worldwrap.js` counts bolt hits with it — but `wallSlideSpeed` and the `onWallLeft`/`onWallRight` flags still have no demo; for those use [the platformer recipe](recipes-action.md#platformer), verified against both native implementations and the README contract.
+Catalog checked against `macCesar/ti.game@2bf5f82:README.md` (Learn from the examples) and `example/app.js`: 35 demos at the reviewed snapshot, 34 touch-ready entries on phones/tablets and the additional Configurable Input entry on Mac Catalyst (`osname === 'macos'`). The launcher and `backnav.js`, `keyboard.js`, and `pool-viewport.js` are helpers, not demos. The original upstream baseline was `m1ga/ti.game@88e181c`; the reviewed checkout adds documentation commit `2bf5f82`. These features are not established by the older `3bea2f4` skill pin. `wallhit` now has one user — `worldwrap.js` counts bolt hits with it — but `wallSlideSpeed` and the `onWallLeft`/`onWallRight` flags still have no demo; for those use [the platformer recipe](recipes-action.md#platformer), verified against both native implementations and the README contract.
 
 The demos show intended API combinations; reading them does not verify an
 installed module or device. They are **not** production templates: most keep
@@ -20,7 +20,8 @@ Lunar Lander recipe is not an additional upstream demo.
 | `basic.js` | Sheets, frame animation, drag/pinch/rotate, tween completion | [Scaffolding](patterns.md#the-scaffolding) |
 | `puzzle.js` | Multi-touch drag, press-to-lift, free-cell snapping/re-drag, tween-back, solved spin and Restart | [Cards and board games](recipes-adventure-effects.md#cards-and-board-games) |
 | `flappy.js` | Gravity with replacement flap velocity, invisible score/death zones, five-gate win/reset and wrapping parallax | [Tap-to-flap](recipes-action.md#tap-to-flap) |
-| `platformer.js` | `solidWith`, `land`, `oneWay`, carried rider, camera follow, multi-touch controls, and shared keyboard/gamepad actions | [Platformer](recipes-action.md#platformer) |
+| [queries.js](https://github.com/m1ga/ti.game/blob/47934dbffadd771d715b6afcfaf788f768b92689/example/queries.js) | 1.1.0. Drag a scanner with `spritesInRect`, pick using `spriteAt`, inspect nearby sprites with `spritesNear` | [Shape queries](api.md#gameview) |
+| `platformer.js` | In 1.1.0 check `maxFallSpeed` as well as `solidWith`, `land`, `oneWay`, carried rider, camera follow, multi-touch controls, and shared keyboard/gamepad actions | [Platformer](recipes-action.md#platformer) |
 | `volley.js` | Restitution ball, `land`, biased player reflection, opponent score/serve, coarse AI and shared keyboard/gamepad actions | [Ball sports](recipes-action.md#ball-sports--breakout-physics) |
 | `racing.js` | `carMode`, drift, skid marks, checkpoints and lap state | [Top-down racer](recipes-action.md#top-down-racer) |
 | `cards.js` | Five-card deal, three-card selection, glow/wobble, Done play/re-fan and Reset sweep/redeal | [Cards and board games](recipes-adventure-effects.md#cards-and-board-games) |
@@ -31,7 +32,7 @@ Lunar Lander recipe is not an additional upstream demo.
 | `particles.js` | Continuous/burst emitters, sprite target, HUD telemetry | [Particles](recipes-adventure-effects.md#particles) and [debugging](debugging-performance.md) |
 | `worldwrap.js` | `worldWrapX` end to end: seam-aware camera, touch, overlap, solid resolution, swept movement, `wallhit`, and a full-width TileLayer that repeats across the seam | [Circular worlds](api.md#gameview) |
 | `rhythm.js` | Pooled notes, native velocity, `press` pads, timing and audio feedback | [Rhythm game](recipes-action.md#rhythm-game) |
-| `camera.js` | Two-axis follow, bounds, zoom, shake, camera effects, parallax and screen-space `topRight` debug HUD | [Camera work](recipes-adventure-effects.md#camera-work) |
+| `camera.js` | Two-axis follow, bounds, zoom (1.1.0 adds look-ahead, `zoomTo` and `zoomcomplete`), shake, camera effects, parallax and screen-space `topRight` debug HUD | [Camera work](recipes-adventure-effects.md#camera-work) |
 | `rope.js` | Rope pinned to a sprite, fixed head/tail weight and two draggable ends | [Ropes and chains](recipes-adventure-effects.md#ropes-and-chains) |
 | `flip.js` | Draw-only flips driven by direction and inverted gravity | [Visual effects](recipes-adventure-effects.md#visual-effects) |
 | `hitbox.js` | Global/sprite debug overlays and per-axis hitbox correction | [Seeing the hitbox](patterns.md#seeing-the-hitbox--hitboxjs) |
@@ -44,7 +45,7 @@ Lunar Lander recipe is not an additional upstream demo.
 | `demoscene.js` | Arc-offset per-character closed-path sine scroller, additive circle-driven copper bars, glowing logo, chained opacity pulse, period-scrolled starfield and music cleanup | [Visual effects](recipes-adventure-effects.md#visual-effects) |
 | `maze.js` | Raw/simplified A* dots, tap routes, 800 ms game-clock re-pathing chase and catch/den reset | [Pathfinding](patterns.md#pathfinding-around-obstacles--mazejs-pointclickjs) |
 | `timescale.js` | Slow/frozen scene, engine timer versus real-time interval | [Game-clock timers](patterns.md#timers-on-the-game-clock) |
-| `circles.js` | Rect/circle/rotated-rect solids and `block` versus bilateral `push` | [Shaped solids](patterns.md#shaped-solids-ramps-round-posts-and-bodies-that-push-back--slopesjs-circlesjs-pooljs-drumjs) |
+| `circles.js` | Rect/circle/rotated-rect solids and `block` versus bilateral `push` (1.1.0 adds `mass`) | [Shaped solids](patterns.md#shaped-solids-ramps-round-posts-and-bodies-that-push-back--slopesjs-circlesjs-pooljs-drumjs) |
 | `slopes.js` | Rotated-rect ramp normals and restitution supplied by a surface | [Shaped solids](patterns.md#shaped-solids-ramps-round-posts-and-bodies-that-push-back--slopesjs-circlesjs-pooljs-drumjs) |
 | `plinko.js` | 86 circular pegs, swept/push chips, rect dividers, trigger payouts, chosen/random one/ten drops and deduplicated impact audio | [Shaped solids](patterns.md#shaped-solids-ramps-round-posts-and-bodies-that-push-back--slopesjs-circlesjs-pooljs-drumjs) |
 | `pool.js` | 16 bilateral push balls, rect rails, circular trigger pockets, felt damping, additive anytime shot, pair-deduplicated impact audio/reset and fitted portrait stage | [Shaped solids](patterns.md#shaped-solids-ramps-round-posts-and-bodies-that-push-back--slopesjs-circlesjs-pooljs-drumjs) |
