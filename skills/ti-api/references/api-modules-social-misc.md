@@ -151,12 +151,12 @@
 ### Properties (unique: 6/8)
 | Property | Type | Platform | Description |
 |----------|------|----------|-------------|
-| resizeBuffer | Boolean | both | Used in the [encrypt](Modules.Crypto.Cryptor.encr… |
-| operation | Number | both | Used in the [capture](Modules.Barcode.capture) an… |
-| algorithm | Number | both | Used in the [encrypt](Modules.Crypto.Cryptor.encr… |
-| options | Number | both | Used in the [encrypt](Modules.Crypto.Cryptor.encr… |
-| key | Ti.Buffer | both | Used in the [encrypt](Modules.Crypto.Cryptor.encr… |
-| initializationVector | Ti.Buffer | both | Used in the [encrypt](Modules.Crypto.Cryptor.encr… |
+| resizeBuffer | Boolean | both | Resize the output buffer as needed. Default `true`. |
+| operation | Number | both | Operation selector, default `Modules.Crypto.ENCRYPT`. The [source YAML](https://github.com/tidev/ti.crypto/blob/f2b934b49b5399c02f00fb4ff63447b6546b8c01/apidoc/Cryptor.yml) mistakenly cites Barcode here. |
+| algorithm | Number | both | Algorithm selector, default `Modules.Crypto.ALGORITHM_AES128`. |
+| options | Number | both | Cryptor options, default `0`. |
+| key | Ti.Buffer | both | Key buffer used for encryption and decryption, default `null`. |
+| initializationVector | Ti.Buffer | both | Initialization vector buffer, default `null`. |
 
 
 ### Methods (7)
@@ -280,7 +280,7 @@
 | requestDialogCompleted | both | Fired when the Send Request dialog is closed. |
 | shareCompleted | both | Fired when the Share dialog or Web Share dialog is closed. |
 | inviteCompleted | both | Fired when the Invite dialog is closed. |
-| tokenUpdated | both | Fired when [refreshPermissionsFromServer](Modules.Facebook.refreshPermissionsFr… |
+| tokenUpdated | both | Token change notification associated with [refreshPermissionsFromServer](#modulesfacebook). |
 
 ### Login Tracking and Limited Login
 
@@ -291,12 +291,12 @@
 ### Related Types
 
 #### LimitedLoginAuthenticationToken
-> Shape of `event.authenticationToken` on the [login](Modules.Facebook.login) event when Limited Login (`LOGIN_TRACKING_LIMITED`) is used.
+> Shape of `event.authenticationToken` on the [login](#modulesfacebook) event when Limited Login (`LOGIN_TRACKING_LIMITED`) is used.
 
 | Property | Type | Platform | Description |
 |----------|------|----------|-------------|
 | tokenString | String | both | The signed JWT (header.payload.signature) issued by Facebook. Verify on your ba… |
-| nonce | String | both | The nonce echoed back by Facebook. Matches the [nonce](Modules.Facebook.nonce) … |
+| nonce | String | both | Nonce returned by Facebook for comparison with the [nonce](#modulesfacebook) supplied at login. |
 | graphDomain | String | both | Optional graph domain hint returned by the iOS SDK (e.g. `gaming`). `undefined`… |
 
 ---
@@ -347,8 +347,8 @@
 | regionMonitoringAvailable(—) | Boolean | ios | Returns a boolean that indicates if region monito… |
 | requestStateForRegion(—) | void | ios | Asynchronously retrieve the cached state of the s… |
 | isGooglePlayServicesAvailable(—) | Boolean | android | Returns a number value indicating the availabilit… |
-| createRegion(object) | Modules.Geofence.Region | both | Creates a geofence [Region](Modules.Geofence.Regi… |
-| startMonitoringForRegions(Region) | void | both | Starts monitoring the [Region(s)](Modules.Geofenc… |
+| createRegion(object) | Modules.Geofence.Region | both | Creates a geofence [Region](#modulesgeofenceregion). |
+| startMonitoringForRegions(Region) | void | both | Begins monitoring the supplied [regions](#modulesgeofenceregion). |
 | stopMonitoringForRegions(Region) | void | both | Stops monitoring the specified region or regions. |
 | stopMonitoringAllRegions(—) | void | both | Stops monitoring all of the regions that are curr… |
 
@@ -358,8 +358,8 @@
 | error | both | Fired when there is an error, or monitoring failed for a region. |
 | enterregions | both | Fired when the device enters a monitored region. |
 | exitregions | both | Fired when the device exits a monitored region. |
-| monitorregions | both | Fired when [startMonitoringForRegions()](Modules.Geofence.startMonitoringForReg… |
-| regionstate | both | Fired when [requestStateForRegion()](Modules.Geofence.requestStateForRegion) re… |
+| monitorregions | both | Monitoring event associated with [startMonitoringForRegions()](#modulesgeofence). |
+| regionstate | both | Region state response to [requestStateForRegion()](#modulesgeofence). |
 | removeregions | android | Fired on Android when regions are removed using `stopMonitoringForRegions` or `… |
 
 ---

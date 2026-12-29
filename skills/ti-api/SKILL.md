@@ -24,7 +24,7 @@ Do NOT use for:
 - Alloy MVC concepts, controllers, models (use `alloy-guides`)
 - Alloy CLI and configuration files (use `alloy-howtos`)
 - Titanium project setup, `tiapp.xml`, distribution, Hyperloop (use `ti-guides`)
-- Native module dependency updates (use `ti-module-update`)
+- Native module dependency updates (use TiDev’s separate `ti-module-update` when available)
 
 ## How to use this skill
 
@@ -135,4 +135,4 @@ Tables show `unique: X / Y`: `X` counts the property rows displayed in that tabl
 | Alloy MVC concepts, controllers, models, data binding | `alloy-guides` |
 | Alloy CLI, `alloy.jmk`, `config.json`, debugging | `alloy-howtos` |
 | Titanium SDK config, Hyperloop, app distribution | `ti-guides` |
-| Native module dependency updates | `ti-module-update` |
+| Native module dependency updates | Use `ti-module-update` if installed separately from TiDev. For app integration, check `ti-guides` → `commonjs-advanced.md` and the selected module’s release notes. |

@@ -24,7 +24,7 @@
 > Platforms: both
 > Type: module
 
-### Requirements
+### Android requirements
 
 -   Google Maps API key (required for both development and production)
 -   Google Play services SDK installed using the Android SDK manager
@@ -32,16 +32,18 @@
 
 ### Getting Started
 
--   Edit the `modules` section of your tiapp.xml file to include this module:
+Edit the `modules` section of your tiapp.xml file to include this module:
 
-    ``` xml
-    <ti:app>
-        <modules>
-            <!-- Add this line to your modules section -->
-            <module platform="android">ti.map</module>
+``` xml
+<ti:app xmlns:ti="http://ti.appcelerator.org">
+    <modules>
+        <!-- Add this line to your modules section -->
+        <module platform="android">ti.map</module>
+    </modules>
+</ti:app>
 ```
 
-*(See full overview in titanium-docs)*
+Merge into the existing manifest. On Android add Google Maps metadata `com.google.android.geo.API_KEY` under the application. See [Android setup](https://github.com/tidev/ti.map/blob/0e189a15fc7f4327abe17ce45b1349e4a00fbaa5/apidoc/Map.yml).
 
 ### Constants (49)
 - **ANNOTATION_\***: ANNOTATION_GREEN, ANNOTATION_BLUE, ANNOTATION_AZURE, ANNOTATION_CYAN, ANNOTATION_MAGENTA, ANNOTATION_ORANGE, ANNOTATION_PURPLE, ANNOTATION_ROSE, ANNOTATION_YELLOW, ANNOTATION_VIOLET, ANNOTATION_RED
@@ -110,7 +112,7 @@
 > Extends Ti.Proxy
 > Platforms: both
 
-The `Annotation` object gives you low-level control over annotations that can be added to [map view](Modules.Map.View). An annotation must have its `latitude` and `longitude` properties set to appear on a map.
+The `Annotation` object gives you low-level control over annotations that can be added to [map view](#modulesmapview). An annotation must have its `latitude` and `longitude` properties set to appear on a map.
 
 Use the <Modules.Map.createAnnotation> method to create an annotation.  Starting with Alloy 1.4.0, use the **`<Annotation>`** Alloy element to define one in XML markup.
 
@@ -118,9 +120,10 @@ An annotation can also have a title, a subtitle, and two inset buttons or views 
 
 The controls on the left and right side of the annotation can be specified in one of two ways:
 
-* To display an image, set the [leftButton](Titanium.Map.Annotation.leftButton) or [rightButton](Titanium.Map.Annotation.rightButton) property to an image URL. (On
+* To display an image, set the [leftButton](#modulesmapannotation) or [rightButton](#modulesmapannotation) property to an image URL. iOS can also use system button constants.
+* For custom views use `leftView` or `rightView`. Use `image` for the pin. Select the pin to reveal details.
 
-*(See full overview in titanium-docs)*
+Attach the click listener to the map on Android. iOS additionally supports annotation listeners. See [Annotation](https://github.com/tidev/ti.map/blob/0e189a15fc7f4327abe17ce45b1349e4a00fbaa5/apidoc/Annotation.yml).
 
 ### Properties (unique: 31/34)
 | Property | Type | Default | Platform | Description |
@@ -184,15 +187,13 @@ The controls on the left and right side of the annotation can be specified in on
 
 Applying a camera to a map has the effect of giving the map a 3D-like appearance. You can use a camera to rotate the map so that it is oriented to match the user's heading or to apply a pitch angle to tilt the plane of the map.
 
-If the app is run on pre iOS 7, camera functionality will not be available. After creating a `Camera` object, it can be applied to the map by setting the `camera` property of the [map view](Modules.Map.View).
+If the app is run on pre iOS 7, camera functionality will not be available. After creating a `Camera` object, it can be applied to the map by setting the `camera` property of the [map view](#modulesmapview).
 
 Use the <Modules.Map.createCamera> method to create a camera.
 
 If `altitude`, `eyeCoordinate`, and `centerCoordinate` are passed in on creation, a camera will be returned using the specified viewing angle information.
 
-### Example:
-
-*(See full overview in titanium-docs)*
+See the [camera example](https://github.com/tidev/ti.map/blob/0e189a15fc7f4327abe17ce45b1349e4a00fbaa5/apidoc/Camera.yml).
 
 ### Properties (unique: 5/8)
 | Property | Type | Default | Platform | Description |
@@ -223,7 +224,7 @@ If `altitude`, `eyeCoordinate`, and `centerCoordinate` are passed in on creation
 > Extends Ti.Proxy
 > Platforms: both
 
-The `Circle` object gives you low-level control over circles that can be added to a [map view](Modules.Map.View). A circle must have a `center` property and a `radius` set to appear on a map.
+The `Circle` object gives you low-level control over circles that can be added to a [map view](#modulesmapview). A circle must have a `center` property and a `radius` set to appear on a map.
 
 Use the <Modules.Map.createCircle> method to create a circle.
 
@@ -260,7 +261,7 @@ Use the <Modules.Map.createCircle> method to create a circle.
 > Extends Ti.Proxy
 > Platforms: both
 
-The `ImageOverlay` object gives you low-level control over image overlays that can be added to a [map view](Modules.Map.View). An image overlay must have a `boundsCoordinate` property and a `image` set to appear on a map.
+The `ImageOverlay` object gives you low-level control over image overlays that can be added to a [map view](#modulesmapview). An image overlay must have a `boundsCoordinate` property and a `image` set to appear on a map.
 
 Use the <Modules.Map.createImageOverlay> method to create an image overlay.
 
@@ -290,7 +291,7 @@ Use the <Modules.Map.createImageOverlay> method to create an image overlay.
 > Extends Ti.Proxy
 > Platforms: both
 
-The `Polygon` object gives you low-level control over polygons that can be added to a [map view](Modules.Map.View). A polygon must have its `points` property set to appear on a map.
+The `Polygon` object gives you low-level control over polygons that can be added to a [map view](#modulesmapview). A polygon must have its `points` property set to appear on a map.
 
 Use the <Modules.Map.createPolygon> method to create a polygon.
 
@@ -332,23 +333,29 @@ Use the <Modules.Map.createPolygon> method to create a polygon.
 > Extends Ti.Proxy
 > Platforms: both
 
-The `Polyline` object gives you low-level control over polylines that can be added to a [map view](Modules.Map.View). A polyline must have its `points` property set to appear on a map.
+The `Polyline` object gives you low-level control over polylines that can be added to a [map view](#modulesmapview). A polyline must have its `points` property set to appear on a map.
 
 Use the <Modules.Map.createPolyline> method to create a polyline.
 
 ### Example
 
 ``` javascript
-const polyline = Map.createPolyline({
+const MapModule = require('ti.map');
+const polyline = MapModule.createPolyline({
     points: [{
             latitude: -33.891614,
             longitude: 151.276417
         },
-        [-33.87365, 151.20689]
+        { latitude: -33.87365, longitude: 151.20689 }
     ],
+    strokeWidth: 3,
+    strokeColor: '#f00',
+    zIndex: 1
+});
+mapView.addPolyline(polyline);
 ```
 
-*(See full overview in titanium-docs)*
+Use an existing map view. The [Polyline example](https://github.com/tidev/ti.map/blob/0e189a15fc7f4327abe17ce45b1349e4a00fbaa5/apidoc/Polyline.yml) uses a coordinate tuple whose order differs from its property description. Named coordinates avoid this ambiguity.
 
 ### Properties (unique: 7/10)
 | Property | Type | Default | Platform | Description |
@@ -371,7 +378,7 @@ const polyline = Map.createPolyline({
 > Extends Ti.Proxy
 > Platforms: both
 
-The `Route` object gives you low-level control over routes that can be added to a [map view](Modules.Map.View). A route must have its `points` property set to appear on a map.
+The `Route` object gives you low-level control over routes that can be added to a [map view](#modulesmapview). A route must have its `points` property set to appear on a map.
 
 Use the <Modules.Map.createRoute> method to create a route.
 
@@ -415,9 +422,17 @@ const win = Ti.UI.createWindow({
 
 const Snapshotter = MapModule.createSnapshotter({
     mapType: MapModule.HYBRID_TYPE,
+    region: { latitude: 37.3382, longitude: -121.8863, latitudeDelta: 0.4, longitudeDelta: 0.4 },
+    size: { width: 300, height: 200 }
+});
+Snapshotter.takeSnapshot({
+    success(event) { win.add(Ti.UI.createImageView({ image: event.image })); },
+    error(reason) { Ti.API.error(String(reason)); }
+});
+win.open();
 ```
 
-*(See full overview in titanium-docs)*
+The [YAML method table](https://github.com/tidev/ti.map/blob/0e189a15fc7f4327abe17ce45b1349e4a00fbaa5/apidoc/Snapshotter.yml) lists two callbacks and a Blob return. The [iOS implementation](https://github.com/tidev/ti.map/blob/0e189a15fc7f4327abe17ce45b1349e4a00fbaa5/ios/Classes/TiMapSnapshotterProxy.m#L81-L99) accepts one dictionary and returns void. Read the image asynchronously as shown. Check the installed module version.
 
 ### Properties (unique: 5/7)
 | Property | Type | Default | Platform | Description |
@@ -432,7 +447,7 @@ const Snapshotter = MapModule.createSnapshotter({
 ### Methods (1)
 | Method | Returns | Platform | Description |
 |--------|---------|----------|-------------|
-| takeSnapshot(success, error) | Ti.Blob | ios | Takes a snap shot of of the map corresponding to the region property or a snap … |
+| takeSnapshot({ success, error }) | void | ios | The success callback receives the snapshot in `event.image`. |
 
 
 ### Related Types
@@ -452,12 +467,12 @@ const Snapshotter = MapModule.createSnapshotter({
 | selectableMapFeatures | Array<Number> | The property that describes which selectable features the map responds to. |
 
 #### SnapshotSize
-> Simple dictionary used as an argument to [setSize](Modules.Map.Snapshotter.setSize).
+> Simple dictionary used as an argument to the [Snapshotter](#modulesmapsnapshotter) creation property `size`.
 
 | Property | Type | Description |
 |----------|------|-------------|
-| height | Number | The height the be used for the snapshot. |
-| width | Number | The height the be used for the snapshot. |
+| height | Number | The height in the requested snapshot. |
+| width | Number | The width in the requested snapshot. |
 
 ---
 
@@ -582,7 +597,7 @@ In Alloy, use the **`<Module>`** element with the `module` attribute set to `ti.
 | click | both | Fired when the user selects or deselects an annotation, a polygon, a polyline o… |
 | longclick | android | Fired when the user makes a long-press gesture on the map. |
 | clusterstart | ios | Fired when a collision between annotations occures. |
-| onsnapshotready | android | Fired when the snapshot is ready after [snapshot](Modules.Map.View.snapshot) is… |
+| onsnapshotready | android | Fired when the image requested by [snapshot](#modulesmapview) is ready. |
 | pinchangedragstate | both | Fired when the user interacts with a draggable annotation. |
 | complete | both | Fired when the map completes loading. |
 | mapclick | both | Fired when the user clicks on the map |
@@ -612,7 +627,7 @@ In Alloy, use the **`<Module>`** element with the `module` attribute set to `ti.
 | annotation | Modules.Map.Annotation | ios | <Modules.Map.Annotation> instance, which you want to show as clustered annotati… |
 
 #### MapLocationTypeV2
-> Simple object used as an argument to [setLocation](Modules.Map.View.setLocation).
+> Simple object used as an argument to [setLocation](#modulesmapview).
 
 | Property | Type | Platform | Description |
 |----------|------|----------|-------------|

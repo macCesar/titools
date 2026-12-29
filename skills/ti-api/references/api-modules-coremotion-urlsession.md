@@ -26,7 +26,7 @@
 
 The Core Motion module provides access to Apple's CoreMotion APIs. The Core Motion module provides support for monitoring various hardware sensors on iOS devices, such as the accelerometer, gyroscope, and magnetometer. The Core Motion module allows you to access the metrics provided by these sensors.
 
-For instruction and examples of using the Core Motion Module, see the [Core Motion Module guide]().
+For instruction and examples of using the Core Motion Module, see the [Core Motion module](https://github.com/tidev/ti.coremotion/tree/729c9f0729815142e10e24ca447f0fd934776dbf).
 
 
 ### Requirements
@@ -135,14 +135,14 @@ You can only test the Core Motion module on a device. The Core Motion API cannot
 |----------|------|-------------|
 | timestamp | Number | The time when the logged item is valid. |
 | attitude | CoreMotionAttitude | The attitude of the device. |
-| rotationRate | CoreMotionRotationRate | The roation rate of the device. |
+| rotationRate | CoreMotionRotationRate | The rotation rate of the device. |
 | gravity | CoreMotionAcceleration | The gravity acceleration vector expressed in the device's reference frame. |
 | userAcceleration | CoreMotionAcceleration | The acceleration that the user is giving to the device. |
 | magneticField | CoreMotionCalibratedMagneticField | Returns the magnetic field vector with respect to the device. |
-| heading | Number | Returns heading angle in the range [0,360) degrees with respect to the attitude… |
+| heading | Number | Heading from 0° inclusive to 360° exclusive relative to the attitude reference frame. |
 
 #### CoreMotionReferenceFrameArgs
-> Dictionary of arguments passed to the [DeviceMotion.startDeviceMotionUpdatesUsingReferenceFrame()](Modules.CoreMotion.DeviceMotion.startDeviceMotionUpdatesUsingReferenceFrame) method.
+> Dictionary of arguments passed to the [DeviceMotion.startDeviceMotionUpdatesUsingReferenceFrame()](#modulescoremotiondevicemotion) method.
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -226,7 +226,7 @@ You can only test the Core Motion module on a device. The Core Motion API cannot
 ### Related Types
 
 #### CoreMotionQueryActivityArgs
-> Dictionary of arguments to pass to the [MotionActivity.queryActivity()](Modules.CoreMotion.MotionActivity.queryActivity) method.
+> Dictionary of arguments to pass to the [MotionActivity.queryActivity()](#modulescoremotionmotionactivity) method.
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -258,7 +258,7 @@ You can only test the Core Motion module on a device. The Core Motion API cannot
 ### Related Types
 
 #### CoreMotionStartPedometerArgs
-> Dictionary of arguments to pass to the [Pedometer.startPedometerUpdates()](Modules.CoreMotion.Pedometer.startPedometerUpdates) method.
+> Dictionary of arguments to pass to the [Pedometer.startPedometerUpdates()](#modulescoremotionpedometer) method.
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -284,7 +284,7 @@ You can only test the Core Motion module on a device. The Core Motion API cannot
 ### Related Types
 
 #### CoreMotionQueryStepCountArgs
-> Dictionary of arguments to pass to the [Stepcounter.queryStepCount()](Modules.CoreMotion.Stepcounter.queryStepCount) method.
+> Dictionary of arguments to pass to the [StepCounter.queryStepCount()](#modulescoremotionstepcounter) method.
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -292,7 +292,7 @@ You can only test the Core Motion module on a device. The Core Motion API cannot
 | end | Date | The end time to use when gathering step count data. |
 
 #### CoreMotionStartStepCountingArgs
-> Dictionary of arguments to pass to the [StepCounter.startStepCountingUpdates()](Modules.CoreMotion.Stepcounter.startStepCountingUpdates) method.
+> Dictionary of arguments to pass to the [StepCounter.startStepCountingUpdates()](#modulescoremotionstepcounter) method.
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -349,7 +349,7 @@ These APIs are supported on iOS 7 and later.
 
 The NSURLSession class and related classes provide an API for downloading content. This API provides a rich set of delegate methods for supporting authentication and gives your app the ability to perform background downloads when your app is not running or, in iOS, while your app is suspended.
 
-[iOS Background Services guide]().
+For background transfer configuration, see [URLSession](https://github.com/tidev/ti.urlsession/tree/7995be49a6227968513e53e444f4d85be352ec13).
 
 ### Properties (unique: 1/3)
 | Property | Type | Default | Platform | Description |
@@ -372,14 +372,14 @@ The NSURLSession class and related classes provide an API for downloading conten
 ### Related Types
 
 #### DownloadTaskType
-> The parameter for [downloadTask](Modules.URLSession.Session.downloadTask) method.
+> The parameter for [downloadTask](#modulesurlsessionsession) method.
 
 | Property | Type | Description |
 |----------|------|-------------|
 | url | String | The remote url used for this data task. |
 
 #### UploadDataTaskType
-> The parameter for [uploadTask](Modules.URLSession.Session.uploadTask) method.
+> The parameter for [uploadTask](#modulesurlsessionsession) method.
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -400,7 +400,7 @@ These APIs are supported on iOS 7 and later.
 
 An NSURLSessionConfiguration object defines the behavior and policies to use when uploading and downloading data using an URLSession object. When uploading or downloading data, creating a configuration object is always the first step you must take. You use this object to configure the timeout values, caching policies, connection requirements, and other types of information that you intend to use with your URLSession object.
 
-[iOS Background Services guide]().
+For background transfer configuration, see [URLSession](https://github.com/tidev/ti.urlsession/tree/7995be49a6227968513e53e444f4d85be352ec13).
 
 ### Properties (unique: 2/4)
 | Property | Type | Default | Platform | Description |

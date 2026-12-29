@@ -572,13 +572,13 @@
 |--------|---------|----------|-------------|
 | cancelDiscovery(—) | Boolean | android | Cancels the current device discovery process. |
 | checkBluetoothAddress(address) | Boolean | android | Validates a Bluetooth address, such as "00:43:A8:… |
-| createServerSocket(params) | Modules.Bluetooth.BluetoothServerSocket | android | Creates an object of [BluetoothServerSocket](Modu… |
+| createServerSocket(params) | Modules.Bluetooth.BluetoothServerSocket | android | Creates a [BluetoothServerSocket](#modulesbluetoothbluetoothserversocket). |
 | disable(—) | Boolean | android | Disables the local Bluetooth adapter. |
 | enable(—) | Boolean | android | Enables the local Bluetooth adapter. |
 | ensureDiscoverable(interval) | void | android | Make the local device discoverable to other devic… |
 | getName(—) | String | android | Gets the friendly Bluetooth name of the local Blu… |
 | getPairedDevices(—) | PairedDevicesType | android | This method is use to get the devices that are pa… |
-| getRemoteDevice(address) | Modules.Bluetooth.BluetoothDevice | android | Get a [BluetoothDevice](Modules.Bluetooth.Bluetoo… |
+| getRemoteDevice(address) | Modules.Bluetooth.BluetoothDevice | android | Returns the remote [BluetoothDevice](#modulesbluetoothbluetoothdevice) for the supplied address. |
 | isDiscovering(—) | Boolean | android | Determines whether the local Bluetooth adapter is… |
 | isEnabled(—) | Boolean | android | Determines if Bluetooth is currently enabled and … |
 | isRequiredPermissionsGranted(—) | Boolean | android | Determines whether the required permissions are g… |
