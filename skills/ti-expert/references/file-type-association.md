@@ -13,7 +13,7 @@ This is a configuration problem more than a coding one, and it fails in a specif
 5. [iOS: receiving the file](#5-ios-receiving-the-file)
 6. [Android: the intent filter](#6-android-the-intent-filter)
 7. [Android: receiving the file](#7-android-receiving-the-file)
-8. [Document icons](#8-document-icons)
+8. [Document icons](#8-document-icons) · [Mac Catalyst](#mac-catalyst) · [iOS and iPadOS](#ios-and-ipados) · [Android icons](#android-icons)
 9. [Verify instead of assuming](#9-verify-instead-of-assuming)
 10. [Symptom to cause](#10-symptom-to-cause)
 
@@ -191,7 +191,93 @@ As on iOS, the same launch intent can be read more than once during a lifecycle.
 
 ## 8. Document icons
 
-A document icon is what lets someone find their file months later without reading filenames. It is also the part most likely to be quietly ignored by the system, so it is worth confirming before producing a full set of images.
+Test the icon and the open action separately. A document can have the right artwork while the system still previews it or sends it to another app.
+
+### Mac Catalyst
+
+Use a separate type identifier and extension for each format. In Alloy, put the Finder artwork in `app/assets/iphone/`. The app icon can stay unchanged. For a single project targeting Mac and mobile, check each built plist and its resources separately.
+
+| Format | Extension | UTTypeConformsTo | Icon resource |
+| --- | --- | --- | --- |
+| Opaque file, even if it stores JSON internally | `.mytype` | `public.data` | `document.icns` |
+| Directory presented as one library in Finder | `.mylibrary` | `com.apple.package` | `library.icns` |
+
+**1. Build each icon.** From the Alloy project root, use a square 1024 × 1024 PNG for each design. This macOS shell example creates ten iconset entries per design. Check existing output files before replacing them.
+
+```bash
+make_document_icon() (
+  set -eu
+  [ -f "$1" ] || { echo "Missing source: $1" >&2; exit 1; }
+  work=$(mktemp -d)
+  trap 'rm -rf "$work"' EXIT
+  icons="$work/$2.iconset"
+  mkdir -p "$icons" app/assets/iphone
+  for size in 16 32 128 256 512; do
+    sips -z "$size" "$size" "$1" --out "$icons/icon_${size}x${size}.png" >/dev/null
+    double=$((size * 2))
+    sips -z "$double" "$double" "$1" --out "$icons/icon_${size}x${size}@2x.png" >/dev/null
+  done
+  iconutil -c icns "$icons" -o "app/assets/iphone/$2.icns"
+)
+make_document_icon document.png document
+make_document_icon library.png library
+```
+
+**2. Merge the declarations.** In `tiapp.xml` under `<ios><plist><dict>`, start with sections 2 and 3. Keep existing array entries and use a single copy of each root key. Add this pair inside the exported `.mytype` dictionary and the second pair inside its matching document handler dictionary.
+
+```xml
+<!-- UTExportedTypeDeclarations → com.example.myapp.mytype -->
+<key>UTTypeIconFile</key>
+<string>document</string>
+```
+
+```xml
+<!-- CFBundleDocumentTypes → LSItemContentTypes contains com.example.myapp.mytype -->
+<key>CFBundleTypeIconFile</key>
+<string>document</string>
+```
+
+Both Mac keys take a string. Use the resource basename, which can differ from the extension. Append the following dictionary to `UTExportedTypeDeclarations` for a library package.
+
+```xml
+<dict>
+  <key>UTTypeIdentifier</key>
+  <string>com.example.myapp.library</string>
+  <key>UTTypeDescription</key>
+  <string>My App Library</string>
+  <key>UTTypeConformsTo</key>
+  <array><string>com.apple.package</string></array>
+  <key>UTTypeTagSpecification</key>
+  <dict>
+    <key>public.filename-extension</key>
+    <array><string>mylibrary</string></array>
+  </dict>
+  <key>UTTypeIconFile</key>
+  <string>library</string>
+</dict>
+```
+
+A library managed internally can have its own icon without a document handler. If the app also opens libraries from Finder, add a separate handler as in section 3 using the library identifier, extension and `CFBundleTypeIconFile` value `library`. Keep any `LSSupportsOpeningDocumentsInPlace` setting at the plist root. File access permissions are separate from artwork.
+
+**3. Inspect the installed build.** Build with `ti build -p ios -T macos`, launch the intended app once and set the path below to that exact bundle. Adjust the resource names for your formats.
+
+```bash
+app="/Applications/My App.app"
+plist="$app/Contents/Info.plist"
+plutil -extract UTExportedTypeDeclarations xml1 -o - "$plist"
+plutil -extract CFBundleDocumentTypes xml1 -o - "$plist"
+file "$app/Contents/Resources/document.icns" "$app/Contents/Resources/library.icns"
+```
+
+Match each UTI, extension and icon name to its resource. If Finder still shows stale artwork after these checks, refresh only this bundle with the macOS Launch Services utility when available.
+
+```bash
+/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister -f "$app"
+```
+
+Check a fresh export alongside an existing item with Finder icon previews enabled. If the preview shows raw JSON, check whether the type advertises `public.json` or `public.text`. Keep those conformances for real interchange formats. For a private format, changing the declared conformance to `public.data` can leave the bytes and reader unchanged. For a package, confirm Finder offers **Show Package Contents**. Double-click a disposable sample of each supported handler and verify the loaded data. Avoid global cache resets.
+
+### iOS and iPadOS
 
 **iOS derives one for free — check that before drawing anything.** With no icon keys declared at all, the Files app renders the document as a page with the app icon inside it (verified 2026-08-05 on a Titanium 13.4.0 app: no `UTTypeIconFiles`, no `CFBundleTypeIconFiles`, not a single document PNG in the project). For a type only your app produces, that is usually enough — it reads as "a document belonging to this app", which is the whole job, and it costs nothing to maintain.
 
@@ -199,19 +285,21 @@ Note the sequencing this implies: the derived icon is only meaningful once the a
 
 If you do want a custom one, declare `UTTypeIconFiles` in the type declaration and `CFBundleTypeIconFiles` in the document type entry, both arrays of PNG filenames (with extension) placed in `app/assets/iphone/`. Confirm it is actually honored on a device before producing the full size set — there are long-standing developer reports of the system preferring its derived version anyway.
 
-**Android.** The icon belongs on the `intent-filter`, not on the data element:
+Check Files on both iPhone and iPad with a fresh export. Record whether it shows the app-derived page, custom artwork or a generic preview. Tap the document and check the actual import separately.
+
+### Android icons
+
+To identify the receiving activity in the chooser, add the icon to the opening tag of the existing section 6 filter. Preserve its action, categories and data constraints.
 
 ```xml
 <intent-filter android:icon="@drawable/mytype">
 ```
 
-with the drawable under `platform/android/res/drawable/`. Android does not oblige file managers to use it, and several show their own icon based on MIME type — with `application/octet-stream`, expect some to render it generic no matter what you ship.
-
-Android has no derived-icon fallback, so the two platforms are not symmetrical: on iOS doing nothing produces something reasonable, while on Android doing nothing leaves the file generic. Decide them separately rather than as one task.
+Place the drawable under `platform/android/res/drawable/`. Without an explicit icon the filter inherits the activity or application icon. File managers choose their own thumbnails and may display a generic icon based on the MIME type, especially for `application/octet-stream`. Check the chooser and the file listing separately on the target phone and tablet. Record the file manager, Android version and whether opening the file succeeds.
 
 ## 9. Verify instead of assuming
 
-Every claim in this file is checkable in seconds, and the failure modes are silent enough that checking is the only way to know.
+For Mac builds use the bundle paths in section 8. For iOS and iPadOS use the following checks.
 
 **Confirm the built binary, not `tiapp.xml`.** The build normalizes and merges plists, so what you wrote is not necessarily what shipped:
 
@@ -252,9 +340,15 @@ Run it twice — once with your extension and once with a neighbouring one (`.zi
 | Android: a `content://` file never opens the app | The URI path carries no filename — a limit of name-based matching, not a bug |
 | iOS: the same document imports twice | The launch payload was read more than once; no "last handled" guard |
 | *Missing Document Configuration* on App Store upload | `CFBundleDocumentTypes` declared without `LSSupportsOpeningDocumentsInPlace` or `UISupportsDocumentBrowser` |
-| Document icon stays generic | App icon not final (the fallback derives from it), or the file manager ignores the declared icon |
+| Finder shows a folder or generic icon | Check package conformance, singular icon keys, bundled ICNS filenames and which app copy is registered |
+| Files shows a generic document | Check the installed app icon, type registration and whether Files honors custom artwork |
+| Android chooser has the correct icon but the file listing does not | The file manager chooses its own thumbnail |
 
 ## Sources
+
+- [Apple Core Foundation keys](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html) and [UTTypeIconFile](https://developer.apple.com/documentation/bundleresources/information-property-list/utexportedtypedeclarations/uttypeiconfile).
+- [Android intent filter attributes](https://developer.android.com/guide/topics/manifest/intent-filter-element).
+- Mac Catalyst field check, 2026-11-09. Finder displayed a private JSON-backed document with its own icon and double-click loaded the saved data. The installed bundle also exports a separate package type with its own ICNS resource.
 
 - Verified 2026-08-05 on a shipping Titanium 13.4.0 app: moving `LSSupportsOpeningDocumentsInPlace` from inside the `CFBundleDocumentTypes` dict to the root of the plist changed `plutil -extract` from *"No value at that key path"* to `true`, and changed Files behavior from previewing the document to launching the app.
 - Verified on the same app: an exported type conforming to `public.zip-archive` made iOS Files list the archive contents; `public.data` did not.
