@@ -269,15 +269,16 @@ describe('everything that ships is in the npm files allowlist', () => {
     });
     const [packed] = Object.values(JSON.parse(stdout));
     const paths = new Set(packed.files.map(file => file.path));
-    assert.ok(paths.has('skills/module-release/scripts/verify_zip.py'));
-    for (const [alias, target] of Object.entries(SKILL_ALIASES)) {
-      for (const name of [alias, target]) {
-        assert.ok(paths.has(`skills/${name}/SKILL.md`));
-        assert.ok(paths.has(`skills/${name}/agents/openai.yaml`));
-      }
-      for (const file of readdirSync(path.join(SKILLS_DIR, target, 'references'))) {
-        if (file.endsWith('.md')) assert.ok(paths.has(`skills/${target}/references/${file}`));
-      }
+    assert.ok(paths.has('skills/ti-module-release/scripts/verify_zip.py'));
+    const target = 'ti-module-release';
+    for (const file of ['SKILL.md', 'agents/openai.yaml', 'evals/evals.json']) {
+      assert.ok(paths.has(`skills/${target}/${file}`));
+    }
+    for (const file of readdirSync(path.join(SKILLS_DIR, target, 'references'))) {
+      if (file.endsWith('.md')) assert.ok(paths.has(`skills/${target}/references/${file}`));
+    }
+    for (const name of LEGACY_SKILLS) {
+      assert.ok(!packed.files.some(file => file.path.startsWith(`skills/${name}/`)));
     }
     for (const helper of ['skill-aliases', 'sync-installed']) assert.ok(paths.has(`lib/${helper}.js`));
     const bytecode = packed.files
