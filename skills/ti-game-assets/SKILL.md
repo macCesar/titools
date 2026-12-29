@@ -15,6 +15,14 @@ For pixel art, specify the actual final logical grid and visible phase extent be
 
 For HD illustration, require both the highest useful native generation resolution and a visibly refined finish: well-defined materials/textures, clean gradients, precise straight edges, smooth regular curves, crisp delineation and coherent light/shadow. Follow the world's style and any requested symmetry. Inspect the full-resolution master and its final reduction; pixel count alone does not establish quality, and minor sharpening does not satisfy a requested reconstruction.
 
+## Size world art for the camera
+
+Separate the sprite's world dimensions, its intended logical display size and its exported pixel dimensions. A tablet may show more terrain at the same apparent scale. Ask for the camera range and surface density before choosing atlas cells. Plan background coverage at the widest view and HD foreground detail at the closest view.
+
+For example, a car 48 logical units long needs 96 visible pixels at 2× and 144 at 3× at the same framing. A 1.5× close-up on the 3× screen needs 216. If using world units, compute projected pixels from world length times the effective camera scale, including sprite scaling. Count density only once. Budget for the largest actual projection across supported views, then account for transparent margins, rotation and atlas padding. Keep pivots and world sizes stable across exports. Preserve the authored grid for pixel art.
+
+Check the smallest moving version for shimmer and legibility, and the largest for blur or clipping. Compare phone and tablet at gameplay size. If the whole scene looks oversized, check camera framing before resizing the artwork. If only Simulator looks pixelated, check [drawable scale](references/integration.md#drawable-scale) before re-exporting assets.
+
 ## Required workflow
 
 Read the relevant references before acting:

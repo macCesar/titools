@@ -2,6 +2,19 @@
 
 Find and reuse project exporters before writing another pipeline. A change to a master is complete only after regenerating affected atlas PNG/JSON, frame map, HUD, archive cards, previews, menus and Android/iOS densities. Record commands, input/output paths and validation results. Check transparent borders, aliases, sequence order and dimensions; make contact sheets for visual review.
 
+## Drawable scale
+
+Compare the GameView’s `resize` width and height in pixels with the same
+view’s laid-out logical bounds on both axes. Older Apple Metal libraries
+forced a 1× drawable on Simulator, so the entire scene could look enlarged
+while native HUD labels stayed sharp. Builds with the screen-scale fix
+use the window’s screen scale on Simulator and hardware. Verify the linked
+build with `ti-game`. Keep camera framing and source art constant during
+the comparison. If only one sprite is soft at the correct surface scale,
+inspect its visible atlas pixels, projected size and texture filtering.
+
+## Atlas packing and runtime integration
+
 For atlas packing record padding and extrusion chosen for the filter/mipmap strategy; check adjacent-frame bleeding in the actual renderer. HD gradients are not pixel art: select filtering per style. For pixel art default to `SpriteSheet` `smoothing: false` and sprite `pixelSnap: true`, while preserving an explicitly authorized project exception. `pixelSnap` aligns only the drawn anchor to framebuffer pixels; it neither changes physics nor eliminates raster changes at arbitrary rotation angles. Do not add JS frame loops to round motion or angles.
 
 Consult `ti-game` for the installed native contract before choosing atlas, animation, particle or parallax calls. Consult Titanium/UI and PurgeTSS only for applicable output paths and project type. Check texture dimensions against device/build capabilities; estimate uncompressed RGBA memory as width × height × 4 bytes per texture, with mipmaps, copies and concurrent textures accounted for separately. Read [repeating-textures.md](repeating-textures.md) for repeat axes, neighbor topology and seam/phase checks, and [vector-sources.md](vector-sources.md) for deterministic SVG exports. Test seams in repeating backgrounds at their actual scale. Keep three parallax layers independent (far, middle, near), with transparent foregrounds where required, increasing order and explicit repeat/displacement. Native scrolling/motion must remain native.
